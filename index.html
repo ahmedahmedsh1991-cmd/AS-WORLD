@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="AS WORLD — بوابتك العربية إلى المعرفة والأدوات الرقمية.">
+<title>AS WORLD | العالم بين يديك</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102945;--line:#24415f;--text:#f3f7fc;--muted:#a9bad0;--blue:#4da3ff;--gold:#d6b66d;--silver:#c8d4e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#16395d 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{padding:18px 0;border-bottom:1px solid #ffffff18;background:#071426df;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:.3px}.logo{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;background:linear-gradient(145deg,#193858,#09182b);box-shadow:0 0 22px #d6b66d20}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:1.4px}.menu{display:flex;gap:8px;flex-wrap:wrap}.menu a{color:var(--muted);padding:8px 12px;border-radius:9px;font-size:14px}.menu a:hover{background:var(--panel2);color:white}
+.hero{padding:62px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:10px 0 16px}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);max-width:650px;margin:0 0 22px}.search{display:flex;gap:8px;background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:14px;max-width:620px}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:8px;font:inherit}.search button,.primary{border:0;border-radius:10px;background:linear-gradient(135deg,#318ce5,#1764b1);color:white;padding:10px 18px;font:inherit;cursor:pointer}.hero-box{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(145deg,#142f4d,#0b1b30);box-shadow:0 20px 60px #0004}.hero-box strong{font-size:20px}.hero-box p{font-size:14px;margin:8px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;color:var(--gold);font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+section{padding:28px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}.filter.active,.filter:hover{background:#173d64;color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(150deg,#102640,#0b1b30);border:1px solid var(--line);border-radius:17px;padding:18px;transition:.2s;min-height:178px}.card:hover{transform:translateY(-3px);border-color:#4da3ff88}.card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#1b4167;color:var(--silver);font-size:21px;margin-bottom:12px}.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0 0 12px;color:var(--muted);font-size:13px}.card a{color:#78baff;font-size:13px}.tag{display:inline-block;color:var(--gold);font-size:11px;margin-bottom:6px}
+.notice{border:1px solid #8d713d66;background:#d6b66d0d;color:#d9c99f;padding:12px 15px;border-radius:12px;font-size:12px;margin-top:18px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.toolbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.toolbox h3{margin:0 0 10px}.toolrow{display:flex;gap:8px}.toolrow input{width:100%;min-width:0;background:#071426;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;font:inherit}.result{color:var(--gold);margin:10px 0 0;font-weight:bold}
+footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-box{display:none}.menu{display:none}.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.brand{font-size:19px}.search button{padding:9px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
+<nav class="menu"><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="eyebrow">بوابتك الرقمية العربية</div><h1>اكتشف العالم،<br><span>من مكان واحد.</span></h1><p>مساحة عربية تجمع المعرفة والأدوات الرقمية وروابط الخدمات المفيدة، بتجربة بسيطة وسريعة تناسب هاتفك.</p>
+<div class="search"><input id="searchInput" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث في الموقع"><button id="searchBtn">بحث</button></div>
+</div>
+<div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>8</b><span>أقسام رئيسية</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
+</div>
+<section id="sections">
+<div class="section-head"><div><h2>استكشف الأقسام</h2><p>اختر المجال الذي تريد الوصول إليه.</p></div></div>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="news">الأخبار</button><button class="filter" data-filter="sports">الرياضة</button><button class="filter" data-filter="religion">الدين</button><button class="filter" data-filter="ai">الذكاء الاصطناعي</button><button class="filter" data-filter="learn">التعلم والعمل</button><button class="filter" data-filter="business">الأعمال</button><button class="filter" data-filter="fun">الترفيه</button><button class="filter" data-filter="tools">الأدوات</button>
+</div>
+<div class="grid" id="cards">
+<article class="card" data-cat="news"><div class="ico">◉</div><span class="tag">الأخبار</span><h3>الأخبار والمعرفة</h3><p>تابع أخبار العراق والعالم والاقتصاد من مصادر إخبارية معروفة.</p><a href="https://news.google.com/" target="_blank" rel="noopener">استكشف الأخبار ←</a></article>
+<article class="card" data-cat="sports"><div class="ico">⚽</div><span class="tag">الرياضة</span><h3>عالم الرياضة</h3><p>نتائج ومواعيد وأخبار رياضية عبر مواقع رياضية معروفة.</p><a href="https://www.espn.com/" target="_blank" rel="noopener">افتح ESPN ←</a></article>
+<article class="card" data-cat="religion"><div class="ico">☾</div><span class="tag">الدين</span><h3>المكتبة الإسلامية</h3><p>اقرأ القرآن الكريم واستفد من المصادر الإسلامية الرقمية.</p><a href="https://quran.com/" target="_blank" rel="noopener">قراءة القرآن ←</a></article>
+<article class="card" data-cat="ai"><div class="ico">✧</div><span class="tag">الذكاء الاصطناعي</span><h3>أدوات الذكاء الاصطناعي</h3><p>اكتشف أدوات تساعدك في الكتابة والتعلم والإبداع.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">جرّب ChatGPT ←</a></article>
+<article class="card" data-cat="learn"><div class="ico">▤</div><span class="tag">التعلم والعمل</span><h3>التعلم وتطوير المهارات</h3><p>مصادر مجانية للتعلم واكتساب مهارات جديدة.</p><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">ابدأ التعلم ←</a></article>
+<article class="card" data-cat="business"><div class="ico">◈</div><span class="tag">الأعمال</span><h3>الأعمال والمال</h3><p>معلومات وأدوات تساعدك على فهم الأعمال وتنظيم الأفكار المالية.</p><a href="https://www.investor.gov/" target="_blank" rel="noopener">مصادر تثقيفية ←</a></article>
+<article class="card" data-cat="fun"><div class="ico">▷</div><span class="tag">الترفيه</span><h3>الترفيه والثقافة</h3><p>اكتشف محتوى ثقافياً وترفيهياً من منصات رسمية.</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">افتح YouTube ←</a></article>
+<article class="card" data-cat="tools"><div class="ico">⌘</div><span class="tag">الأدوات</span><h3>أدوات يومية</h3><p>استخدم الحاسبات البسيطة وابحث عن خدمات عملية تحتاجها.</p><a href="#tools">اذهب إلى الأدوات ←</a></article>
+</div><div class="empty" id="empty">ما لقينا نتائج مطابقة. جرّب كلمة ثانية.</div>
+<div class="notice">ملاحظة: هذه النسخة الأولى من الموقع. الروابط تفتح مواقع خارجية، وبعض الأقسام تعرض روابط مصادر فقط وليست بثاً مباشراً أو بيانات لحظية.</div>
+</section>
+<section id="tools"><div class="section-head"><div><h2>أدوات مفيدة</h2><p>أدوات بسيطة تعمل مباشرة داخل الصفحة.</p></div></div>
+<div class="tools">
+<div class="toolbox"><h3>حساب النسبة المئوية</h3><div class="toolrow"><input id="amount" type="number" inputmode="decimal" placeholder="المبلغ"><input id="percent" type="number" inputmode="decimal" placeholder="النسبة %"></div><button class="primary" style="margin-top:10px" id="calcPercent">احسب</button><p class="result" id="percentResult" aria-live="polite"></p></div>
+<div class="toolbox"><h3>جمع رقمين</h3><div class="toolrow"><input id="num1" type="number" inputmode="decimal" placeholder="الرقم الأول"><input id="num2" type="number" inputmode="decimal" placeholder="الرقم الثاني"></div><button class="primary" style="margin-top:10px" id="calcSum">احسب المجموع</button><p class="result" id="sumResult" aria-live="polite"></p></div>
+</div></section>
+<section id="about"><div class="section-head"><div><h2>عن AS WORLD</h2><p>مشروع عربي مستقل، هدفه تنظيم الوصول إلى المعرفة والخدمات الرقمية في واجهة واحدة.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 AS WORLD — جميع الحقوق محفوظة.</span><span>نسخة أولية قيد التطوير • صُممت لتناسب الهاتف</span></div></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
+let category='all';
+function apply(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(c=>{const matchCat=category==='all'||c.dataset.cat===category;const matchText=(c.innerText+' '+c.dataset.cat).toLowerCase().includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block'}
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply()}));
+document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
+search.addEventListener('input',apply);
+document.getElementById('calcPercent').addEventListener('click',()=>{const a=Number(document.getElementById('amount').value),p=Number(document.getElementById('percent').value);document.getElementById('percentResult').textContent=document.getElementById('amount').value!==''&&document.getElementById('percent').value!==''?(a*p/100).toLocaleString('en-US'):'أدخل المبلغ والنسبة أولاً.'});
+document.getElementById('calcSum').addEventListener('click',()=>{const a=document.getElementById('num1').value,b=document.getElementById('num2').value;document.getElementById('sumResult').textContent=a!==''&&b!==''?(Number(a)+Number(b)).toLocaleString('en-US'):'أدخل الرقمين أولاً.'});
+</script>
+</body>
+</html>
