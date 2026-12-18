@@ -220,14 +220,17 @@ body.category-screen-open{overflow:hidden}
 .category-search-count{margin:7px 0 0;color:#a9bad0;font-size:12px}
 .category-screen-content .card[hidden]{display:none!important}
 
-/* ساعة وتاريخ أنيقة في المساحة أسفل المقدمة */
-.hero-clock{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 24px;padding:16px 20px;border:1px solid rgba(214,182,109,.34);border-radius:18px;background:linear-gradient(115deg,rgba(11,31,52,.96),rgba(20,48,73,.92));box-shadow:0 12px 28px rgba(0,0,0,.18);color:#f3f7fc}
-.hero-clock-main{display:flex;align-items:center;gap:13px;min-width:0}
-.hero-clock-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid rgba(214,182,109,.45);border-radius:14px;background:rgba(214,182,109,.09);color:#d6b66d;font-size:23px}
-.hero-clock-time{font-size:clamp(24px,5vw,34px);font-weight:850;letter-spacing:1px;line-height:1.25;font-variant-numeric:tabular-nums;color:#f5e6bf}
-.hero-clock-date{margin-top:5px;color:#b9c8d8;font-size:13px;line-height:1.6}
-.hero-clock-zone{padding:7px 10px;border:1px solid rgba(214,182,109,.24);border-radius:999px;color:#d6b66d;font-size:11px;white-space:nowrap}
-@media(max-width:480px){.hero-clock{margin:28px 0 20px;padding:13px 14px}.hero-clock-icon{flex-basis:40px;height:40px}.hero-clock-zone{font-size:10px;padding:6px 8px}}
+/* ساعة مصغرة أعلى الصفحة بنفس هوية بطاقات الأقسام */
+.mini-clock{max-width:360px;margin:18px 0 22px auto;padding:12px 14px;border:1px solid rgba(214,182,109,.34);border-radius:15px;background:linear-gradient(125deg,rgba(11,31,52,.97),rgba(20,48,73,.94));box-shadow:0 8px 22px rgba(0,0,0,.16);color:#f3f7fc}
+.mini-clock-head{display:flex;align-items:center;gap:8px;color:#d6b66d;font-size:12px;font-weight:800;margin-bottom:8px}
+.mini-clock-icon{font-size:18px}
+.mini-clock-body{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mini-clock-time{font-size:clamp(21px,4vw,27px);font-weight:850;letter-spacing:.5px;line-height:1.2;font-variant-numeric:tabular-nums;color:#f5e6bf}
+.mini-clock-date{margin-top:4px;color:#b9c8d8;font-size:11px;line-height:1.5}
+.mini-clock-switch{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.mini-clock-switch button{border:1px solid rgba(214,182,109,.28);border-radius:8px;padding:6px 9px;background:rgba(7,20,38,.7);color:#b9c8d8;font:inherit;font-size:11px;cursor:pointer}
+.mini-clock-switch button.active{background:rgba(214,182,109,.16);border-color:#d6b66d;color:#f5e6bf}
+@media(max-width:480px){.mini-clock{max-width:100%;margin:12px 0 18px;padding:10px 12px}.mini-clock-body{gap:7px}.mini-clock-switch button{padding:6px 7px}}
 </style>
 </head>
 <body>
@@ -237,15 +240,16 @@ body.category-screen-open{overflow:hidden}
 <nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#career-hub">العمل</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-live">البث المباشر</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
+<div class="mini-clock" id="heroClock" role="group" aria-label="ساعة وتاريخ">
+ <div class="mini-clock-head"><span class="mini-clock-icon" aria-hidden="true">◷</span><span>الساعة والتاريخ</span></div>
+ <div class="mini-clock-body"><div><div class="mini-clock-time" id="heroClockTime">--:--:--</div><div class="mini-clock-date" id="heroClockDate">جارٍ تحميل التاريخ…</div></div>
+ <div class="mini-clock-switch" role="group" aria-label="اختيار المنطقة الزمنية"><button type="button" class="active" data-clock-zone="local">محلي</button><button type="button" data-clock-zone="world">عالمي UTC</button></div></div>
+</div>
 <div class="hero">
 <div><div class="eyebrow">بوابتك الرقمية العربية</div><h1>اكتشف العالم،<br><span>من مكان واحد.</span></h1><p>مساحة عربية تجمع المعرفة والأدوات الرقمية وروابط الخدمات المفيدة، بتجربة بسيطة وسريعة تناسب هاتفك.</p>
 <div class="search"><input id="searchInput" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث في الموقع"><button id="searchBtn">بحث</button></div>
 </div>
 <div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>12+</b><span>مجالات وخدمات</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
-</div>
-<div class="hero-clock" id="heroClock" role="timer" aria-label="الوقت والتاريخ المحلي">
- <div class="hero-clock-main"><span class="hero-clock-icon" aria-hidden="true">◷</span><div><div class="hero-clock-time" id="heroClockTime">--:--:--</div><div class="hero-clock-date" id="heroClockDate">جارٍ تحميل التاريخ…</div></div></div>
- <span class="hero-clock-zone">التوقيت المحلي</span>
 </div>
 <div class="world-portals" aria-label="بوابتا العراق والعالم">
 <a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
@@ -577,7 +581,9 @@ body.category-screen-open{overflow:hidden}
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})}
 
-function updateHeroClock(){const now=new Date(),time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;time.textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});date.textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+let heroClockZone='local';
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date();time.textContent=new Intl.DateTimeFormat('ar-IQ',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);date.textContent=new Intl.DateTimeFormat('ar-IQ',{timeZone:zone,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now)}
+document.querySelectorAll('[data-clock-zone]').forEach(button=>button.addEventListener('click',()=>{heroClockZone=button.dataset.clockZone;document.querySelectorAll('[data-clock-zone]').forEach(item=>item.classList.toggle('active',item===button));updateHeroClock()}));
 updateHeroClock();setInterval(updateHeroClock,1000);
 const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
