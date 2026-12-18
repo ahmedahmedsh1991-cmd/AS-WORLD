@@ -63,7 +63,8 @@ items.sort(key=lambda x: x["timestamp"], reverse=True)
 urgent_count = sum(1 for item in items if item["urgent"])
 payload = {
     "updated_at": NOW.isoformat(),
-    "interval_minutes": 10,\n    "sources_count": len(SOURCES),
+    "interval_minutes": 10,
+    "sources_count": len(SOURCES),
     "items": items[:80],
     "urgent_count": urgent_count,
     "note": "الأخبار من موجز Google News المقيّد بمواقع الناشرين المذكورين؛ تُميّز العاجلة فقط عند وجود علامة عاجل أو Breaking في العنوان. تحقق من المصدر الأصلي."
