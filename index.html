@@ -236,15 +236,15 @@ body.category-screen-open{overflow:hidden}
 .category-search-count{margin:7px 0 0;color:#a9bad0;font-size:12px}
 .category-screen-content .card[hidden]{display:none!important}
 
-/* ساعة صغيرة جداً مع التاريخ أسفلها داخل بطاقة */
+/* ساعة وتاريخ خفيفان بلا إطار */
 .hero-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl}
 .hero-heading-copy{flex:1;min-width:0}
 .hero-heading-copy h1{font-size:clamp(30px,5.7vw,58px)}
-.mini-clock{display:flex;flex:0 0 100px;min-height:92px;flex-direction:column;justify-content:center;align-items:center;gap:4px;margin:0;padding:8px 5px;border:1px solid rgba(214,182,109,.38);border-radius:14px;background:linear-gradient(145deg,#142f4d,#0b1b30);box-shadow:0 8px 20px #0003;color:#f3f7fc;text-align:center}
+.mini-clock{display:flex;flex:0 0 100px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
 .mini-clock-time{font-size:16px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
 .mini-clock-date{color:#b9c8d8;font-size:9px;line-height:1.4;max-width:100%}
-.mini-clock-zone{padding:3px 7px;border:1px solid rgba(214,182,109,.28);border-radius:7px;background:rgba(214,182,109,.1);color:#f5e6bf;font-size:9px;font-weight:800}
-@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:88px;min-height:82px;padding:7px 4px;border-radius:12px}.mini-clock-time{font-size:14px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
+.mini-clock-zone{padding:0;border:0;border-radius:0;background:transparent;color:#d6b66d;font-size:9px;font-weight:800}
+@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:88px;min-height:0;padding:0}.mini-clock-time{font-size:14px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
 </style>
 </head>
 <body>
