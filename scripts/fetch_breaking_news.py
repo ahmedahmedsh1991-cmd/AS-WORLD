@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch publisher-scoped RSS headlines and publish clearly labelled urgent items."""
-import json, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+"""Fetch recent Arabic headlines from publisher-scoped Google News RSS queries."""
+import json, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from email.utils import parsedate_to_datetime
 
 SOURCES = [
     ("الجزيرة", "site:aljazeera.net"),
@@ -13,7 +14,7 @@ SOURCES = [
     ("السومرية", "site:alsumaria.tv"),
     ("سكاي نيوز عربية", "site:skynewsarabia.com"),
 ]
-URGENT = re.compile(r"(?:\bbreaking\b|\burgent\b|عاجل|خبر\s*عاجل|أنباء\s*عاجلة)", re.I)
+URGENT = re.compile(r"(?:\\bbreaking\\b|\\burgent\\b|عاجل|خبر\\s*عاجل|أنباء\\s*عاجلة)", re.I)
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=18)
 items, seen = [], set()
@@ -25,18 +26,15 @@ def txt(node, name):
 for source, query in SOURCES:
     q = urllib.parse.quote(query)
     url = f"https://news.google.com/rss/search?q={q}&hl=ar&gl=IQ&ceid=IQ:ar"
-    req = urllib.request.Request(url, headers={"User-Agent": "AS-WORLD-NewsBot/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "AS-WORLD-NewsBot/1.1"})
     try:
         with urllib.request.urlopen(req, timeout=18) as response:
             root = ET.fromstring(response.read())
-        for item in root.findall(".//item")[:15]:
-            title = txt(item, "title")
-            link = txt(item, "link")
-            pub = txt(item, "pubDate")
-            if not title or not link or not URGENT.search(title) or link in seen:
+        for entry in root.findall(".//item")[:20]:
+            title, link, pub = txt(entry, "title"), txt(entry, "link"), txt(entry, "pubDate")
+            if not title or not link or link in seen:
                 continue
             try:
-                from email.utils import parsedate_to_datetime
                 dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
             except Exception:
                 continue
@@ -49,18 +47,21 @@ for source, query in SOURCES:
                 "source": source,
                 "published": dt.isoformat(),
                 "timestamp": int(dt.timestamp()),
+                "urgent": bool(URGENT.search(title)),
             })
     except Exception as exc:
         print(f"Feed failed for {source}: {exc}")
 
 items.sort(key=lambda x: x["timestamp"], reverse=True)
+urgent_count = sum(1 for item in items if item["urgent"])
 payload = {
     "updated_at": NOW.isoformat(),
     "interval_minutes": 10,
-    "items": items[:30],
-    "note": "يُعرض الخبر كعاجل فقط إذا احتوى عنوان المصدر على علامة عاجل أو Breaking. تحقق من المصدر الأصلي."
+    "items": items[:50],
+    "urgent_count": urgent_count,
+    "note": "الأخبار من موجز Google News المقيّد بمواقع الناشرين المذكورين؛ تُميّز العاجلة فقط عند وجود علامة عاجل أو Breaking في العنوان. تحقق من المصدر الأصلي."
 }
 out = Path("data/breaking.json")
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Published {len(payload['items'])} urgent headlines")
+out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+print(f"Published {len(payload['items'])} recent headlines; {urgent_count} marked urgent")
