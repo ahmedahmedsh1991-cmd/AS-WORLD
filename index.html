@@ -138,6 +138,34 @@ body.category-screen-open{overflow:hidden}
 .breaking-filter.active{background:#173b5d;border-color:#c5a45b;color:#fff;font-weight:700}
 .breaking-group-title{margin:12px 0 8px;font-size:15px}
 
+ 
+/* AS WORLD home refresh: compact, visual, non-duplicated directory */
+.world-portals{margin:18px 0 34px;gap:16px}
+.world-portal{min-height:138px;padding:22px;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 12px 28px #0003}
+.world-portal:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff12;border-radius:50%;inset:auto auto -80px -35px;pointer-events:none}
+.world-portal-icon{font-size:46px;filter:drop-shadow(0 5px 10px #0005)}
+.world-portal strong{font-size:21px}.world-portal small{font-size:13px;max-width:250px}
+.iraq-portal{background:linear-gradient(120deg,#173e4a,#102943 65%,#0b1b30)}
+.global-portal{background:linear-gradient(120deg,#183b63,#102943 65%,#0b1b30)}
+#sections{margin-top:30px}
+#sections>.section-head{margin-bottom:14px}
+#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cards .card{min-height:0;padding:15px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+#cards .card .ico{width:40px;height:40px;margin-bottom:8px}
+#cards .card p{line-height:1.65;margin-bottom:9px}
+#cards .card a{margin-top:auto;padding-top:4px}
+.guide-library{margin:30px 0}
+.guide-library details{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#102943,#0a1b2d);overflow:hidden}
+.guide-library summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.guide-library summary::-webkit-details-marker{display:none}
+.guide-library summary:after{content:"＋";color:var(--gold);font-size:20px}
+.guide-library details[open] summary:after{content:"−"}
+.guide-library summary small{color:var(--muted);font-weight:400;font-size:12px}
+.guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 14px 15px}
+.guide-links a{background:#091a2c;border:1px solid var(--line);border-radius:10px;padding:10px;color:#a9d3ff;text-decoration:none;font-size:13px}
+.guide-links a:hover{border-color:var(--gold)}
+@media(max-width:560px){#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#cards .card{padding:12px}#cards .card h3{font-size:15px}#cards .card p{font-size:12px}.world-portal{min-height:120px;padding:17px}.world-portal-icon{font-size:38px}.guide-links{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-library summary{align-items:flex-start;flex-direction:column}.guide-library summary:after{position:absolute;left:18px}}
+@media(max-width:360px){#cards.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -157,26 +185,6 @@ body.category-screen-open{overflow:hidden}
 <a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
 <a class="world-portal global-portal" href="#latest-news" data-brief-portal="world"><span class="world-portal-icon">🌍</span><span><strong>بوابة العالم</strong><small>أخبار دولية وتقنية واقتصاد وعلوم ورياضة</small></span><b>←</b></a>
 </div>
-
-<section class="seo-guides" aria-labelledby="seoGuidesTitle">
-<div class="section-head"><div><h2 id="seoGuidesTitle">أدلة AS WORLD المتخصصة</h2><p>صفحات مستقلة تساعدك على الوصول إلى موضوعات العراق والعالم والمعرفة والخدمات.</p></div></div>
-<div class="grid">
-<article class="card"><h3>أخبار العراق</h3><p>السياسة والمحافظات والاقتصاد والرياضة والتكنولوجيا.</p><a href="./pages/iraq-news.html">افتح دليل أخبار العراق ←</a></article>
-<article class="card"><h3>أخبار العالم</h3><p>الأحداث الدولية والاقتصاد والعلوم والتقنية والرياضة.</p><a href="./pages/world-news.html">افتح دليل أخبار العالم ←</a></article>
-<article class="card"><h3>دليل الرياضة</h3><p>المنتخبات والبطولات والاتحادات والمصادر الرياضية.</p><a href="./pages/iraq-sports.html">افتح دليل الرياضة ←</a></article>
-<article class="card"><h3>أدوات الذكاء الاصطناعي</h3><p>مساعدات الكتابة والتعلم والإبداع والإنتاجية.</p><a href="./pages/ai-tools.html">افتح دليل الذكاء الاصطناعي ←</a></article>
-<article class="card"><h3>التعليم والتعلم</h3><p>مصادر الرياضيات والعلوم والبرمجة واللغات.</p><a href="./pages/learning.html">افتح دليل التعليم ←</a></article>
-<article class="card"><h3>الوظائف والفرص</h3><p>منصات البحث عن العمل والتدريب والتطوير المهني.</p><a href="./pages/jobs.html">افتح دليل الوظائف ←</a></article>
-<article class="card"><h3>الصحة والمعلومات</h3><p>مصادر توعوية ومراجع صحية رسمية.</p><a href="./pages/health.html">افتح دليل الصحة ←</a></article>
-<article class="card"><h3>المال والأعمال</h3><p>مصادر اقتصادية وحاسبات ومفاهيم مالية عامة.</p><a href="./pages/business-finance.html">افتح دليل المال والأعمال ←</a></article>
-<article class="card"><h3>محافظات العراق</h3><p>دليل المحافظات الثماني عشرة وروابط الوصول إلى الخدمات والمعلومات المحلية.</p><a href="./pages/iraq-governorates.html">افتح دليل المحافظات ←</a></article>
-<article class="card"><h3>الخدمات الحكومية العراقية</h3><p>روابط أولية للبوابات والجهات الحكومية الرقمية وإرشادات التحقق.</p><a href="./pages/iraq-government-services.html">افتح دليل الخدمات الحكومية ←</a></article>
-<article class="card"><h3>الأمان الرقمي</h3><p>إرشادات حماية الحسابات والخصوصية والتعرف على الروابط الاحتيالية.</p><a href="./pages/digital-safety.html">افتح دليل الأمان الرقمي ←</a></article>
-<article class="card"><h3>الجامعات والتعليم العالي</h3><p>مصادر الجامعات العراقية والقبول والدراسات العليا.</p><a href="./pages/iraq-universities.html">افتح دليل الجامعات ←</a></article>
-<article class="card"><h3>السياحة في العراق</h3><p>المدن التاريخية والآثار والمواقع التراثية ومصادر الزيارة.</p><a href="./pages/iraq-tourism.html">افتح دليل السياحة ←</a></article>
-<article class="card"><h3>المصارف والخدمات المالية</h3><p>مصادر مصرفية ورقابية وإرشادات حماية التعاملات المالية.</p><a href="./pages/iraq-banks.html">افتح دليل المصارف ←</a></article>
-<article class="card"><h3>التسوق الذكي</h3><p>مقارنة الأسعار والتحقق من المتاجر والضمان والدفع الآمن.</p><a href="./pages/shopping-guide.html">افتح دليل التسوق ←</a></article>
-</div></section>
 
 <section id="sections">
 <div class="section-head"><div><h2>استكشف الأقسام</h2><p>اختر المجال الذي تريد الوصول إليه.</p></div></div>
@@ -490,6 +498,19 @@ body.category-screen-open{overflow:hidden}
 <article class="card"><div class="ico">🇮🇶</div><h3>بوابة أور</h3><p>بوابة الخدمات الحكومية الإلكترونية في العراق.</p><a href="https://ur.gov.iq/" target="_blank" rel="noopener noreferrer">افتح بوابة أور ←</a></article></div></section>
 
 <section id="about"><div class="section-head"><div><h2>عن AS WORLD</h2><p>مشروع عربي مستقل، هدفه تنظيم الوصول إلى المعرفة والخدمات الرقمية في واجهة واحدة.</p></div></div><div class="notice">AS WORLD دليل للوصول إلى المواقع والأدوات الخارجية، وليس جهة مالكة أو ممثلة لها. أسماء الخدمات وشعاراتها تعود لأصحابها، وقد تتغير الروابط أو شروط الاستخدام لدى الجهات الخارجية.</div></section>
+<section class="guide-library" aria-label="الأدلة المتخصصة">
+<details>
+<summary><span>📚 الأدلة المتخصصة</span><small>أدلة العراق والعالم والخدمات والتعليم</small></summary>
+<div class="guide-links">
+<a href="./pages/iraq-news.html">أخبار العراق</a><a href="./pages/world-news.html">أخبار العالم</a>
+<a href="./pages/iraq-sports.html">الرياضة</a><a href="./pages/ai-tools.html">الذكاء الاصطناعي</a>
+<a href="./pages/learning.html">التعليم</a><a href="./pages/jobs.html">الوظائف</a>
+<a href="./pages/health.html">الصحة</a><a href="./pages/business-finance.html">المال والأعمال</a>
+<a href="./pages/iraq-governorates.html">محافظات العراق</a><a href="./pages/iraq-government-services.html">الخدمات الحكومية</a>
+<a href="./pages/digital-safety.html">الأمان الرقمي</a><a href="./pages/iraq-universities.html">الجامعات</a>
+<a href="./pages/iraq-tourism.html">السياحة</a><a href="./pages/iraq-banks.html">المصارف</a>
+<a href="./pages/shopping-guide.html">التسوق الذكي</a>
+</div></details></section>
 <section id="privacy-hub"><div class="section-head"><div><h2>الخصوصية والاستخدام</h2><p>معلومات واضحة حول طريقة استخدام الموقع.</p></div></div><div class="grid"><article class="card"><div class="ico">🔒</div><h3>البحث داخل الموقع</h3><p>عبارات البحث في دليل الأقسام تتم معالجتها داخل صفحة الموقع لعرض النتائج، ولا يتطلب استخدامها إنشاء حساب.</p></article><article class="card"><div class="ico">↗</div><h3>الروابط الخارجية</h3><p>عند فتح موقع خارجي، تنتقل إلى الجهة صاحبة الموقع وتخضع لسياسة الخصوصية وشروط تلك الجهة.</p></article><article class="card"><div class="ico">ℹ️</div><h3>دقة المعلومات</h3><p>نبذل جهداً لتنظيم الروابط والعناوين، لكن لا نضمن استمرار الخدمات أو دقة محتوى الجهات الخارجية؛ تحقق دائماً من المصدر الأصلي.</p></article></div><div class="notice">لا تدخل كلمات المرور أو بيانات البطاقات أو المعلومات الشخصية الحساسة في أي نموذج أو رابط ما لم تتحقق من هوية الجهة الخارجية وأمان موقعها.</div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
