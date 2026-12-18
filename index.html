@@ -58,6 +58,18 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 #filters .filter .filter-arrow{margin-inline-start:auto;color:#78baff;font-size:17px;opacity:.75}
 #filters .filter.active,#filters .filter:hover{background:#173d64;color:#fff;border-color:var(--blue)}
 
+
+/* صفحات الأقسام الداخلية: فتح كامل بدل النزول إلى القسم */
+.category-screen{display:none;position:fixed;z-index:9999;inset:0;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#071525,#102e4c 70%,#071525);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 28px);color:#f3f7ff}
+.category-screen.visible{display:block}
+.category-screen-bar{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:12px;padding:10px 0 16px;background:linear-gradient(180deg,#0a1b2e 80%,rgba(10,27,46,.94));border-bottom:1px solid rgba(150,190,225,.18);margin-bottom:18px}
+.category-back{align-self:flex-start;border:1px solid #355675;background:#173653;color:#fff;border-radius:12px;padding:11px 16px;font:inherit;font-size:15px}
+.category-screen-title{margin:0;font-size:25px;font-weight:800}
+.category-screen-content{max-width:760px;margin:0 auto}
+.category-screen-content .grid{display:grid;grid-template-columns:1fr;gap:13px}
+.category-screen-content .card{width:100%}
+body.category-screen-open{overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -341,8 +353,30 @@ let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 function apply(){const q=normalizeSearch(search.value);let count=0;cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';const fallback=document.getElementById('webSearchFallback');if(fallback){fallback.style.display=q&&count===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}}
 const categoryTargets={news:'latest-news',sports:'sports-hub',religion:'religion-hub',ai:'ai-tools',learn:'learning-hub',jobs:'career-hub',business:'finance-tools',tools:'daily-tools',health:'health-hub',travel:'travel-hub',food:'food-hub',shopping:'shopping-hub',cars:'cars-hub',tech:'tech-hub',fun:'entertainment-hub',music:'music-hub',design:'design-hub',language:'language-hub',places:'places-hub',services:'daily-tools'};
-function openCategory(targetId){const target=document.getElementById(targetId);if(!target)return;const panel=target.querySelector(':scope > details.fold-section');if(panel)panel.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});}
-filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else document.getElementById('sections').scrollIntoView({behavior:'smooth',block:'start'});}));
+function openCategory(targetId){
+ const target=document.getElementById(targetId);if(!target)return;
+ const panel=target.querySelector(':scope > details.fold-section');
+ const content=panel&&panel.querySelector(':scope > .fold-content');if(!content)return;
+ let screen=document.getElementById('categoryScreen');
+ if(!screen){screen=document.createElement('div');screen.id='categoryScreen';screen.className='category-screen';screen.setAttribute('role','region');screen.setAttribute('aria-live','polite');document.body.append(screen)}
+ screen.innerHTML='';
+ const bar=document.createElement('div');bar.className='category-screen-bar';
+ const back=document.createElement('button');back.type='button';back.className='category-back';back.textContent='← رجوع إلى الأقسام';back.addEventListener('click',closeCategory);
+ const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
+ bar.append(back,heading);
+ const body=document.createElement('div');body.className='category-screen-content';
+ const copy=content.cloneNode(true);copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));body.append(copy);
+ screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');
+ history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
+}
+function closeCategory(){
+ const screen=document.getElementById('categoryScreen');if(screen)screen.classList.remove('visible');
+ document.body.classList.remove('category-screen-open');
+ if(location.hash.startsWith('#section-'))history.replaceState({},'',location.pathname+location.search);
+}
+window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
+
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
 document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
 search.addEventListener('input',apply);search.addEventListener('keydown',e=>{if(e.key==='Enter'){category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})}});
 document.getElementById('calcPercent').addEventListener('click',()=>{const a=Number(document.getElementById('amount').value),p=Number(document.getElementById('percent').value);document.getElementById('percentResult').textContent=document.getElementById('amount').value!==''&&document.getElementById('percent').value!==''?(a*p/100).toLocaleString('en-US'):'أدخل المبلغ والنسبة أولاً.'});
