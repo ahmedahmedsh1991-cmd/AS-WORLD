@@ -547,7 +547,11 @@ body.category-screen-open{overflow:hidden}
 <section id="cars-hub"><div class="section-head"><div><h2>السيارات والنقل</h2><p>مصادر مواصفات السيارات والسلامة والصيانة.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🚘</div><span class="tag">دليل السيارات</span><h3>معلومات السيارات</h3><p>ابحث عن مواصفات ومراجعات السيارات.</p><a href="https://www.edmunds.com/" target="_blank" rel="noopener noreferrer">استكشف السيارات ←</a></article>
 <article class="card"><div class="ico">🛡️</div><span class="tag">السلامة المرورية</span><h3>سلامة المركبات</h3><p>معلومات سلامة المركبات والاستدعاءات من جهة رسمية.</p><a href="https://www.nhtsa.gov/" target="_blank" rel="noopener noreferrer">مصدر السلامة ←</a></article></div></section>
-<section id="tech-hub"><div class="section-head"><div><h2>التكنولوجيا والإنترنت</h2><p>مصادر أخبار التقنية والأمن الرقمي والتعلم التقني.</p></div></div><div class="grid">
+<section id="tech-hub"><div class="section-head"><div><h2>التكنولوجيا والإنترنت</h2><p>مصادر موثوقة لتعلم التقنية، وتطوير المواقع، وفهم الأمان الرقمي.</p></div></div><div class="grid">
+<article class="card"><div class="ico">🧑‍💻</div><span class="tag">تعلم التقنية</span><h3>Google for Developers</h3><p>وثائق ودروس وأدوات للمطورين للتعرف على تقنيات الويب والتطبيقات.</p><a href="https://developers.google.com/" target="_blank" rel="noopener noreferrer">افتح Google Developers ←</a></article>
+<article class="card"><div class="ico">🌍</div><span class="tag">تطوير الويب</span><h3>Mozilla Developer Network</h3><p>مراجع تعليمية لتعلم HTML وCSS وJavaScript وتقنيات الويب.</p><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">افتح MDN ←</a></article>
+<article class="card"><div class="ico">🔐</div><span class="tag">الأمان الرقمي</span><h3>Cybersecurity CISA</h3><p>إرشادات توعوية لحماية الحسابات والأجهزة والتعامل الآمن مع الإنترنت.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">تعرف على الأمان الرقمي ←</a></article>
+<article class="card"><div class="ico">☁️</div><span class="tag">شبكات الإنترنت</span><h3>Cloudflare Learning</h3><p>شروحات مبسطة عن الإنترنت والشبكات وDNS وأساسيات الحماية.</p><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">استكشف مكتبة التعلم ←</a></article>
 </div></section>
 <section id="music-hub"><div class="section-head"><div><h2>الموسيقى والصوتيات</h2><p>منصات صوتية وبودكاست ومحتوى مسموع.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🎧</div><span class="tag">بث موسيقي</span><h3>Spotify</h3><p>استكشف الموسيقى والبودكاست حسب توفر الخدمة.</p><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">افتح Spotify ←</a></article>
@@ -618,7 +622,8 @@ function openCategory(targetId,customTitle,portalMode=false){
  }
  copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);
  const resourceCards=[...copy.querySelectorAll('.card')];
- const categoryCount=document.createElement('p');categoryCount.className='category-screen-count';categoryCount.textContent='عدد الموارد في هذا القسم: '+resourceCards.length;bar.append(categoryCount);
+ const resourceTotal=copy.querySelectorAll('.card,.toolbox').length;
+ const categoryCount=document.createElement('p');categoryCount.className='category-screen-count';categoryCount.textContent='عدد الموارد في هذا القسم: '+resourceTotal;bar.append(categoryCount);
  copy.querySelectorAll('.grid').forEach(grid=>{let previous='';[...grid.querySelectorAll(':scope > .card')].forEach(card=>{const tag=card.querySelector('.tag')?.textContent?.trim()||'موارد القسم';if(tag!==previous){const heading=document.createElement('h2');heading.className='category-subgroup-heading';heading.textContent=tag;grid.insertBefore(heading,card);previous=tag}})});
  const emptyState=document.createElement('p');emptyState.className='category-empty';emptyState.textContent='ماكو نتائج مطابقة. جرّب كلمة بحث ثانية.';emptyState.hidden=true;
  if(resourceCards.length>3){
