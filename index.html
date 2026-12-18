@@ -24,7 +24,7 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <body>
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
-<nav class="menu"><a href="#finance-tools">المال والأعمال</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+<nav class="menu"><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
 <div class="hero">
@@ -112,7 +112,24 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <div class="notice">تنبيه: بعض الخدمات توفر استخداماً مجانياً محدوداً، وقد تتطلب حساباً أو تكون بعض ميزاتها مدفوعة. لا ترفع كلمات المرور أو المعلومات الشخصية أو الملفات الحساسة إلى أدوات خارجية، وتحقق من النتائج المهمة قبل الاعتماد عليها.</div>
 </section>
 \n
-<section id="finance-tools">
+
+<section id="daily-tools">
+<div class="section-head"><div><h2>الخدمات اليومية</h2><p>أدوات سريعة للحساب وتحويل الوحدات ومعرفة الوقت والتاريخ.</p></div></div>
+<div class="tools">
+<div class="toolbox"><h3>محول الوحدات</h3>
+<label for="unitType" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 4px">نوع التحويل</label>
+<select id="unitType" style="width:100%;background:#071426;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;font:inherit">
+<option value="length">الطول</option><option value="weight">الوزن</option><option value="temperature">درجة الحرارة</option>
+</select>
+<div class="toolrow" style="margin-top:10px"><input id="unitValue" type="number" step="any" inputmode="decimal" placeholder="أدخل القيمة" aria-label="القيمة للتحويل"></div>
+<div class="toolrow" style="margin-top:10px"><select id="unitFrom" style="width:100%;background:#071426;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;font:inherit"></select><select id="unitTo" style="width:100%;background:#071426;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;font:inherit"></select></div>
+<button class="primary" style="margin-top:10px" id="convertUnit">حوّل</button><p class="result" id="unitResult" aria-live="polite"></p>
+</div>
+<div class="toolbox"><h3>الوقت والتاريخ المحلي</h3><p style="color:var(--muted);font-size:13px">يعرض الوقت والتاريخ حسب إعدادات جهازك.</p><p class="result" id="localClock" aria-live="off">يتم تحميل الوقت…</p><p id="localDate" style="color:var(--muted);margin:0"></p><button class="primary" style="margin-top:10px" id="refreshClock">تحديث الوقت</button></div>
+</div>
+<div class="notice">تحويل الوحدات حساب رياضي محلي ولا يحتاج اتصالاً بخدمة خارجية. الوقت المعروض يعتمد على ساعة الهاتف وإعداد المنطقة الزمنية فيه، وقد لا يكون دقيقاً إذا كانت ساعة الجهاز غير مضبوطة.</div>
+</section>
+\n<section id="finance-tools">
 <div class="section-head"><div><h2>حاسبات المال والأعمال</h2><p>أدوات حسابية سريعة تساعدك في تقدير الأسعار والأرباح والخصومات.</p></div></div>
 <div class="tools">
 <div class="toolbox"><h3>حساب الربح أو الخسارة</h3><div class="toolrow"><input id="buyCost" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي التكلفة"><input id="sellTotal" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي البيع"></div><button class="primary" style="margin-top:10px" id="calcProfit">احسب النتيجة</button><p class="result" id="profitResult" aria-live="polite"></p><p style="color:var(--muted);font-size:12px">النتيجة = إجمالي البيع − إجمالي التكلفة، بنفس العملة التي أدخلتها.</p></div>
@@ -140,6 +157,13 @@ document.getElementById('calcSum').addEventListener('click',()=>{const a=documen
 
 document.getElementById('calcProfit').addEventListener('click',()=>{const a=document.getElementById('buyCost').value,b=document.getElementById('sellTotal').value,out=document.getElementById('profitResult');if(a===''||b===''||Number(a)<0||Number(b)<0){out.textContent='أدخل قيمتين صحيحتين غير سالبتين.';return}const d=Number(b)-Number(a);out.textContent=d>0?'الربح: '+d.toLocaleString('en-US'):d<0?'الخسارة: '+Math.abs(d).toLocaleString('en-US'):'لا يوجد ربح أو خسارة.'});
 document.getElementById('calcDiscount').addEventListener('click',()=>{const a=document.getElementById('originalPrice').value,p=document.getElementById('discountRate').value,out=document.getElementById('discountResult');if(a===''||p===''||Number(a)<0||Number(p)<0||Number(p)>100){out.textContent='أدخل سعراً صحيحاً وخصماً بين 0 و100.';return}const final=Number(a)*(1-Number(p)/100);out.textContent='السعر بعد الخصم: '+final.toLocaleString('en-US')});
+\n
+const unitSets={length:[['متر','m',1],['كيلومتر','km',1000],['سنتيمتر','cm',.01],['ميل','mi',1609.344]],weight:[['كيلوغرام','kg',1],['غرام','g',.001],['رطل','lb',.45359237],['طن متري','t',1000]]};
+function fillUnits(){const type=document.getElementById('unitType').value,from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');let opts=type==='temperature'?[['سيلسيوس','C'],['فهرنهايت','F'],['كلفن','K']]:unitSets[type];from.innerHTML='';to.innerHTML='';opts.forEach((u,i)=>{from.add(new Option(u[0],u[1]));to.add(new Option(u[0],u[1]))});if(opts.length>1)to.selectedIndex=1;document.getElementById('unitResult').textContent=''}
+document.getElementById('unitType').addEventListener('change',fillUnits);
+document.getElementById('convertUnit').addEventListener('click',()=>{const raw=document.getElementById('unitValue').value,from=document.getElementById('unitFrom').value,to=document.getElementById('unitTo').value,out=document.getElementById('unitResult');if(raw===''||!Number.isFinite(Number(raw))){out.textContent='أدخل قيمة صحيحة أولاً.';return}let value=Number(raw),result=value;if(from!==to){if(from==='C')result=to==='F'?value*9/5+32:value+273.15;else if(from==='F')result=to==='C'?(value-32)*5/9:(value-32)*5/9+273.15;else if(from==='K')result=to==='C'?value-273.15:(value-273.15)*9/5+32;else{const opts=unitSets[document.getElementById('unitType').value],a=opts.find(x=>x[1]===from),b=opts.find(x=>x[1]===to);result=value*a[2]/b[2]}}out.textContent='النتيجة: '+result.toLocaleString('ar-IQ',{maximumFractionDigits:6})+' '+to});
+function updateLocalClock(){const now=new Date();document.getElementById('localClock').textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('localDate').textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+fillUnits();updateLocalClock();document.getElementById('refreshClock').addEventListener('click',updateLocalClock);
 \n</script>
 </body>
 </html>
