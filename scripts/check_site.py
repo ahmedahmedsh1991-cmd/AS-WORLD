@@ -1,53 +1,102 @@
 #!/usr/bin/env python3
-"""Static integrity checks for the AS WORLD site."""
+"""Static integrity checks for every AS WORLD HTML page and its published sitemap."""
 import json
 import re
 import sys
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / "index.html"
+BASE = "https://ahmedahmedsh1991-cmd.github.io/AS-WORLD"
 DATA = ROOT / "data" / "breaking.json"
+SITEMAP = ROOT / "sitemap.xml"
 
 class SiteParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids = []
-        self.anchors = []
-        self.links = []
+        self.ids, self.anchors, self.links, self.scripts = [], [], [], []
+        self.current_script = None
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
         if tag == "a":
             href = attrs.get("href", "")
+            self.links.append((href, attrs.get("target"), attrs.get("rel", "")))
             if href.startswith("#") and len(href) > 1:
                 self.anchors.append(href[1:])
-            if href.startswith("https://"):
-                self.links.append((href, attrs.get("target"), attrs.get("rel", "")))
+        if tag == "script":
+            script_type = attrs.get("type", "").lower()
+            if script_type in ("", "text/javascript", "application/javascript", "module"):
+                self.current_script = []
+    def handle_data(self, data):
+        if self.current_script is not None:
+            self.current_script.append(data)
+    def handle_endtag(self, tag):
+        if tag == "script" and self.current_script is not None:
+            self.scripts.append("".join(self.current_script))
+            self.current_script = None
 
 def fail(message):
     print("ERROR:", message)
     sys.exit(1)
 
-html = HTML.read_text(encoding="utf-8")
-parser = SiteParser()
-parser.feed(html)
-duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
-if duplicates:
-    fail("Duplicate HTML IDs: " + ", ".join(duplicates))
-missing = sorted(set(parser.anchors) - set(parser.ids))
-if missing:
-    fail("Broken internal anchors: " + ", ".join(missing))
-for href, target, rel in parser.links:
-    if target == "_blank" and "noopener" not in rel:
-        fail("External new-tab link missing rel=noopener: " + href)
+html_files = [ROOT / "index.html"] + sorted((ROOT / "pages").glob("*.html"))
+if len(html_files) < 2:
+    fail("Expected homepage and dedicated guide pages")
+all_scripts = []
+total_ids = total_links = 0
+for path in html_files:
+    html = path.read_text(encoding="utf-8")
+    parser = SiteParser()
+    parser.feed(html)
+    duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+    if duplicates:
+        fail(f"{path.relative_to(ROOT)} has duplicate IDs: {', '.join(duplicates)}")
+    missing = sorted(set(parser.anchors) - set(parser.ids))
+    if missing:
+        fail(f"{path.relative_to(ROOT)} has broken internal anchors: {', '.join(missing)}")
+    if not re.search(r"<title>\s*.+?\s*</title>", html, re.I | re.S):
+        fail(f"{path.relative_to(ROOT)} is missing a title")
+    if not re.search(r'<meta\s+name=["\']description["\']\s+content=["\'][^"\']{40,}', html, re.I):
+        fail(f"{path.relative_to(ROOT)} is missing a useful meta description")
+    canonical = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', html, re.I)
+    if not canonical or not canonical.group(1).startswith(BASE):
+        fail(f"{path.relative_to(ROOT)} is missing a valid canonical URL")
+    for href, target, rel in parser.links:
+        if target == "_blank" and "noopener" not in rel:
+            fail(f"{path.relative_to(ROOT)} has external new-tab link missing noopener: {href}")
+        if href.startswith(("./", "../")):
+            local = (path.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+            if not local.exists():
+                fail(f"{path.relative_to(ROOT)} has broken local link: {href}")
+    total_ids += len(parser.ids)
+    total_links += len(parser.links)
+    all_scripts.extend((path.relative_to(ROOT).as_posix(), s) for s in parser.scripts)
 
-dynamic_ids = set(re.findall(r"\.id\s*=\s*['\"]([^'\"]+)['\"]", html))
-for element_id in re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", html):
-    if element_id not in parser.ids and element_id not in dynamic_ids:
+# Check literal JavaScript ID lookups against existing or dynamically-created IDs.
+homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+homepage_parser = SiteParser()
+homepage_parser.feed(homepage)
+dynamic_ids = set(re.findall(r"\.id\s*=\s*['\"]([^'\"]+)['\"]", homepage))
+for element_id in re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", homepage):
+    if element_id not in homepage_parser.ids and element_id not in dynamic_ids:
         fail("JavaScript references missing element ID: " + element_id)
+
+# Parse every inline JavaScript block with Node.js in the workflow.
+with tempfile.TemporaryDirectory() as temp:
+    for index, (source, script) in enumerate(all_scripts):
+        if not script.strip():
+            continue
+        script_path = Path(temp) / f"script_{index}.js"
+        script_path.write_text(script, encoding="utf-8")
+        import subprocess
+        result = subprocess.run(["node", "--check", str(script_path)], capture_output=True, text=True)
+        if result.returncode:
+            fail(f"JavaScript syntax error in {source}: {result.stderr.strip()}")
 
 data = json.loads(DATA.read_text(encoding="utf-8"))
 items = data.get("items")
@@ -61,4 +110,22 @@ for index, item in enumerate(items):
         fail(f"News item {index} has missing/invalid category")
     if item.get("url") and not item["url"].startswith("https://"):
         fail(f"News item {index} has a non-HTTPS URL")
-print(f"AS WORLD checks passed: {len(parser.ids)} IDs, {len(parser.anchors)} internal links, {len(items)} news items.")
+    if not item.get("title") or not item.get("source"):
+        fail(f"News item {index} is missing title or source")
+
+# Ensure sitemap is valid XML and lists every HTML page exactly once.
+try:
+    root = ET.parse(SITEMAP).getroot()
+except ET.ParseError as exc:
+    fail(f"sitemap.xml is invalid XML: {exc}")
+ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+listed = [node.text for node in root.findall("sm:url/sm:loc", ns)]
+expected = {BASE + "/"} | {BASE + "/" + p.relative_to(ROOT).as_posix() for p in html_files if p.name != "index.html"}
+if len(listed) != len(set(listed)):
+    fail("sitemap.xml contains duplicate URLs")
+if set(listed) != expected:
+    missing = sorted(expected - set(listed))
+    stale = sorted(set(listed) - expected)
+    fail(f"sitemap coverage mismatch; missing={missing}; stale={stale}")
+
+print(f"AS WORLD checks passed: {len(html_files)} HTML pages, {total_ids} IDs, {total_links} links, {len(items)} news items, sitemap complete, inline JavaScript syntax valid.")
