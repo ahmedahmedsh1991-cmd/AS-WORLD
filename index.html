@@ -24,7 +24,7 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <body>
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
-<nav class="menu"><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+<nav class="menu"><a href="#finance-tools">المال والأعمال</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
 <div class="hero">
@@ -111,6 +111,15 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 </div>
 <div class="notice">تنبيه: بعض الخدمات توفر استخداماً مجانياً محدوداً، وقد تتطلب حساباً أو تكون بعض ميزاتها مدفوعة. لا ترفع كلمات المرور أو المعلومات الشخصية أو الملفات الحساسة إلى أدوات خارجية، وتحقق من النتائج المهمة قبل الاعتماد عليها.</div>
 </section>
+\n
+<section id="finance-tools">
+<div class="section-head"><div><h2>حاسبات المال والأعمال</h2><p>أدوات حسابية سريعة تساعدك في تقدير الأسعار والأرباح والخصومات.</p></div></div>
+<div class="tools">
+<div class="toolbox"><h3>حساب الربح أو الخسارة</h3><div class="toolrow"><input id="buyCost" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي التكلفة"><input id="sellTotal" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي البيع"></div><button class="primary" style="margin-top:10px" id="calcProfit">احسب النتيجة</button><p class="result" id="profitResult" aria-live="polite"></p><p style="color:var(--muted);font-size:12px">النتيجة = إجمالي البيع − إجمالي التكلفة، بنفس العملة التي أدخلتها.</p></div>
+<div class="toolbox"><h3>حساب السعر بعد الخصم</h3><div class="toolrow"><input id="originalPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="السعر الأصلي"><input id="discountRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="الخصم %"></div><button class="primary" style="margin-top:10px" id="calcDiscount">احسب السعر</button><p class="result" id="discountResult" aria-live="polite"></p></div>
+</div>
+<div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
+</section>
 \n<section id="tools"><div class="section-head"><div><h2>أدوات مفيدة</h2><p>أدوات بسيطة تعمل مباشرة داخل الصفحة.</p></div></div>
 <div class="tools">
 <div class="toolbox"><h3>حساب النسبة المئوية</h3><div class="toolrow"><input id="amount" type="number" inputmode="decimal" placeholder="المبلغ"><input id="percent" type="number" inputmode="decimal" placeholder="النسبة %"></div><button class="primary" style="margin-top:10px" id="calcPercent">احسب</button><p class="result" id="percentResult" aria-live="polite"></p></div>
@@ -128,6 +137,9 @@ document.getElementById('searchBtn').addEventListener('click',()=>{category='all
 search.addEventListener('input',apply);
 document.getElementById('calcPercent').addEventListener('click',()=>{const a=Number(document.getElementById('amount').value),p=Number(document.getElementById('percent').value);document.getElementById('percentResult').textContent=document.getElementById('amount').value!==''&&document.getElementById('percent').value!==''?(a*p/100).toLocaleString('en-US'):'أدخل المبلغ والنسبة أولاً.'});
 document.getElementById('calcSum').addEventListener('click',()=>{const a=document.getElementById('num1').value,b=document.getElementById('num2').value;document.getElementById('sumResult').textContent=a!==''&&b!==''?(Number(a)+Number(b)).toLocaleString('en-US'):'أدخل الرقمين أولاً.'});
-</script>
+
+document.getElementById('calcProfit').addEventListener('click',()=>{const a=document.getElementById('buyCost').value,b=document.getElementById('sellTotal').value,out=document.getElementById('profitResult');if(a===''||b===''||Number(a)<0||Number(b)<0){out.textContent='أدخل قيمتين صحيحتين غير سالبتين.';return}const d=Number(b)-Number(a);out.textContent=d>0?'الربح: '+d.toLocaleString('en-US'):d<0?'الخسارة: '+Math.abs(d).toLocaleString('en-US'):'لا يوجد ربح أو خسارة.'});
+document.getElementById('calcDiscount').addEventListener('click',()=>{const a=document.getElementById('originalPrice').value,p=document.getElementById('discountRate').value,out=document.getElementById('discountResult');if(a===''||p===''||Number(a)<0||Number(p)<0||Number(p)>100){out.textContent='أدخل سعراً صحيحاً وخصماً بين 0 و100.';return}const final=Number(a)*(1-Number(p)/100);out.textContent='السعر بعد الخصم: '+final.toLocaleString('en-US')});
+\n</script>
 </body>
 </html>
