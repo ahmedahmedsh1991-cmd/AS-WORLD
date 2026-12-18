@@ -77,6 +77,16 @@ for path in html_files:
     total_links += len(parser.links)
     all_scripts.extend((path.relative_to(ROOT).as_posix(), s) for s in parser.scripts)
 
+# Keep interactive controls predictable and mobile/screen-reader friendly.
+for path in html_files:
+    html = path.read_text(encoding="utf-8")
+    for match in re.finditer(r"<button\\b(?![^>]*\\btype=)[^>]*>", html, re.I):
+        fail(f"{path.relative_to(ROOT)} has button without explicit type: {match.group(0)}")
+    for match in re.finditer(r"<input\\b[^>]*>", html, re.I):
+        tag = match.group(0)
+        if not re.search(r"\\b(?:aria-label|aria-labelledby|title)\\s*=", tag, re.I):
+            fail(f"{path.relative_to(ROOT)} has input without an accessible label: {tag}")
+
 # Check literal JavaScript ID lookups against existing or dynamically-created IDs.
 homepage = (ROOT / "index.html").read_text(encoding="utf-8")
 homepage_parser = SiteParser()
