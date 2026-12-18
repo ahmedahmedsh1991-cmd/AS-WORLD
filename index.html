@@ -449,9 +449,25 @@ function openCategory(targetId){
  const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
- const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));body.append(copy);
+ const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);setupClonedTools(copy);
  screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');
  history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
+}
+function setupClonedTools(root){
+ const get=id=>root.querySelector('[data-clone-id="'+id+'"]');
+ const bind=(id,fn)=>{const el=get(id);if(el)el.addEventListener('click',fn)};
+ const value=id=>get(id)?.value??'';
+ const result=id=>get(id);
+ bind('calcPercent',()=>{const a=value('amount'),p=value('percent'),out=result('percentResult');if(!out)return;out.textContent=a!==''&&p!==''?(Number(a)*Number(p)/100).toLocaleString('en-US'):'أدخل المبلغ والنسبة أولاً.'});
+ bind('calcSum',()=>{const a=value('num1'),b=value('num2'),out=result('sumResult');if(out)out.textContent=a!==''&&b!==''?(Number(a)+Number(b)).toLocaleString('en-US'):'أدخل الرقمين أولاً.'});
+ bind('calcProfit',()=>{const a=value('buyCost'),b=value('sellTotal'),out=result('profitResult');if(!out)return;if(a===''||b===''||Number(a)<0||Number(b)<0){out.textContent='أدخل قيمتين صحيحتين غير سالبتين.';return}const d=Number(b)-Number(a);out.textContent=d>0?'الربح: '+d.toLocaleString('en-US'):d<0?'الخسارة: '+Math.abs(d).toLocaleString('en-US'):'لا يوجد ربح أو خسارة.'});
+ bind('calcDiscount',()=>{const a=value('originalPrice'),p=value('discountRate'),out=result('discountResult');if(!out)return;if(a===''||p===''||Number(a)<0||Number(p)<0||Number(p)>100){out.textContent='أدخل سعراً صحيحاً وخصماً بين 0 و100.';return}out.textContent='السعر بعد الخصم: '+(Number(a)*(1-Number(p)/100)).toLocaleString('en-US')});
+ const type=get('unitType'),from=get('unitFrom'),to=get('unitTo'),unitResult=get('unitResult');
+ const fill=()=>{if(!type||!from||!to)return;const opts=type.value==='temperature'?[['سيلسيوس','C'],['فهرنهايت','F'],['كلفن','K']]:unitSets[type.value];from.replaceChildren();to.replaceChildren();opts.forEach((u,i)=>{from.add(new Option(u[0],u[1]));to.add(new Option(u[0],u[1]))});if(opts.length>1)to.selectedIndex=1;if(unitResult)unitResult.textContent=''};
+ if(type){type.addEventListener('change',fill);fill()}
+ bind('convertUnit',()=>{if(!from||!to||!unitResult)return;const raw=value('unitValue'),a=from.value,b=to.value;if(raw===''||!Number.isFinite(Number(raw))){unitResult.textContent='أدخل قيمة صحيحة أولاً.';return}const n=Number(raw);if(type.value==='temperature'&&((a==='K'&&n<0)||(a==='C'&&n< -273.15)||(a==='F'&&n< -459.67))){unitResult.textContent='درجة الحرارة أقل من الصفر المطلق، أدخل قيمة صحيحة.';return}let out=n;if(a!==b){if(a==='C')out=b==='F'?n*9/5+32:n+273.15;else if(a==='F')out=b==='C'?(n-32)*5/9:(n-32)*5/9+273.15;else if(a==='K')out=b==='C'?n-273.15:(n-273.15)*9/5+32;else{const opts=unitSets[type.value],x=opts.find(v=>v[1]===a),y=opts.find(v=>v[1]===b);out=n*x[2]/y[2]}}unitResult.textContent='النتيجة: '+out.toLocaleString('ar-IQ',{maximumFractionDigits:6})+' '+b});
+ const clock=()=>{const now=new Date(),time=get('localClock'),date=get('localDate');if(time)time.textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(date)date.textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
+ clock();bind('refreshClock',clock);
 }
 function closeCategory(){
  const screen=document.getElementById('categoryScreen');if(screen)screen.classList.remove('visible');
