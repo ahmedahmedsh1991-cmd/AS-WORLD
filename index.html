@@ -206,6 +206,11 @@ body.category-screen-open{overflow:hidden}
 @media(max-width:560px){#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cards.grid>.card{min-height:190px;padding:13px;border-radius:15px}#cards.grid>.card .ico{width:42px;height:42px;font-size:21px}#cards.grid>.card h3{font-size:15px}#cards.grid>.card p{font-size:11px}.world-portals{grid-template-columns:1fr}.world-portal{min-height:88px}.category-screen-content .grid{grid-template-columns:1fr}.guide-links{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-library summary{align-items:flex-start;flex-direction:column}}
 @media(max-width:350px){#cards.grid{grid-template-columns:1fr}}
 
+
+/* المحتوى التفصيلي لا يظهر في الصفحة الرئيسية؛ يظهر فقط داخل صفحة القسم المختار */
+#categoryContentStore[hidden]{display:none!important}
+.category-screen-content .nested-news-sources{margin-top:18px;border-color:rgba(214,182,109,.32)}
+.category-screen-content .nested-news-sources>summary{font-size:17px}
 </style>
 </head>
 <body>
@@ -894,6 +899,26 @@ foldableSectionIds.forEach(id=>{
  [...section.children].forEach(child=>{if(child!==head)content.append(child)});
  details.append(summary,content);section.append(details);head.remove();section.dataset.foldReady='1';
 });
+
+/* جمع مصادر الأخبار داخل قسم الأخبار، وإخفاء محتوى المجالات من الصفحة الرئيسية.
+   تبقى الأقسام محفوظة داخل مخزن الصفحة وتُعرض عند فتح القسم المناسب. */
+const latestNewsSection=document.getElementById('latest-news');
+const newsSourcesSection=document.getElementById('news-sources');
+const latestNewsContent=latestNewsSection?.querySelector(':scope > details.fold-section > .fold-content');
+const newsSourcesContent=newsSourcesSection?.querySelector(':scope > details.fold-section > .fold-content');
+if(latestNewsContent&&newsSourcesContent){
+ const nested=document.createElement('details');nested.className='fold-section nested-news-sources';
+ const nestedSummary=document.createElement('summary');nestedSummary.textContent='مصادر الأخبار';
+ const nestedContent=document.createElement('div');nestedContent.className='fold-content';
+ [...newsSourcesContent.children].forEach(node=>nestedContent.append(node));
+ nested.append(nestedSummary,nestedContent);
+ latestNewsContent.append(nested);
+ newsSourcesSection.remove();
+}
+let categoryStore=document.getElementById('categoryContentStore');
+if(!categoryStore){categoryStore=document.createElement('div');categoryStore.id='categoryContentStore';categoryStore.hidden=true;document.querySelector('main')?.append(categoryStore)}
+foldableSectionIds.forEach(id=>{const section=document.getElementById(id);if(section&&section!==latestNewsSection&&section.parentElement!==categoryStore)categoryStore.append(section)});
+if(latestNewsSection&&latestNewsSection.parentElement!==categoryStore)categoryStore.append(latestNewsSection);
 
 /* فتح بطاقة القسم كصفحة داخلية مستقلة بدلاً من النزول إلى مكانها */
 const directory=document.getElementById('cards');
