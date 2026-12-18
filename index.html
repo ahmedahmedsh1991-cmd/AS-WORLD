@@ -787,19 +787,23 @@ async function loadASWorldNews(){
  status.textContent='جارٍ تحديث العناوين من المصادر…';if(button)button.disabled=true;
  const results=[];
  try{
-  for(const feed of asNewsFeeds){
+  const feedResults=await Promise.all(asNewsFeeds.map(async feed=>{
    try{
     const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
     const response=await fetch(endpoint,{headers:{'Accept':'application/json'}});
-    if(!response.ok)continue;
+    if(!response.ok)return [];
     const data=await response.json();
-    if(data.status!=='ok'||!Array.isArray(data.items))continue;
-    data.items.slice(0,5).forEach(item=>{
-     if(!item.title||!item.link)return;
-     results.push({title:safeNewsText(item.title),link:item.link,source:feed.name,timestamp:item.pubDate?Date.parse(item.pubDate):0,date:item.pubDate?new Date(item.pubDate).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''});
-    });
-   }catch(error){}
-  }
+    if(data.status!=='ok'||!Array.isArray(data.items))return [];
+    return data.items.slice(0,5).filter(item=>item.title&&item.link).map(item=>({
+     title:safeNewsText(item.title),
+     link:item.link,
+     source:feed.name,
+     timestamp:item.pubDate?Date.parse(item.pubDate):0,
+     date:item.pubDate?new Date(item.pubDate).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''
+    }));
+   }catch(error){return []}
+  }));
+  feedResults.flat().forEach(item=>results.push(item));
   const unique=[...new Map(results.map(x=>[x.link,x])).values()].sort((a,b)=>b.timestamp-a.timestamp);
   renderNewsItems(unique);
   status.textContent=unique.length?'تم تحميل '+unique.length+' عنواناً. آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'تعذر جلب العناوين الآن؛ قد يكون مزود الموجز متوقفاً مؤقتاً.';
