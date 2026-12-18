@@ -166,6 +166,46 @@ body.category-screen-open{overflow:hidden}
 .guide-links a:hover{border-color:var(--gold)}
 @media(max-width:560px){#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#cards .card{padding:12px}#cards .card h3{font-size:15px}#cards .card p{font-size:12px}.world-portal{min-height:120px;padding:17px}.world-portal-icon{font-size:38px}.guide-links{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-library summary{align-items:flex-start;flex-direction:column}.guide-library summary:after{position:absolute;left:18px}}
 @media(max-width:360px){#cards.grid{grid-template-columns:1fr}}
+
+/* AS WORLD 2026: إعادة بناء تجربة التصفح بهرمية واضحة */
+#sections{padding-top:20px}
+#sections>.section-head{padding:18px 20px;margin-bottom:16px;border:1px solid rgba(214,182,109,.32);border-radius:18px;background:linear-gradient(110deg,rgba(20,48,76,.98),rgba(8,24,42,.95))}
+#sections>.section-head h2{font-size:clamp(23px,4vw,30px)}
+#filters{display:none!important}
+#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#cards.grid>.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:190px;padding:18px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#142f4b 0%,#0b1b30 78%);border:1px solid rgba(120,170,215,.24);text-align:right;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#cards.grid>.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:.85}
+#cards.grid>.card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;left:-48px;bottom:-58px;background:rgba(77,163,255,.08);pointer-events:none}
+#cards.grid>.card:hover{transform:translateY(-3px);border-color:rgba(214,182,109,.7);box-shadow:0 12px 28px #0003}
+#cards.grid>.card .ico{width:48px;height:48px;margin:0 0 12px;border:1px solid rgba(214,182,109,.25);border-radius:15px;background:linear-gradient(145deg,#214a70,#102945);font-size:24px}
+#cards.grid>.card .tag{margin:0 0 4px;font-size:11px}
+#cards.grid>.card h3{font-size:17px;margin:0 0 6px;line-height:1.5}
+#cards.grid>.card p{font-size:12px;line-height:1.7;margin:0 0 12px;color:#b8c8da}
+#cards.grid>.card a{margin-top:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.22);color:#9dccff;font-weight:700}
+.world-portals{margin:14px 0 22px;gap:12px}
+.world-portal{min-height:112px;padding:19px;border-radius:20px;box-shadow:0 12px 30px #0002}
+.iraq-portal{background:linear-gradient(135deg,#173d39,#0b1b30);border-color:rgba(89,190,140,.45)}
+.global-portal{background:linear-gradient(135deg,#18385d,#0b1b30);border-color:rgba(90,160,230,.45)}
+.category-screen{background:radial-gradient(ellipse at 90% 0%,#183e62 0,transparent 42%),linear-gradient(145deg,#071525,#0c2138 72%,#071525)}
+.category-screen-bar{padding:12px 0 18px}
+.category-back{background:#173653;border-color:rgba(214,182,109,.45);font-weight:700}
+.category-screen-title{font-size:clamp(23px,5vw,30px)}
+.category-screen-content{max-width:900px}
+.category-screen-content .section-head{padding:15px 17px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(150,190,225,.16)}
+.category-screen-content .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.category-screen-content .card{min-height:150px;padding:15px;border-radius:15px}
+.category-screen-content .card .ico{margin-bottom:9px}
+.category-screen-content .fold-section{border-color:rgba(214,182,109,.3)}
+.guide-library{margin-top:22px}
+.guide-library details{border:1px solid rgba(214,182,109,.32);border-radius:16px;background:linear-gradient(140deg,#102945,#091a2d);padding:0 16px}
+.guide-library summary{cursor:pointer;list-style:none;padding:16px 2px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.guide-library summary::-webkit-details-marker{display:none}
+.guide-library summary small{color:var(--muted);font-weight:400}
+.guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 0 16px}
+.guide-links a{padding:10px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff12;color:#c9def3;font-size:13px}
+@media(max-width:560px){#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cards.grid>.card{min-height:190px;padding:13px;border-radius:15px}#cards.grid>.card .ico{width:42px;height:42px;font-size:21px}#cards.grid>.card h3{font-size:15px}#cards.grid>.card p{font-size:11px}.world-portals{grid-template-columns:1fr}.world-portal{min-height:88px}.category-screen-content .grid{grid-template-columns:1fr}.guide-links{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-library summary{align-items:flex-start;flex-direction:column}}
+@media(max-width:350px){#cards.grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -188,7 +228,7 @@ body.category-screen-open{overflow:hidden}
 
 <section id="sections">
 <div class="section-head"><div><h2>استكشف الأقسام</h2><p>اختر المجال الذي تريد الوصول إليه.</p></div></div>
-<div class="filters" id="filters">
+<div class="filters" id="filters" aria-hidden="true">
 <button class="filter active" data-filter="all"><span class="filter-icon" aria-hidden="true">🌐</span><span>الكل</span><span class="filter-arrow" aria-hidden="true">←</span></button>
 <button class="filter" data-filter="news"><span class="filter-icon" aria-hidden="true">📰</span><span>الأخبار</span><span class="filter-arrow" aria-hidden="true">←</span></button>
 <button class="filter" data-filter="sports"><span class="filter-icon" aria-hidden="true">🏆</span><span>الرياضة</span><span class="filter-arrow" aria-hidden="true">←</span></button>
@@ -574,6 +614,8 @@ function closeCategory(){
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
+cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault();const key=card.dataset.cat,target=categoryTargets[key];if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم')}})});
+document.querySelectorAll('[data-brief-portal]').forEach(portal=>portal.addEventListener('click',event=>{event.preventDefault();selectedDailyBriefPortal=portal.dataset.briefPortal||'all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';openCategory('latest-news',selectedDailyBriefPortal==='iraq'?'بوابة العراق':'بوابة العالم',true)}));
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
 document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
 search.addEventListener('input',apply);search.addEventListener('keydown',e=>{if(e.key==='Enter'){category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})}});
