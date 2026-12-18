@@ -63,5 +63,5 @@ payload = {
 }
 out = Path("data/breaking.json")
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Published {len(payload['items'])} recent headlines; {urgent_count} marked urgent")
