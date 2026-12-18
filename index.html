@@ -594,16 +594,21 @@ function openCategory(targetId,customTitle,portalMode=false){
  }
  copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);
  const resourceCards=[...copy.querySelectorAll('.card')];
+ copy.querySelectorAll('.grid').forEach(grid=>{let previous='';[...grid.querySelectorAll(':scope > .card')].forEach(card=>{const tag=card.querySelector('.tag')?.textContent?.trim()||'موارد القسم';if(tag!==previous){const heading=document.createElement('h2');heading.className='category-subgroup-heading';heading.textContent=tag;grid.insertBefore(heading,card);previous=tag}})});
+ const emptyState=document.createElement('p');emptyState.className='category-empty';emptyState.textContent='ماكو نتائج مطابقة. جرّب كلمة بحث ثانية.';emptyState.hidden=true;
  if(resourceCards.length>3){
   const toolbar=document.createElement('div');toolbar.className='category-search';
   const searchLabel=document.createElement('label');searchLabel.textContent='ابحث داخل هذا القسم';searchLabel.className='category-search-label';
   const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='اكتب اسم الخدمة أو الموضوع…';searchInput.setAttribute('aria-label','ابحث داخل هذا القسم');
-  const count=document.createElement('p');count.className='category-search-count';count.setAttribute('aria-live','polite');count.textContent='عدد النتائج: '+resourceCards.length;
-  searchLabel.append(searchInput);toolbar.append(searchLabel,count);body.insertBefore(toolbar,copy);
+  const count=document.createElement('p');count.className='category-search-count';count.setAttribute('aria-live','polite');count.textContent='عدد العناصر: '+resourceCards.length;
+  searchLabel.append(searchInput);toolbar.append(searchLabel,count);body.insertBefore(toolbar,copy);body.append(emptyState);
   searchInput.addEventListener('input',()=>{
-   const q=searchInput.value.trim().toLocaleLowerCase('ar');
+   const normalize=value=>value.toLocaleLowerCase('ar').normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+   const q=normalize(searchInput.value);
    let shown=0;
-   resourceCards.forEach(card=>{const match=card.textContent.toLocaleLowerCase('ar').includes(q);card.hidden=!match;if(match)shown++});
+   resourceCards.forEach(card=>{const match=normalize(card.textContent).includes(q);card.hidden=!match;if(match)shown++});
+   copy.querySelectorAll('.category-subgroup-heading').forEach(head=>{let next=head.nextElementSibling,hasVisible=false;while(next&&!next.classList.contains('category-subgroup-heading')){if(next.matches('.card')&&!next.hidden)hasVisible=true;next=next.nextElementSibling}head.hidden=!!q&&!hasVisible});
+   emptyState.hidden=shown!==0;
    count.textContent=q?'النتائج المطابقة: '+shown:'عدد العناصر: '+resourceCards.length;
   });
  }
