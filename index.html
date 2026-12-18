@@ -30,6 +30,18 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 .fold-description{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
 .fold-content{padding:0 0 18px}
 
+
+/* دليل الأقسام: بطاقات مستطيلة متتابعة، واحدة تحت الأخرى، مع الحفاظ على الأيقونات */
+#cards.grid{display:grid;grid-template-columns:1fr;gap:12px}
+#cards.grid>.card{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;column-gap:13px;padding:15px 17px;min-height:112px;text-align:right}
+#cards.grid>.card .ico{grid-column:1;grid-row:1/5;justify-self:center;align-self:center;margin:0;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#1a3b5b;font-size:25px}
+#cards.grid>.card .tag,#cards.grid>.card h3,#cards.grid>.card p,#cards.grid>.card a{grid-column:2}
+#cards.grid>.card .tag{margin:0 0 3px}
+#cards.grid>.card h3{margin:0 0 4px}
+#cards.grid>.card p{margin:0 0 7px}
+#cards.grid>.card a{justify-self:start}
+@media(max-width:430px){#cards.grid>.card{min-height:104px;padding:13px 14px;grid-template-columns:50px minmax(0,1fr)}#cards.grid>.card .ico{width:46px;height:46px;font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -153,15 +165,23 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <div class="notice">تحقق من اسم جهة التوظيف وعنوانها الرسمي قبل إرسال بياناتك. لا تدفع رسوماً مقابل وعد بالتوظيف ولا تشارك كلمات المرور أو رموز التحقق.</div>
 </section>
 
+
 <section id="religion-hub">
-<div class="section-head"><div><h2>القرآن والعبادات</h2><p>مصادر رقمية للقراءة والأذكار والتقويم الإسلامي؛ تحقق من مواقيت الصلاة وفق مدينتك والجهة المعتمدة لديك.</p></div></div>
+<div class="section-head"><div><h2>القسم الديني – مدرسة أهل البيت (عليهم السلام)</h2><p>مساحة مخصصة للمحتوى الشيعي الإمامي: الصلاة، القرآن، الأدعية والزيارات، الفقه، المناسبات، وخدمة زوار العتبات المقدسة.</p></div></div>
+<div class="notice">مواقيت الصلاة تختلف حسب المدينة والضوابط الشرعية المعتمدة. اعرضنا روابط المصادر الرسمية أدناه، ولا نعتمد توقيتاً موحداً لكل المدن.</div>
 <div class="grid">
-<article class="card"><div class="ico">📖</div><span class="tag">القرآن الكريم</span><h3>مصحف القرآن</h3><p>قراءة القرآن الكريم والاستماع إلى التلاوات والبحث في السور والآيات.</p><a href="https://quran.com/" target="_blank" rel="noopener noreferrer">افتح المصحف ←</a></article>
-<article class="card"><div class="ico">🤲</div><span class="tag">الأذكار والأدعية</span><h3>حصن المسلم</h3><p>مرجع للأذكار والأدعية اليومية المأثورة.</p><a href="https://hisnmuslim.com/" target="_blank" rel="noopener noreferrer">افتح حصن المسلم ←</a></article>
-<article class="card"><div class="ico">🗓️</div><span class="tag">التقويم الهجري</span><h3>التاريخ الهجري</h3><p>تعرف على التاريخ الهجري والمناسبات الإسلامية عبر تقويم موثوق.</p><a href="https://www.islamicfinder.org/islamic-calendar/" target="_blank" rel="noopener noreferrer">افتح التقويم ←</a></article>
-<article class="card"><div class="ico">🕌</div><span class="tag">مواقيت الصلاة</span><h3>مواقيت الصلاة</h3><p>اختر مدينتك وطريقة الحساب المناسبة، وتحقق من التوقيت المحلي.</p><a href="https://www.islamicfinder.org/world/" target="_blank" rel="noopener noreferrer">حدد مدينتك ←</a></article>
+<article class="card"><div class="ico">🕌</div><span class="tag">مواقيت الصلاة – كربلاء</span><h3>الأوقات الشرعية في كربلاء المقدسة</h3><p>مواقيت الصبح والظهرين والعشائين والشروق ومنتصف الليل من موقع شبكة الكفيل.</p><a href="https://www.main.home.alkafeel.net/?lang=ar" target="_blank" rel="noopener noreferrer">اعرض مواقيت كربلاء ←</a></article>
+<article class="card"><div class="ico">🕌</div><span class="tag">مواقيت الصلاة – النجف</span><h3>الأوقات الشرعية في النجف الأشرف</h3><p>مواقيت الصلاة المنشورة من الموقع الرسمي للعتبة العلوية المقدسة.</p><a href="https://www.imamali.net/index.php?fid=1" target="_blank" rel="noopener noreferrer">اعرض مواقيت النجف ←</a></article>
+<article class="card"><div class="ico">📍</div><span class="tag">العتبات والمزارات</span><h3>دليل الأماكن المقدسة في كربلاء</h3><p>معلومات عن مرقد الإمام الحسين وأبي الفضل العباس والمقامات والمزارات.</p><a href="https://main.home.alkafeel.net/muharram?lang=ar" target="_blank" rel="noopener noreferrer">افتح دليل الزائر ←</a></article>
+<article class="card"><div class="ico">🕋</div><span class="tag">العتبة الحسينية</span><h3>العتبة الحسينية المقدسة</h3><p>الأخبار، الزيارات، البث المباشر، المعارف الحسينية والخدمات الإلكترونية.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي ←</a></article>
+<article class="card"><div class="ico">🕯️</div><span class="tag">العتبة العباسية</span><h3>العتبة العباسية المقدسة – شبكة الكفيل</h3><p>أخبار العتبة، البث المباشر، دليل الزائر، الخدمات والزيارات بالإنابة.</p><a href="https://www.main.home.alkafeel.net/?lang=ar" target="_blank" rel="noopener noreferrer">زيارة شبكة الكفيل ←</a></article>
+<article class="card"><div class="ico">📿</div><span class="tag">الأدعية والزيارات</span><h3>الأدعية والزيارات المأثورة</h3><p>مصادر للزيارات والأدعية والمناسبات الدينية من مواقع العتبات المقدسة.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">استكشف المصادر ←</a></article>
+<article class="card"><div class="ico">📚</div><span class="tag">الفقه والاستفتاءات</span><h3>المسائل الشرعية وفق فتاوى المرجعية</h3><p>الرجوع إلى الموقع الرسمي لسماحة السيد السيستاني لمعرفة الأحكام والاستفتاءات.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للمرجعية ←</a></article>
+<article class="card"><div class="ico">📅</div><span class="tag">المناسبات والمواسم</span><h3>المناسبات الإسلامية الشيعية</h3><p>متابعة مواسم محرم وصفر وشهر رمضان والأعياد والزيارات المليونية من مصادر العتبات.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">تابع أخبار المناسبات ←</a></article>
+<article class="card"><div class="ico">🎥</div><span class="tag">البث المباشر</span><h3>البث من العتبات المقدسة</h3><p>مشاهدة البث والفعاليات المنشورة على القنوات والمواقع الرسمية.</p><a href="https://imamhussain.gov.iq/arabic/live" target="_blank" rel="noopener noreferrer">شاهد البث الرسمي ←</a></article>
+<article class="card"><div class="ico">🧭</div><span class="tag">الزيارة والخدمات</span><h3>خدمات الزائرين في كربلاء والنجف</h3><p>أدلة الزائر والمرافق والخدمات المرتبطة بالعتبات المقدسة.</p><a href="https://main.home.alkafeel.net/muharram?lang=ar" target="_blank" rel="noopener noreferrer">افتح دليل الزائر ←</a></article>
 </div>
-<div class="notice">مواقيت الصلاة قد تختلف بحسب الموقع وطريقة الحساب؛ اعتمد التقويم الرسمي أو المرجع الديني المعتمد في منطقتك عند الحاجة.</div>
+<div class="notice">هذا القسم يجمع روابط ومصادر شيعية إمامية، ولا يصدر فتاوى من تلقاء نفسه. في المسائل الشرعية الخاصة ارجع إلى مكتب المرجع الذي تتبعه. سنضيف اختيار المدينة ومواقيتها داخل الموقع بعد ربط مصدر بيانات موثوق ومناسب.</div>
 </section>
 
 <section id="entertainment-hub">
