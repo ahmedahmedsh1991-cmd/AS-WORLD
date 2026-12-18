@@ -1,0 +1,19 @@
+name: AS WORLD site integrity
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate site structure and news data
+        run: python3 scripts/check_site.py
+      - name: Check news fetcher syntax
+        run: python3 -m py_compile scripts/fetch_breaking_news.py
