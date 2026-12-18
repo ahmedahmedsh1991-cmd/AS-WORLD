@@ -562,8 +562,9 @@ async function loadBreakingNews(){
     const empty=document.createElement('span');empty.className='news-ticker-item';empty.textContent='لا توجد عناوين حديثة حالياً من المصادر.';ticker.append(empty);
    }
   }
-  const urgent=items.filter(item=>item.urgent).slice(0,6);
-  const regular=items.filter(item=>!item.urgent).slice(0,12);
+  const filteredItems=selectedBreakingCategory==='الكل'?items:items.filter(item=>(item.category||'العالم')===selectedBreakingCategory);
+  const urgent=filteredItems.filter(item=>item.urgent).slice(0,6);
+  const regular=filteredItems.filter(item=>!item.urgent).slice(0,12);
   function addHeading(label){
    const h=document.createElement('h3');h.className='breaking-group-title';h.textContent=label;host.append(h);
   }
