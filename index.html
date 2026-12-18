@@ -661,7 +661,9 @@ function loadSectionNewsTicker(copy,targetId){
   addSet();[...track.children].forEach(node=>track.append(node.cloneNode(true)));
  }).catch(()=>{track.replaceChildren();const error=document.createElement('span');error.className='news-ticker-item';error.textContent='تعذر تحميل أخبار هذا القسم حالياً.';track.append(error)});
 }
+let categoryOpener=null;
 function openCategory(targetId,customTitle,portalMode=false){
+ categoryOpener=document.activeElement;
  const target=document.getElementById(targetId);if(!target)return;
  const panel=target.querySelector(':scope > details.fold-section');
  const content=panel&&panel.querySelector(':scope > .fold-content');if(!content)return;
@@ -733,6 +735,7 @@ function closeCategory(){
  const screen=document.getElementById('categoryScreen');if(screen)screen.classList.remove('visible');
  document.body.classList.remove('category-screen-open');
  if(location.hash.startsWith('#section-'))history.replaceState({},'',location.pathname+location.search);
+ const opener=categoryOpener;categoryOpener=null;if(opener&&opener.isConnected&&typeof opener.focus==='function')opener.focus({preventScroll:true});
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
