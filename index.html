@@ -438,7 +438,7 @@ const asNewsFeeds=[
  {name:'الجزيرة نت',url:'https://www.aljazeera.net/rss'},
  {name:'رويترز',url:'https://news.google.com/rss/search?q=site%3Areuters.com&hl=ar&gl=IQ&ceid=IQ%3Aar'},
  {name:'وكالة الأنباء العراقية',url:'https://news.google.com/rss/search?q=site%3Aina.iq&hl=ar&gl=IQ&ceid=IQ%3Aar'},
- {name:'السومرية',url:'https://news.google.com/rss/search?q=site%3Alsunaria.tv&hl=ar&gl=IQ&ceid=IQ%3Aar'},
+ {name:'السومرية',url:'https://news.google.com/rss/search?q=site%3Aalsumaria.tv&hl=ar&gl=IQ&ceid=IQ%3Aar'},
  {name:'سكاي نيوز عربية',url:'https://news.google.com/rss/search?q=site%3Askynewsarabia.com&hl=ar&gl=IQ&ceid=IQ%3Aar'}
 ];
 function safeNewsText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\\s+/g,' ').trim()}
@@ -472,11 +472,11 @@ async function loadASWorldNews(){
     if(data.status!=='ok'||!Array.isArray(data.items))continue;
     data.items.slice(0,5).forEach(item=>{
      if(!item.title||!item.link)return;
-     results.push({title:safeNewsText(item.title),link:item.link,source:feed.name,date:item.pubDate?new Date(item.pubDate).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''});
+     results.push({title:safeNewsText(item.title),link:item.link,source:feed.name,timestamp:item.pubDate?Date.parse(item.pubDate):0,date:item.pubDate?new Date(item.pubDate).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''});
     });
    }catch(error){}
   }
-  const unique=[...new Map(results.map(x=>[x.link,x])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+  const unique=[...new Map(results.map(x=>[x.link,x])).values()].sort((a,b)=>b.timestamp-a.timestamp);
   renderNewsItems(unique);
   status.textContent=unique.length?'تم تحميل '+unique.length+' عنواناً. آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'تعذر جلب العناوين الآن؛ قد يكون مزود الموجز متوقفاً مؤقتاً.';
  }catch(error){status.textContent='تعذر تحميل العناوين حالياً.'}
