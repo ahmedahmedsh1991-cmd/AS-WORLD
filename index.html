@@ -70,6 +70,18 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 .category-screen-content .card{width:100%}
 body.category-screen-open{overflow:hidden}
 
+
+.news-headlines{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(14,35,58,.7)}
+.news-headlines .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.news-refresh{border:1px solid var(--line);background:#173d64;color:#fff;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+.news-status{color:var(--muted);padding:14px 2px;font-size:14px}
+.news-feed-list{display:grid;grid-template-columns:1fr;gap:11px}
+.news-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(10,28,47,.82)}
+.news-item h3{font-size:17px;line-height:1.6;margin:8px 0}
+.news-item p{color:var(--muted);font-size:13px;margin:0 0 8px}
+.news-item a{color:#80bdff;text-decoration:none}
+.news-item-meta{display:flex;gap:10px;flex-wrap:wrap;color:#cbbd8a;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -173,6 +185,13 @@ body.category-screen-open{overflow:hidden}
 <article class="card"><div class="ico">🛰️</div><span class="tag">قناة إخبارية عربية</span><h3>سكاي نيوز عربية</h3><p>أخبار وتقارير وبرامج عن المنطقة والعالم.</p><a href="https://www.skynewsarabia.com/" target="_blank" rel="noopener noreferrer">زيارة سكاي نيوز عربية ←</a></article>
 </div>
 
+
+<div id="news-headlines" class="news-headlines">
+<div class="section-head"><div><h2>أحدث العناوين داخل AS WORLD</h2><p>عناوين وروابط من مصادر إخبارية، مع إظهار اسم الناشر ووقت النشر عندما يوفرهما المصدر.</p></div><button type="button" id="refreshNews" class="news-refresh">تحديث العناوين ↻</button></div>
+<div id="newsStatus" class="news-status" role="status" aria-live="polite">جارٍ تحميل أحدث العناوين…</div>
+<div id="newsFeedList" class="news-feed-list"></div>
+<div class="notice">العناوين مختصرة ومنسوبة إلى مصادرها. اضغط على العنوان لقراءة الخبر كاملاً لدى الناشر. قد تتأخر بعض المصادر أو تتوقف مؤقتاً؛ لذلك نوفر روابط المصدر الأصلية أيضاً.</div>
+</div>
 <div id="news-live" class="live-news-block">
 <div class="section-head"><div><h2>البث المباشر للقنوات الإخبارية</h2><p>شاهد القنوات من صفحاتها الرسمية. قد يختلف توفر البث حسب البلد أو حقوق العرض.</p></div></div>
 <div class="grid">
@@ -413,6 +432,60 @@ const unitSets={length:[['متر','m',1],['كيلومتر','km',1000],['سنتي
 function fillUnits(){const type=document.getElementById('unitType').value,from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');let opts=type==='temperature'?[['سيلسيوس','C'],['فهرنهايت','F'],['كلفن','K']]:unitSets[type];from.innerHTML='';to.innerHTML='';opts.forEach((u,i)=>{from.add(new Option(u[0],u[1]));to.add(new Option(u[0],u[1]))});if(opts.length>1)to.selectedIndex=1;document.getElementById('unitResult').textContent=''}
 document.getElementById('unitType').addEventListener('change',fillUnits);
 document.getElementById('convertUnit').addEventListener('click',()=>{const raw=document.getElementById('unitValue').value,from=document.getElementById('unitFrom').value,to=document.getElementById('unitTo').value,out=document.getElementById('unitResult');if(raw===''||!Number.isFinite(Number(raw))){out.textContent='أدخل قيمة صحيحة أولاً.';return}let value=Number(raw),result=value;if(from!==to){if(from==='C')result=to==='F'?value*9/5+32:value+273.15;else if(from==='F')result=to==='C'?(value-32)*5/9:(value-32)*5/9+273.15;else if(from==='K')result=to==='C'?value-273.15:(value-273.15)*9/5+32;else{const opts=unitSets[document.getElementById('unitType').value],a=opts.find(x=>x[1]===from),b=opts.find(x=>x[1]===to);result=value*a[2]/b[2]}}out.textContent='النتيجة: '+result.toLocaleString('ar-IQ',{maximumFractionDigits:6})+' '+to});
+
+/* موجز عناوين الأخبار: يعرض العنوان والمصدر والتاريخ فقط، ويربط بالمقال الأصلي */
+const asNewsFeeds=[
+ {name:'الجزيرة نت',url:'https://www.aljazeera.net/rss'},
+ {name:'رويترز',url:'https://news.google.com/rss/search?q=site%3Areuters.com&hl=ar&gl=IQ&ceid=IQ%3Aar'},
+ {name:'وكالة الأنباء العراقية',url:'https://news.google.com/rss/search?q=site%3Aina.iq&hl=ar&gl=IQ&ceid=IQ%3Aar'},
+ {name:'السومرية',url:'https://news.google.com/rss/search?q=site%3Alsunaria.tv&hl=ar&gl=IQ&ceid=IQ%3Aar'},
+ {name:'سكاي نيوز عربية',url:'https://news.google.com/rss/search?q=site%3Askynewsarabia.com&hl=ar&gl=IQ&ceid=IQ%3Aar'}
+];
+function safeNewsText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\\s+/g,' ').trim()}
+function renderNewsItems(items){
+ const host=document.getElementById('newsFeedList');if(!host)return;
+ host.innerHTML='';
+ if(!items.length){host.textContent='لا توجد عناوين متاحة حالياً. استخدم روابط المصادر أدناه.';return}
+ items.slice(0,20).forEach(item=>{
+  const card=document.createElement('article');card.className='news-item';
+  const meta=document.createElement('div');meta.className='news-item-meta';
+  const source=document.createElement('span');source.textContent=item.source;
+  const date=document.createElement('time');date.textContent=item.date||'وقت النشر غير متاح';
+  meta.append(source,date);
+  const title=document.createElement('h3');title.textContent=item.title;
+  const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='اقرأ الخبر لدى المصدر ←';
+  card.append(meta,title,link);host.append(card);
+ });
+}
+async function loadASWorldNews(){
+ const status=document.getElementById('newsStatus'),button=document.getElementById('refreshNews');
+ if(!status)return;
+ status.textContent='جارٍ تحديث العناوين من المصادر…';if(button)button.disabled=true;
+ const results=[];
+ try{
+  for(const feed of asNewsFeeds){
+   try{
+    const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
+    const response=await fetch(endpoint,{headers:{'Accept':'application/json'}});
+    if(!response.ok)continue;
+    const data=await response.json();
+    if(data.status!=='ok'||!Array.isArray(data.items))continue;
+    data.items.slice(0,5).forEach(item=>{
+     if(!item.title||!item.link)return;
+     results.push({title:safeNewsText(item.title),link:item.link,source:feed.name,date:item.pubDate?new Date(item.pubDate).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''});
+    });
+   }catch(error){}
+  }
+  const unique=[...new Map(results.map(x=>[x.link,x])).values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+  renderNewsItems(unique);
+  status.textContent=unique.length?'تم تحميل '+unique.length+' عنواناً. آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'تعذر جلب العناوين الآن؛ قد يكون مزود الموجز متوقفاً مؤقتاً.';
+ }catch(error){status.textContent='تعذر تحميل العناوين حالياً.'}
+ finally{if(button)button.disabled=false}
+}
+const refreshNewsButton=document.getElementById('refreshNews');
+if(refreshNewsButton)refreshNewsButton.addEventListener('click',loadASWorldNews);
+loadASWorldNews();
+
 function updateLocalClock(){const now=new Date();document.getElementById('localClock').textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('localDate').textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
 fillUnits();updateLocalClock();document.getElementById('refreshClock').addEventListener('click',updateLocalClock);
 
