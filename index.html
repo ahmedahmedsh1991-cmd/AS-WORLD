@@ -482,7 +482,7 @@ const asNewsFeeds=[
  {name:'السومرية',url:'https://news.google.com/rss/search?q=site%3Aalsumaria.tv&hl=ar&gl=IQ&ceid=IQ%3Aar'},
  {name:'سكاي نيوز عربية',url:'https://news.google.com/rss/search?q=site%3Askynewsarabia.com&hl=ar&gl=IQ&ceid=IQ%3Aar'}
 ];
-function safeNewsText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\\s+/g,' ').trim()}
+function safeNewsText(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim()}
 function renderNewsItems(items){
  const host=document.getElementById('newsFeedList');if(!host)return;
  host.innerHTML='';
