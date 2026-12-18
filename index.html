@@ -135,6 +135,14 @@ body.category-screen-open{overflow:hidden}
 .breaking-panel-foot{margin-top:13px;color:var(--muted);font-size:11px;line-height:1.7}
 
 
+/* شريط أخبار مستقل داخل كل قسم */
+.section-news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:12px 0 20px;padding:10px 12px;border:1px solid rgba(214,182,109,.28);border-radius:12px;background:linear-gradient(100deg,#102945,#0a1b30)}
+.section-news-ticker .news-ticker-label{color:var(--gold);flex:0 0 auto;font-weight:800;font-size:13px;white-space:nowrap}
+.section-news-ticker .news-ticker-window{min-width:0;flex:1;overflow:hidden;direction:rtl}
+.section-news-ticker .news-ticker-track{display:flex;flex-direction:row-reverse;direction:rtl;width:max-content;align-items:center;gap:34px;animation:asTickerMove 90s linear infinite}
+.section-news-ticker:hover .news-ticker-track,.section-news-ticker:focus-within .news-ticker-track{animation-play-state:paused}
+.section-news-ticker .news-ticker-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--text);font-size:13px;text-decoration:none}
+.section-news-ticker .news-ticker-dot{color:var(--gold);font-size:17px}
 /* شريط الأخبار المتحرك */
 .news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:14px 0 18px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#102945,#0a1b30);}
 .news-ticker-label{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
@@ -604,6 +612,57 @@ let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 function apply(){const q=normalizeSearch(search.value);let count=0;cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';const fallback=document.getElementById('webSearchFallback');if(fallback){fallback.style.display=q&&count===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}}
 const categoryTargets={news:'latest-news',sports:'sports-hub',religion:'religion-hub',ai:'ai-tools',learn:'learning-hub',jobs:'career-hub',business:'finance-tools',tools:'daily-tools',health:'health-hub',travel:'travel-hub',food:'food-hub',shopping:'shopping-hub',cars:'cars-hub',tech:'tech-hub',fun:'entertainment-hub',music:'music-hub',design:'design-hub',language:'language-hub',places:'places-hub',services:'daily-tools'};
+function loadSectionNewsTicker(copy,targetId){
+ const sectionLabels={'latest-news':'آخر الأخبار','sports-hub':'أخبار الرياضة','finance-tools':'أخبار المال والأعمال','tech-hub':'أخبار التقنية','ai-tools':'أخبار الذكاء الاصطناعي','health-hub':'أخبار الصحة','travel-hub':'أخبار السفر','food-hub':'أخبار الطعام','shopping-hub':'أخبار التسوق','cars-hub':'أخبار السيارات','religion-hub':'أخبار الدين والثقافة','learning-hub':'أخبار التعليم','career-hub':'أخبار الوظائف','entertainment-hub':'أخبار الترفيه','music-hub':'أخبار الموسيقى','design-hub':'أخبار التصميم','language-hub':'أخبار اللغات','places-hub':'أخبار الأماكن','daily-tools':'أخبار الخدمات والأدوات'};
+ const rules={
+  'sports-hub':/رياضة|رياضي|كرة القدم|الدوري|مباراة|مباريات|منتخب|كأس|فيفا|أبطال أوروبا|ريال مدريد|برشلونة|ليفربول|مانشستر|بايرن|هدف|لاعب|مدرب|sport|football/i,
+  'finance-tools':/اقتصاد|اقتصادي|الاقتصاد|الدولار|النفط|الذهب|أسعار|سعر الصرف|البنك المركزي|التضخم|الأسواق|تجارة|استثمار|ميزانية|رواتب|بورصة|الفائدة|market|business/i,
+  'tech-hub':/تقنية|تكنولوجيا|تقني|غوغل|جوجل|أبل|آبل|آيفون|سامسونج|مايكروسوفت|روبوت|رقمي|إنترنت|تطبيق|منصة|هاتف|معالج|رقائق|هاكر|سيبراني|technology/i,
+  'ai-tools':/ذكاء اصطناعي|ذكاء|AI\b|نموذج لغوي|روبوت ذكي|تعلم آلي/i,
+  'health-hub':/صحة|صحي|طب|طبي|مستشفى|دواء|لقاح|مرض|علاج|health|medical/i,
+  'travel-hub':/سياحة|سفر|سياحي|طيران|مطار|رحلات|فندق|travel|tourism/i,
+  'food-hub':/غذاء|غذائي|طعام|مطاعم|زراعة|محاصيل|food|agriculture/i,
+  'shopping-hub':/تسوق|تجارة إلكترونية|متاجر|مبيعات|شراء|shopping|retail/i,
+  'cars-hub':/سيارات|سيارة|مركبات|مرور|كهربائية|automotive|cars/i,
+  'religion-hub':/دين|إسلام|مسلم|قرآن|أوقاف|مسجد|حج|عمرة|religion/i,
+  'learning-hub':/تعليم|تعلم|جامعة|مدرسة|طلاب|امتحان|منحة|بحث علمي|education|university/i,
+  'career-hub':/وظائف|توظيف|عمل|فرص عمل|تعيين|رواتب|career|jobs/i,
+  'entertainment-hub':/سينما|فيلم|مسلسل|فن|مهرجان|ترفيه|entertainment|movie/i,
+  'music-hub':/موسيقى|أغنية|غناء|فنان|حفلة|music/i,
+  'design-hub':/تصميم|معمار|فن رقمي|جرافيك|design/i,
+  'language-hub':/لغة|لغات|ترجمة|عربية|إنجليزية|language|translation/i,
+  'places-hub':/أماكن|محافظة|مدينة|معالم|آثار|مواقع أثرية|places|heritage/i,
+  'daily-tools':/خدمات رقمية|خدمة إلكترونية|منصة حكومية|تطبيق حكومي|أدوات رقمية/i
+ };
+ const label=sectionLabels[targetId];if(!label||copy.querySelector('.section-news-ticker'))return;
+ const ticker=document.createElement('div');ticker.className='section-news-ticker';ticker.setAttribute('aria-label',label);
+ const heading=document.createElement('strong');heading.className='news-ticker-label';heading.textContent=label;
+ const windowEl=document.createElement('div');windowEl.className='news-ticker-window';
+ const track=document.createElement('div');track.className='news-ticker-track';
+ const loading=document.createElement('span');loading.className='news-ticker-item';loading.textContent='جارٍ تحميل العناوين…';track.append(loading);
+ windowEl.append(track);ticker.append(heading,windowEl);
+ const firstHead=copy.querySelector('.section-head');copy.insertBefore(ticker,firstHead||copy.firstChild);
+ fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('feed unavailable');return response.json()}).then(data=>{
+  const items=(Array.isArray(data.items)?data.items:[]).filter(item=>item&&item.title&&item.url&&/^https:\/\//i.test(item.url));
+  const rule=rules[targetId];
+  const relevant=targetId==='latest-news'?items:items.filter(item=>{
+   const text=(item.title||'')+' '+(item.topic||'')+' '+(item.category||'');
+   if(targetId==='sports-hub')return item.category==='الرياضة'||rule.test(text);
+   if(targetId==='finance-tools')return item.category==='الاقتصاد'||rule.test(text);
+   if(targetId==='tech-hub')return item.category==='التكنولوجيا'||rule.test(text);
+   return !!(rule&&rule.test(text));
+  }).slice(0,24);
+  track.replaceChildren();
+  if(!relevant.length){const empty=document.createElement('span');empty.className='news-ticker-item';empty.textContent='لا توجد عناوين حديثة لهذا القسم حالياً.';track.append(empty);return}
+  const addSet=()=>relevant.forEach(item=>{
+   const link=document.createElement('a');link.className='news-ticker-item';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+   const dot=document.createElement('span');dot.className='news-ticker-dot';dot.textContent='●';
+   const title=document.createElement('span');title.textContent=(item.urgent?'عاجل: ':'')+item.title+' — '+(item.source||'المصدر');
+   link.append(dot,title);track.append(link);
+  });
+  addSet();[...track.children].forEach(node=>track.append(node.cloneNode(true)));
+ }).catch(()=>{track.replaceChildren();const error=document.createElement('span');error.className='news-ticker-item';error.textContent='تعذر تحميل أخبار هذا القسم حالياً.';track.append(error)});
+}
 function openCategory(targetId,customTitle,portalMode=false){
  const target=document.getElementById(targetId);if(!target)return;
  const panel=target.querySelector(':scope > details.fold-section');
@@ -629,6 +688,7 @@ function openCategory(targetId,customTitle,portalMode=false){
   }
  }
  copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);
+ loadSectionNewsTicker(copy,targetId);
  const resourceCards=[...copy.querySelectorAll('.card')];
  const resourceTotal=copy.querySelectorAll('.card,.toolbox').length;
  const categoryCount=document.createElement('p');categoryCount.className='category-screen-count';categoryCount.textContent='عدد الموارد في هذا القسم: '+resourceTotal;bar.append(categoryCount);
