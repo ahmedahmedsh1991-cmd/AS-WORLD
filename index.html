@@ -478,7 +478,7 @@ function openCategory(targetId){
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
  const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);setupClonedTools(copy);
- screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');
+ screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');loadDailyBrief(screen);
  history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
 }
 function setupClonedTools(root){
