@@ -75,6 +75,7 @@ body.category-screen-open{overflow:hidden}
 .world-portal{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid rgba(214,182,109,.5);border-radius:18px;background:linear-gradient(135deg,#142f4b,#091b2e);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
 .world-portal:hover{transform:translateY(-2px);border-color:var(--gold)}
 .world-portal-icon{font-size:32px}.world-portal strong{display:block;font-size:18px}.world-portal small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.6}.world-portal>b{margin-inline-start:auto;color:var(--gold);font-size:20px}
+.portal-page-intro{margin:10px 0 14px;color:#d9e5f1;line-height:1.9;font-size:14px}
 .daily-portal-switch{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .daily-portal-button{border:1px solid var(--line);border-radius:13px;background:#0b1d32;color:var(--muted);padding:10px 15px;font:inherit;cursor:pointer}
 .daily-portal-button.active{background:#173d64;border-color:var(--gold);color:#fff}
@@ -480,7 +481,7 @@ let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 function apply(){const q=normalizeSearch(search.value);let count=0;cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';const fallback=document.getElementById('webSearchFallback');if(fallback){fallback.style.display=q&&count===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}}
 const categoryTargets={news:'latest-news',sports:'sports-hub',religion:'religion-hub',ai:'ai-tools',learn:'learning-hub',jobs:'career-hub',business:'finance-tools',tools:'daily-tools',health:'health-hub',travel:'travel-hub',food:'food-hub',shopping:'shopping-hub',cars:'cars-hub',tech:'tech-hub',fun:'entertainment-hub',music:'music-hub',design:'design-hub',language:'language-hub',places:'places-hub',services:'daily-tools'};
-function openCategory(targetId,customTitle){
+function openCategory(targetId,customTitle,portalMode=false){
  const target=document.getElementById(targetId);if(!target)return;
  const panel=target.querySelector(':scope > details.fold-section');
  const content=panel&&panel.querySelector(':scope > .fold-content');if(!content)return;
@@ -492,7 +493,19 @@ function openCategory(targetId,customTitle){
  const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=customTitle||panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
- const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);setupClonedTools(copy);
+ const copy=content.cloneNode(true);
+ if(portalMode){
+  [...copy.children].forEach(el=>{if(!el.matches('.news-ticker,.daily-brief,.breaking-panel'))el.remove()});
+  const brief=copy.querySelector('.daily-brief');
+  if(brief){
+   brief.querySelector('.daily-portal-switch')?.remove();
+   const intro=document.createElement('p');intro.className='portal-page-intro';intro.textContent=selectedDailyBriefPortal==='iraq'?'أخبار العراق فقط: السياسة والمحافظات والرياضة والاقتصاد والتكنولوجيا وسائر الشؤون العراقية.':'أخبار العالم فقط: السياسة الدولية والاقتصاد والرياضة والتكنولوجيا والعلوم وسائر الأخبار الدولية.';
+   const filters=brief.querySelector('.daily-brief-filters');
+   if(filters){filters.replaceChildren();const topics=selectedDailyBriefPortal==='iraq'?['الكل','السياسة','المحافظات','الرياضة','الاقتصاد','التكنولوجيا']:['الكل','السياسة','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم'];topics.forEach((topic,index)=>{const button=document.createElement('button');button.type='button';button.className='daily-brief-filter'+(index===0?' active':'');button.dataset.briefCategory=topic;button.textContent=topic;filters.append(button)})}
+   brief.insertBefore(intro,brief.querySelector('.daily-brief-note'));
+  }
+ }
+ copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);setupClonedTools(copy);
  screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');loadDailyBrief(screen);
  history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
 }
@@ -602,7 +615,7 @@ document.addEventListener('click',event=>{
   if(portal.matches('a.world-portal')){
    event.preventDefault();
    const title=selectedDailyBriefPortal==='iraq'?'🇮🇶 بوابة العراق':'🌍 بوابة العالم';
-   openCategory('latest-news',title);
+   openCategory('latest-news',title,true);
    const screen=document.getElementById('categoryScreen');
    if(screen){screen.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));loadDailyBrief(screen);}
    return;
@@ -636,8 +649,23 @@ async function loadDailyBrief(root){
    .map(item=>({...item,_time:Date.parse(item.published||'')||Number(item.timestamp||0)*1000}))
    .filter(item=>item._time&&item._time>=cutoff)
    .sort((a,b)=>b._time-a._time);
-  const portalItems=selectedDailyBriefPortal==='iraq'?items.filter(item=>item.category==='العراق'):selectedDailyBriefPortal==='world'?items.filter(item=>item.category!=='العراق'):items;
-  const visible=selectedDailyBriefCategory==='الكل'?portalItems:portalItems.filter(item=>item.category===selectedDailyBriefCategory);
+  const isIraqItem=item=>{
+   if(item.region==='iraq')return true;if(item.region==='world')return false;
+   const source=(item.source||'').toLowerCase(),title=(item.title||'').toLowerCase();
+   return /وكالة الأنباء العراقية|السومرية|شفق نيوز|روداو/.test(source)||/العراق|بغداد|البصرة|أربيل|اربيل|كردستان|النجف|كربلاء|الموصل|الأنبار|نينوى|كركوك|ذي قار|واسط|السليمانية|دهوك|الرمادي|الحلة|الناصرية|الديوانية|الحكومة العراقية|البرلمان العراقي|الدوري العراقي|المنتخب العراقي/.test(title);
+  };
+  const portalItems=selectedDailyBriefPortal==='iraq'?items.filter(isIraqItem):selectedDailyBriefPortal==='world'?items.filter(item=>!isIraqItem(item)):items;
+  const inferTopic=item=>{
+   if(item.topic)return item.topic;
+   const title=(item.title||'').toLowerCase();
+   if(/سياسة|حكومة|برلمان|انتخابات|رئيس الوزراء|وزير|وزارة|قانون|دبلوماسية|مفاوضات/.test(title))return 'السياسة';
+   if(/كرة القدم|الدوري|مباراة|منتخب|كأس|رياضة|sport|football/.test(title))return 'الرياضة';
+   if(/اقتصاد|النفط|الذهب|الدولار|الأسواق|البورصة|التضخم|الفائدة|البنك|التجارة|الاستثمار|أسعار|business|market/.test(title))return 'الاقتصاد';
+   if(/تقنية|تكنولوجيا|ذكاء اصطناعي|هاتف|آيفون|سامسونغ|سامسونج|جوجل|غوغل|مايكروسوفت|إنترنت|تطبيق|رقمي|technology/.test(title))return 'التكنولوجيا';
+   if(/علوم|علمي|فضاء|ناسا|اكتشاف|بحث علمي|مناخ|بيئة|طب|صحة|دراسة|science/.test(title))return 'العلوم';
+   return selectedDailyBriefPortal==='iraq'?'المحافظات':'العالم';
+  };
+  const visible=selectedDailyBriefCategory==='الكل'?portalItems:portalItems.filter(item=>inferTopic(item)===selectedDailyBriefCategory);
   host.replaceChildren();
   visible.slice(0,12).forEach(item=>{
    const card=document.createElement('article');card.className='daily-brief-item';
@@ -707,7 +735,9 @@ async function loadBreakingNews(panel){
    return 'العالم';
   }
   const categorizedItems=items.map(item=>({...item,category:inferNewsCategory(item)}));
-  const filteredItems=selectedBreakingCategory==='الكل'?categorizedItems:categorizedItems.filter(item=>item.category===selectedBreakingCategory);
+  const isIraqBreaking=item=>item.region==='iraq'||(!item.region&&(/وكالة الأنباء العراقية|السومرية|شفق نيوز|روداو/.test(item.source||'')||/العراق|بغداد|البصرة|أربيل|اربيل|كردستان|النجف|كربلاء|الموصل|الأنبار|نينوى|كركوك|ذي قار|واسط|السليمانية|دهوك|الرمادي|الحلة|الناصرية|الديوانية/.test(item.title||'')));
+  const regionalItems=selectedDailyBriefPortal==='iraq'?categorizedItems.filter(isIraqBreaking):selectedDailyBriefPortal==='world'?categorizedItems.filter(item=>!isIraqBreaking(item)):categorizedItems;
+  const filteredItems=selectedBreakingCategory==='الكل'?regionalItems:regionalItems.filter(item=>item.category===selectedBreakingCategory);
   const urgent=filteredItems.filter(item=>item.urgent).slice(0,6);
   const regular=filteredItems.filter(item=>!item.urgent).slice(0,12);
   function addHeading(label){
