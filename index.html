@@ -36,7 +36,7 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
 <button class="menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-expanded="false">☰</button>
-<nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#religion-hub">الدين</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+<nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#career-hub">العمل</a><a href="#religion-hub">الدين</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
 <div class="hero">
@@ -102,6 +102,18 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <div class="notice">تنبيه: هذه روابط مباشرة إلى مواقع الأخبار وليست نشرة أخبار آلية داخل AS WORLD. اقرأ الخبر من مصدره، وقارن بين أكثر من جهة قبل اعتماد المعلومات.</div>
 </section>
 
+
+
+<section id="career-hub">
+<div class="section-head"><div><h2>العمل والفرص المهنية</h2><p>منصات للبحث عن الوظائف وبناء السيرة الذاتية وتطوير المسار المهني.</p></div></div>
+<div class="grid">
+<article class="card"><div class="ico">💼</div><span class="tag">وظائف وشبكات مهنية</span><h3>LinkedIn Jobs</h3><p>ابحث عن فرص عمل وتابع الشركات وابنِ ملفك المهني.</p><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">استكشف الوظائف ←</a></article>
+<article class="card"><div class="ico">🧭</div><span class="tag">وظائف في المنطقة</span><h3>Bayt</h3><p>تصفح إعلانات الوظائف في العراق والمنطقة العربية.</p><a href="https://www.bayt.com/" target="_blank" rel="noopener noreferrer">افتح بيت.كوم ←</a></article>
+<article class="card"><div class="ico">🌐</div><span class="tag">فرص دولية</span><h3>وظائف الأمم المتحدة</h3><p>اطلع على الوظائف والفرص المنشورة لدى منظومة الأمم المتحدة.</p><a href="https://careers.un.org/" target="_blank" rel="noopener noreferrer">افتح بوابة الوظائف ←</a></article>
+<article class="card"><div class="ico">📝</div><span class="tag">تطوير مهني</span><h3>Europass</h3><p>أدوات ومعلومات لإنشاء سيرة ذاتية وتنظيم المهارات والخبرات.</p><a href="https://europa.eu/europass/" target="_blank" rel="noopener noreferrer">أنشئ سيرتك الذاتية ←</a></article>
+</div>
+<div class="notice">تحقق من اسم جهة التوظيف وعنوانها الرسمي قبل إرسال بياناتك. لا تدفع رسوماً مقابل وعد بالتوظيف ولا تشارك كلمات المرور أو رموز التحقق.</div>
+</section>
 
 <section id="religion-hub">
 <div class="section-head"><div><h2>القرآن والعبادات</h2><p>مصادر رقمية للقراءة والأذكار والتقويم الإسلامي؛ تحقق من مواقيت الصلاة وفق مدينتك والجهة المعتمدة لديك.</p></div></div>
@@ -244,7 +256,7 @@ window.addEventListener('load',()=>{cleanStrayText();const section=document.getE
 
 
 /* تحويل أقسام المحتوى إلى لوحات قابلة للفتح؛ تبقى مغلقة عند دخول الموقع */
-const foldableSectionIds=['religion-hub','entertainment-hub','sports-hub','latest-news','news-sources','learning-hub','ai-tools','daily-tools','finance-tools','tools','my-business','about'];
+const foldableSectionIds=['career-hub','religion-hub','entertainment-hub','sports-hub','latest-news','news-sources','learning-hub','ai-tools','daily-tools','finance-tools','tools','my-business','about'];
 foldableSectionIds.forEach(id=>{
  const section=document.getElementById(id);
  if(!section||section.dataset.foldReady==='1') return;
