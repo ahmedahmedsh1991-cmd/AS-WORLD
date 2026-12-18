@@ -526,6 +526,7 @@ function setupClonedTools(root){
  clock();bind('refreshClock',clock);
 }
 function closeCategory(){
+ selectedDailyBriefPortal='all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';
  const screen=document.getElementById('categoryScreen');if(screen)screen.classList.remove('visible');
  document.body.classList.remove('category-screen-open');
  if(location.hash.startsWith('#section-'))history.replaceState({},'',location.pathname+location.search);
@@ -609,6 +610,7 @@ document.addEventListener('click',event=>{
  if(portal){
   selectedDailyBriefPortal=portal.dataset.briefPortal||'all';
   selectedDailyBriefCategory='الكل';
+  selectedBreakingCategory='الكل';
   const root=portal.closest('.category-screen-content')||document;
   root.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));
   root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory==='الكل'));
