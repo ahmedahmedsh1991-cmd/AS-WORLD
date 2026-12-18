@@ -562,7 +562,17 @@ async function loadBreakingNews(){
     const empty=document.createElement('span');empty.className='news-ticker-item';empty.textContent='لا توجد عناوين حديثة حالياً من المصادر.';ticker.append(empty);
    }
   }
-  const filteredItems=selectedBreakingCategory==='الكل'?items:items.filter(item=>(item.category||'العالم')===selectedBreakingCategory);
+  function inferNewsCategory(item){
+   if(item.category&&['العراق','العالم','الاقتصاد','الرياضة','التكنولوجيا'].includes(item.category))return item.category;
+   const title=(item.title||'').toLowerCase();
+   if(/العراق|بغداد|كردستان|البرلمان العراقي|الحكومة العراقية|النجف|البصرة|نينوى|الأنبار|كركوك|ذي قار|واسط|الموصل|اربيل|أربيل/.test(title))return 'العراق';
+   if(/اقتصاد|اقتصادي|الاقتصاد|الدولار|النفط|الذهب|أسعار|سعر الصرف|البنك المركزي|التضخم|الأسواق|تجارة|استثمار|ميزانية|موازنة|رواتب|وظائف|شركة|شركات/.test(title))return 'الاقتصاد';
+   if(/رياضة|رياضي|كرة القدم|الدوري|مباراة|مباريات|منتخب|كأس|فيفا|أبطال أوروبا|ريال مدريد|برشلونة|ليفربول|مانشستر|بايرن|هدف|لاعب|مدرب/.test(title))return 'الرياضة';
+   if(/ذكاء اصطناعي|تقنية|تكنولوجيا|تقني|غوغل|جوجل|أبل|آبل|آيفون|سامسونج|مايكروسوفت|روبوت|رقمي|إنترنت|تطبيق|منصة|هاتف|معالج|رقائق|هاكر|سيبراني/.test(title))return 'التكنولوجيا';
+   return 'العالم';
+  }
+  const categorizedItems=items.map(item=>({...item,category:inferNewsCategory(item)}));
+  const filteredItems=selectedBreakingCategory==='الكل'?categorizedItems:categorizedItems.filter(item=>item.category===selectedBreakingCategory);
   const urgent=filteredItems.filter(item=>item.urgent).slice(0,6);
   const regular=filteredItems.filter(item=>!item.urgent).slice(0,12);
   function addHeading(label){
