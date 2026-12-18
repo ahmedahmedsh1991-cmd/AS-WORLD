@@ -248,10 +248,10 @@ body.category-screen-open{overflow:hidden}
 .hero-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl}
 .hero-heading-copy{flex:1;min-width:0}
 .hero-heading-copy h1{font-size:clamp(30px,5.7vw,58px)}
-.mini-clock{display:flex;flex:0 0 116px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
-.mini-clock-time{font-size:15px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
+.mini-clock{display:flex;flex:0 0 116px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:3px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
+.mini-clock-time{font-size:12px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
 .mini-clock-date{color:#b9c8d8;font-size:9px;line-height:1.4;max-width:100%}
-@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:12px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
+@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:11px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
 </style>
 </head>
 <body>
@@ -266,9 +266,10 @@ body.category-screen-open{overflow:hidden}
 <div>
 <div class="hero-heading-row">
  <div class="hero-heading-copy"><div class="eyebrow">بوابتك الرقمية العربية</div><h1>اكتشف العالم،<br><span>من مكان واحد.</span></h1></div>
- <div class="mini-clock" id="heroClock" role="group" aria-label="ساعة وتاريخ">
-  <div class="mini-clock-time" id="heroClockTime">بغداد --:--</div>
-  <div class="mini-clock-date" id="heroClockDate">جارٍ تحميل التاريخ…</div>
+ <div class="mini-clock" id="heroClock" role="group" aria-label="وقت بغداد وUTC والتاريخ">
+  <div class="mini-clock-time" id="heroClockBaghdad">Baghdad --:-- --</div>
+  <div class="mini-clock-time" id="heroClockUtc">UTC --:-- --</div>
+  <div class="mini-clock-date" id="heroClockDate">Loading date…</div>
  </div>
 </div>
 <p>مساحة عربية تجمع المعرفة والأدوات الرقمية وروابط الخدمات المفيدة، بتجربة بسيطة وسريعة تناسب هاتفك.</p>
@@ -602,9 +603,8 @@ body.category-screen-open{overflow:hidden}
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})}
 
-let heroClockZone='local';
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'بغداد ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'long',month:'short',day:'numeric'}).format(now)}
-updateHeroClock();setInterval(()=>{heroClockZone=heroClockZone==='local'?'world':'local';updateHeroClock()},5000);
+function updateHeroClock(){const baghdad=document.getElementById('heroClockBaghdad'),utc=document.getElementById('heroClockUtc'),date=document.getElementById('heroClockDate');if(!baghdad||!utc||!date)return;const now=new Date();baghdad.textContent='Baghdad '+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit',hour12:true}).format(now);utc.textContent='UTC '+new Intl.DateTimeFormat('en-US',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hour12:true}).format(now);date.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',weekday:'long',month:'short',day:'numeric'}).format(now)}
+updateHeroClock();setInterval(updateHeroClock,60000);
 const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
