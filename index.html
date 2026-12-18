@@ -588,7 +588,7 @@ function openCategory(targetId,customTitle,portalMode=false){
    brief.querySelector('.daily-portal-switch')?.remove();
    const intro=document.createElement('p');intro.className='portal-page-intro';intro.textContent=selectedDailyBriefPortal==='iraq'?'أخبار العراق فقط: السياسة والمحافظات والرياضة والاقتصاد والتكنولوجيا وسائر الشؤون العراقية.':'أخبار العالم فقط: السياسة الدولية والاقتصاد والرياضة والتكنولوجيا والعلوم وسائر الأخبار الدولية.';
    const filters=brief.querySelector('.daily-brief-filters');
-   if(filters){filters.replaceChildren();const topics=selectedDailyBriefPortal==='iraq'?['الكل','السياسة','المحافظات','الرياضة','الاقتصاد','التكنولوجيا']:['الكل','السياسة','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم'];topics.forEach((topic,index)=>{const button=document.createElement('button');button.type='button';button.className='daily-brief-filter'+(index===0?' active':'');button.dataset.briefCategory=topic;button.textContent=topic;filters.append(button)})}
+   if(filters){filters.replaceChildren();const topics=selectedDailyBriefPortal==='iraq'?['الكل','السياسة','المحافظات','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم']:['الكل','السياسة','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم'];topics.forEach((topic,index)=>{const button=document.createElement('button');button.type='button';button.className='daily-brief-filter'+(index===0?' active':'');button.dataset.briefCategory=topic;button.textContent=topic;filters.append(button)})}
    brief.insertBefore(intro,brief.querySelector('.daily-brief-note'));
   }
  }
