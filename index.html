@@ -426,6 +426,17 @@ foldableSectionIds.forEach(id=>{
  [...section.children].forEach(child=>{if(child!==head)content.append(child)});
  details.append(summary,content);section.append(details);head.remove();section.dataset.foldReady='1';
 });
+
+/* فتح بطاقة القسم كصفحة داخلية مستقلة بدلاً من النزول إلى مكانها */
+const directory=document.getElementById('cards');
+if(directory)directory.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');if(!link)return;
+ const targetId=decodeURIComponent(link.getAttribute('href').slice(1));
+ if(categoryTargets[Object.keys(categoryTargets).find(key=>categoryTargets[key]===targetId)]){
+  event.preventDefault();openCategory(targetId);
+ }
+});
+
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
  const id=decodeURIComponent(link.getAttribute('href').slice(1));
  const target=document.getElementById(id);
