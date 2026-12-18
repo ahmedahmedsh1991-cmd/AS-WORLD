@@ -82,7 +82,8 @@ for source, query in SOURCES:
             "source": source,
             "published": dt.isoformat(),
             "timestamp": int(dt.timestamp()),
-            "urgent": bool(URGENT.search(title)),\n            "category": classify(title),
+            "urgent": bool(URGENT.search(title)),
+            "category": classify(title),
         })
     time.sleep(1)
 
