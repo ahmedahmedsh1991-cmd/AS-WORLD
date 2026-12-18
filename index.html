@@ -448,7 +448,7 @@ function openCategory(targetId){
  const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
- const copy=content.cloneNode(true);copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));body.append(copy);
+ const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));body.append(copy);
  screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');
  history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
 }
@@ -533,8 +533,8 @@ let selectedBreakingCategory='الكل';
 document.addEventListener('click',event=>{const button=event.target.closest('.breaking-filter');if(!button)return;selectedBreakingCategory=button.dataset.category||'الكل';const panel=button.closest('.breaking-panel');if(panel)panel.querySelectorAll('.breaking-filter').forEach(b=>b.classList.toggle('active',b===button));else document.querySelectorAll('.breaking-filter').forEach(b=>b.classList.toggle('active',b===button));loadBreakingNews(panel||undefined);});
 async function loadBreakingNews(panel){
  const scope=panel||document;
- const host=scope.querySelector('#breakingNewsItems')||document.getElementById('breakingNewsItems');
- const stamp=scope.querySelector('#breakingUpdated')||document.getElementById('breakingUpdated');
+ const host=scope.querySelector('.breaking-news-items-clone')||scope.querySelector('#breakingNewsItems')||document.getElementById('breakingNewsItems');
+ const stamp=scope.querySelector('.breaking-updated-clone')||scope.querySelector('#breakingUpdated')||document.getElementById('breakingUpdated');
  if(!host)return;
  try{
   const response=await fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'});
