@@ -186,9 +186,9 @@ body.category-screen-open{overflow:hidden}
 <section id="latest-news">
 <div class="section-head"><div><h2>تابع آخر العناوين</h2><p>افتح صفحات الأخبار المحدثة من الناشر نفسه، وستجد تاريخ ووقت كل خبر هناك.</p></div>
 <div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
- <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>عاجل الآن</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
+ <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>آخر الأخبار والعاجل</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
  <div id="breakingNewsItems" class="breaking-items"><p class="breaking-empty">جارٍ تحميل الأخبار العاجلة من المصادر…</p></div>
- <div class="breaking-panel-foot">تُحدّث البيانات آلياً كل 10 دقائق تقريباً. لا يظهر الخبر هنا إلا إذا وُسم عنوانه بأنه عاجل أو Breaking في موجز المصدر. تحقق من الخبر الأصلي قبل تداوله.</div>
+ <div class="breaking-panel-foot">تُحدّث العناوين آلياً كل 10 دقائق تقريباً من موجزات أخبار مرتبطة بمواقع الناشرين. تُميّز الأخبار العاجلة إذا حمل عنوانها علامة عاجل أو Breaking. تحقق من المصدر الأصلي.</div>
 </div>
 </div>
 <div class="grid">
@@ -517,16 +517,19 @@ async function loadBreakingNews(){
   const data=await response.json();
   const items=Array.isArray(data.items)?data.items:[];
   host.replaceChildren();
-  if(!items.length){
-   const empty=document.createElement('p');empty.className='breaking-empty';empty.textContent='لا توجد أخبار عاجلة مؤكدة بعلامة عاجل في المصادر حالياً.';host.append(empty);
-  }else{
-   items.slice(0,12).forEach(item=>{
-    const card=document.createElement('article');card.className='breaking-item';
+  const urgent=items.filter(item=>item.urgent).slice(0,6);
+  const regular=items.filter(item=>!item.urgent).slice(0,12);
+  function addHeading(label){
+   const h=document.createElement('h3');h.className='breaking-group-title';h.textContent=label;host.append(h);
+  }
+  function addItems(list,isUrgent){
+   list.forEach(item=>{
+    const card=document.createElement('article');card.className='breaking-item'+(isUrgent?' breaking-item-urgent':'');
     const meta=document.createElement('div');meta.className='breaking-item-meta';
-    const source=document.createElement('span');source.textContent=item.source||'المصدر';
+    const source=document.createElement('span');source.textContent=(isUrgent?'عاجل • ':'')+(item.source||'المصدر');
     const time=document.createElement('time');time.textContent=item.published?new Date(item.published).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):'وقت النشر غير متاح';
     meta.append(source,time);
-    const title=document.createElement('h3');title.textContent=item.title||'خبر عاجل';
+    const title=document.createElement('h3');title.textContent=item.title||'عنوان الخبر';
     card.append(meta,title);
     if(item.url&&/^https:\/\//i.test(item.url)){
      const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='اقرأ الخبر لدى المصدر ←';card.append(link);
@@ -534,9 +537,14 @@ async function loadBreakingNews(){
     host.append(card);
    });
   }
+  if(urgent.length){addHeading('أخبار عاجلة');addItems(urgent,true)}
+  if(regular.length){addHeading('آخر الأخبار');addItems(regular,false)}
+  if(!urgent.length&&!regular.length){
+   const empty=document.createElement('p');empty.className='breaking-empty';empty.textContent='لا توجد عناوين حديثة متاحة حالياً من المصادر. حاول التحديث لاحقاً.';host.append(empty);
+  }
   stamp.textContent=data.updated_at?'آخر فحص: '+new Date(data.updated_at).toLocaleString('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}):'آخر فحص غير متاح';
  }catch(error){
-  host.textContent='تعذر تحميل موجز العاجل حالياً. أعد المحاولة لاحقاً.';
+  host.textContent='تعذر تحميل الأخبار حالياً. أعد المحاولة لاحقاً.';
   stamp.textContent='الموجز غير متاح';
  }
 }
