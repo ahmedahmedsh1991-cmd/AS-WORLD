@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
+<meta name="as-world-version" content="2026-12-18-fix2">
 <meta name="description" content="AS WORLD — بوابتك العربية إلى المعرفة والأدوات الرقمية.">
 <title>AS WORLD | العالم بين يديك</title>
 <style>
@@ -192,6 +193,20 @@ function updateLocalClock(){const now=new Date();document.getElementById('localC
 fillUnits();updateLocalClock();document.getElementById('refreshClock').addEventListener('click',updateLocalClock);
 
 
+
+
+/* تنظيف أي نص منفرد ناتج عن بقايا ترميز قديمة، ثم بدء العرض من دليل الأقسام */
+function cleanStrayText(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const remove=[];
+ while(walker.nextNode()){
+  const value=walker.currentNode.nodeValue.trim();
+  if(value==='n\\\\'||value==='\\\\n'||value==='n\\\\n') remove.push(walker.currentNode);
+ }
+ remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
+}
+cleanStrayText();
+window.addEventListener('load',()=>{cleanStrayText();const section=document.getElementById('sections');if(section){history.scrollRestoration='manual';window.scrollTo(0,section.getBoundingClientRect().top+window.scrollY-90);}});
 
 </script>
 </body>
