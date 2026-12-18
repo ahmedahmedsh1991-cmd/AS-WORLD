@@ -21,7 +21,7 @@ SOURCES = [
     ("العربي الجديد", "site:alaraby.co.uk"),
     ("CNN بالعربية", "site:arabic.cnn.com"),
 ]
-URGENT = re.compile(r"(?:\\bbreaking\\b|\\burgent\\b|عاجل|خبر\\s*عاجل|أنباء\\s*عاجلة)", re.I)
+URGENT = re.compile(r"(?:\bbreaking\b|\burgent\b|عاجل|خبر\s*عاجل|أنباء\s*عاجلة)", re.I)
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=18)
 items, seen = [], set()
