@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch recent Arabic headlines from publisher-scoped Google News RSS queries."""
-import json, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from email.utils import parsedate_to_datetime
