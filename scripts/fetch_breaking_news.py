@@ -26,6 +26,19 @@ NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=18)
 items, seen = [], set()
 
+def classify(title):
+    t = title.lower()
+    groups = [
+        ("العراق", ["العراق", "بغداد", "البصرة", "أربيل", "كردستان", "النجف", "كربلاء", "الموصل", "الأنبار", "السوداني", "الحكومة العراقية"]),
+        ("الرياضة", ["كرة القدم", "الدوري", "ريال مدريد", "برشلونة", "ليفربول", "مانشستر", "ميسي", "رونالدو", "كأس العالم", "فيفا", "منتخب", "مباراة", "رياضة", "sport", "football"]),
+        ("الاقتصاد", ["اقتصاد", "اقتصادية", "النفط", "الذهب", "الدولار", "الأسواق", "البورصة", "التضخم", "الفائدة", "البنك", "التجارة", "الاستثمار", "أسعار", "نفط", "اقتصاد", "business", "market"]),
+        ("التكنولوجيا", ["تقنية", "تكنولوجيا", "ذكاء اصطناعي", "الذكاء الاصطناعي", "هاتف", "آيفون", "سامسونغ", "جوجل", "غوغل", "مايكروسوفت", "إنترنت", "تطبيق", "رقمي", "تقني", "technology", "ai"]),
+    ]
+    for category, keywords in groups:
+        if any(word in t for word in keywords):
+            return category
+    return "العالم"
+
 def txt(node, name):
     el = node.find(name)
     return (el.text or "").strip() if el is not None else ""
@@ -69,7 +82,7 @@ for source, query in SOURCES:
             "source": source,
             "published": dt.isoformat(),
             "timestamp": int(dt.timestamp()),
-            "urgent": bool(URGENT.search(title)),
+            "urgent": bool(URGENT.search(title)),\n            "category": classify(title),
         })
     time.sleep(1)
 
