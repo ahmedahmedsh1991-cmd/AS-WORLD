@@ -480,7 +480,7 @@ let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 function apply(){const q=normalizeSearch(search.value);let count=0;cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';const fallback=document.getElementById('webSearchFallback');if(fallback){fallback.style.display=q&&count===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}}
 const categoryTargets={news:'latest-news',sports:'sports-hub',religion:'religion-hub',ai:'ai-tools',learn:'learning-hub',jobs:'career-hub',business:'finance-tools',tools:'daily-tools',health:'health-hub',travel:'travel-hub',food:'food-hub',shopping:'shopping-hub',cars:'cars-hub',tech:'tech-hub',fun:'entertainment-hub',music:'music-hub',design:'design-hub',language:'language-hub',places:'places-hub',services:'daily-tools'};
-function openCategory(targetId){
+function openCategory(targetId,customTitle){
  const target=document.getElementById(targetId);if(!target)return;
  const panel=target.querySelector(':scope > details.fold-section');
  const content=panel&&panel.querySelector(':scope > .fold-content');if(!content)return;
@@ -489,7 +489,7 @@ function openCategory(targetId){
  screen.innerHTML='';
  const bar=document.createElement('div');bar.className='category-screen-bar';
  const back=document.createElement('button');back.type='button';back.className='category-back';back.textContent='← رجوع إلى الأقسام';back.addEventListener('click',closeCategory);
- const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
+ const heading=document.createElement('h1');heading.className='category-screen-title';heading.textContent=customTitle||panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
  const copy=content.cloneNode(true);copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);setupClonedTools(copy);
@@ -599,7 +599,14 @@ document.addEventListener('click',event=>{
   const root=portal.closest('.category-screen-content')||document;
   root.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));
   root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory==='الكل'));
-  if(portal.matches('a.world-portal')){const target=document.getElementById('latest-news');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+  if(portal.matches('a.world-portal')){
+   event.preventDefault();
+   const title=selectedDailyBriefPortal==='iraq'?'🇮🇶 بوابة العراق':'🌍 بوابة العالم';
+   openCategory('latest-news',title);
+   const screen=document.getElementById('categoryScreen');
+   if(screen){screen.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));loadDailyBrief(screen);}
+   return;
+  }
   loadDailyBrief(root);
  }
  const filter=event.target.closest('.daily-brief-filter');
