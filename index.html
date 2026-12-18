@@ -20,6 +20,16 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 .empty{display:none;color:var(--muted);padding:20px;text-align:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-box{display:none}.top{flex-wrap:wrap}.menu-toggle{display:block}.menu{display:none;flex-basis:100%;flex-direction:column;gap:3px;padding:8px 0}.menu.open{display:flex;max-height:55vh;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#0b1d32;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 35px #0008}.menu a{padding:10px 12px;background:#ffffff08;border-radius:8px}.menu a:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.brand{font-size:19px}.search button{padding:9px 12px}}
+
+/* أقسام التفاصيل تكون مغلقة افتراضياً ولا تظهر محتوياتها إلا عند فتحها */
+.fold-section{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#102640,#0b1b30);padding:0 16px;margin:18px auto;overflow:hidden}
+.fold-section>summary{list-style:none;cursor:pointer;padding:18px 34px 18px 4px;position:relative;font-weight:800;font-size:20px;color:var(--text)}
+.fold-section>summary::-webkit-details-marker{display:none}
+.fold-section>summary:after{content:'＋';position:absolute;right:4px;top:18px;color:var(--gold);font-size:21px}
+.fold-section[open]>summary:after{content:'−'}
+.fold-description{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
+.fold-content{padding:0 0 18px}
+
 </style>
 </head>
 <body>
@@ -207,6 +217,30 @@ function cleanStrayText(){
 }
 cleanStrayText();
 window.addEventListener('load',()=>{cleanStrayText();const section=document.getElementById('sections');if(section){history.scrollRestoration='manual';window.scrollTo(0,section.getBoundingClientRect().top+window.scrollY-90);}});
+
+
+/* تحويل أقسام المحتوى إلى لوحات قابلة للفتح؛ تبقى مغلقة عند دخول الموقع */
+const foldableSectionIds=['sports-hub','latest-news','news-sources','learning-hub','ai-tools','daily-tools','finance-tools','tools','my-business','about'];
+foldableSectionIds.forEach(id=>{
+ const section=document.getElementById(id);
+ if(!section||section.dataset.foldReady==='1') return;
+ const head=section.querySelector(':scope > .section-head');
+ if(!head) return;
+ const h=head.querySelector('h2'),p=head.querySelector('p');
+ const details=document.createElement('details');details.className='fold-section';
+ const summary=document.createElement('summary');
+ summary.append(document.createTextNode(h?h.textContent.trim():id));
+ if(p){const desc=document.createElement('span');desc.className='fold-description';desc.textContent=p.textContent.trim();summary.append(desc)}
+ const content=document.createElement('div');content.className='fold-content';
+ [...section.children].forEach(child=>{if(child!==head)content.append(child)});
+ details.append(summary,content);section.append(details);head.remove();section.dataset.foldReady='1';
+});
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+ const id=decodeURIComponent(link.getAttribute('href').slice(1));
+ const target=document.getElementById(id);
+ const details=target&&target.querySelector(':scope > details.fold-section');
+ if(details) details.open=true;
+}));
 
 </script>
 </body>
