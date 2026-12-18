@@ -201,7 +201,7 @@ function cleanStrayText(){
  const remove=[];
  while(walker.nextNode()){
   const value=walker.currentNode.nodeValue.trim();
-  if(value==='n\\\\'||value==='\\\\n'||value==='n\\\\n') remove.push(walker.currentNode);
+  if(value==='n'+String.fromCharCode(92)||value===String.fromCharCode(92)+'n') remove.push(walker.currentNode);
  }
  remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
 }
