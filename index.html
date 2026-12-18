@@ -95,6 +95,20 @@ body.category-screen-open{overflow:hidden}
 .breaking-empty{margin:0;color:var(--muted);font-size:14px;padding:8px 0}
 .breaking-panel-foot{margin-top:13px;color:var(--muted);font-size:11px;line-height:1.7}
 
+
+/* شريط الأخبار المتحرك */
+.news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:14px 0 18px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#102945,#0a1b30);}
+.news-ticker-label{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
+.news-ticker-window{min-width:0;flex:1;overflow:hidden;direction:ltr}
+.news-ticker-track{display:flex;width:max-content;align-items:center;gap:34px;animation:asTickerMove 85s linear infinite;}
+.news-ticker:hover .news-ticker-track,.news-ticker:focus-within .news-ticker-track{animation-play-state:paused}
+.news-ticker-item{display:inline-flex;align-items:center;gap:8px;direction:rtl;white-space:nowrap;color:var(--text);font-size:13px;text-decoration:none}
+.news-ticker-item:hover,.news-ticker-item:focus{color:var(--gold);text-decoration:underline}
+.news-ticker-dot{color:var(--gold);font-size:18px}
+.news-ticker-item.is-urgent .news-ticker-dot{color:#ff6868}
+@keyframes asTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.news-ticker-track{animation:none;flex-wrap:wrap;width:auto}.news-ticker-window{overflow:visible}.news-ticker{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -185,7 +199,8 @@ body.category-screen-open{overflow:hidden}
 
 <section id="latest-news">
 <div class="section-head"><div><h2>تابع آخر العناوين</h2><p>افتح صفحات الأخبار المحدثة من الناشر نفسه، وستجد تاريخ ووقت كل خبر هناك.</p></div>
-<div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
+<div class="news-ticker" aria-label="شريط آخر الأخبار"><strong class="news-ticker-label">آخر الأخبار</strong><div class="news-ticker-window"><div id="newsTickerTrack" class="news-ticker-track"><span class="news-ticker-item">جارٍ تحميل العناوين الإخبارية…</span></div></div></div>
+ <div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
  <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>آخر الأخبار والعاجل</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
  <div id="breakingNewsItems" class="breaking-items"><p class="breaking-empty">جارٍ تحميل الأخبار العاجلة من المصادر…</p></div>
  <div class="breaking-panel-foot">تُحدّث العناوين آلياً كل 10 دقائق تقريباً من موجزات أخبار مرتبطة بمواقع الناشرين. تُميّز الأخبار العاجلة إذا حمل عنوانها علامة عاجل أو Breaking. تحقق من المصدر الأصلي.</div>
@@ -517,6 +532,27 @@ async function loadBreakingNews(){
   const data=await response.json();
   const items=Array.isArray(data.items)?data.items:[];
   host.replaceChildren();
+  const ticker=document.getElementById('newsTickerTrack');
+  if(ticker){
+   ticker.replaceChildren();
+   const tickerItems=items.slice(0,40);
+   if(tickerItems.length){
+    const makeTickerSet=()=>{
+     tickerItems.forEach(item=>{
+      if(!item.url||!/^https:\/\//i.test(item.url))return;
+      const link=document.createElement('a');link.className='news-ticker-item'+(item.urgent?' is-urgent':'');
+      link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+      const dot=document.createElement('span');dot.className='news-ticker-dot';dot.textContent='●';
+      const text=document.createElement('span');text.textContent=(item.urgent?'عاجل: ':'')+(item.title||'عنوان الخبر')+' — '+(item.source||'المصدر');
+      link.append(dot,text);ticker.append(link);
+     });
+    };
+    makeTickerSet();
+    [...ticker.children].forEach(node=>ticker.append(node.cloneNode(true)));
+   }else{
+    const empty=document.createElement('span');empty.className='news-ticker-item';empty.textContent='لا توجد عناوين حديثة حالياً من المصادر.';ticker.append(empty);
+   }
+  }
   const urgent=items.filter(item=>item.urgent).slice(0,6);
   const regular=items.filter(item=>!item.urgent).slice(0,12);
   function addHeading(label){
