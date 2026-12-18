@@ -310,7 +310,7 @@ function cleanStrayText(){
  remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
 }
 cleanStrayText();
-window.addEventListener('load',()=>{cleanStrayText();});const section=document.getElementById('sections');if(section){history.scrollRestoration='manual';window.scrollTo(0,section.getBoundingClientRect().top+window.scrollY-90);}});
+window.addEventListener('load',()=>{cleanStrayText();});
 
 
 /* تحويل أقسام المحتوى إلى لوحات قابلة للفتح؛ تبقى مغلقة عند دخول الموقع */
