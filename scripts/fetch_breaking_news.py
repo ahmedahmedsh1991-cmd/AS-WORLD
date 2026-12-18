@@ -42,6 +42,31 @@ def classify(title, source):
         return "العراق"
     return "العالم"
 
+def classify_region(title, source):
+    t = title.lower()
+    s = source.lower()
+    iraqi_sources = ["وكالة الأنباء العراقية", "السومرية", "شفق نيوز", "روداو"]
+    iraq_terms = ["العراق", "بغداد", "البصرة", "أربيل", "اربيل", "كردستان", "النجف", "كربلاء", "الموصل", "الأنبار", "نينوى", "كركوك", "ذي قار", "واسط", "السليمانية", "دهوك", "الرمادي", "الحلة", "الناصرية", "الديوانية", "الحكومة العراقية", "البرلمان العراقي", "الدوري العراقي", "المنتخب العراقي"]
+    if any(name in s for name in iraqi_sources) or any(term in t for term in iraq_terms):
+        return "iraq"
+    return "world"
+
+
+def classify_topic(title):
+    t = title.lower()
+    groups = [
+        ("السياسة", ["سياسة", "سياسي", "حكومة", "برلمان", "انتخابات", "رئيس الوزراء", "رئيس الجمهورية", "وزير", "وزارة", "قانون", "قرار", "دبلوماسية", "مفاوضات", "حزب", "سياسيون", "مجلس النواب"]),
+        ("الرياضة", ["كرة القدم", "الدوري", "ريال مدريد", "برشلونة", "ليفربول", "مانشستر", "ميسي", "رونالدو", "كأس العالم", "فيفا", "منتخب", "مباراة", "رياضة", "sport", "football"]),
+        ("الاقتصاد", ["اقتصاد", "اقتصادية", "النفط", "الذهب", "الدولار", "الأسواق", "البورصة", "التضخم", "الفائدة", "البنك", "التجارة", "الاستثمار", "أسعار", "نفط", "business", "market"]),
+        ("التكنولوجيا", ["تقنية", "تكنولوجيا", "ذكاء اصطناعي", "الذكاء الاصطناعي", "هاتف", "آيفون", "سامسونغ", "سامسونج", "جوجل", "غوغل", "مايكروسوفت", "إنترنت", "تطبيق", "رقمي", "تقني", "technology", "artificial intelligence"]),
+        ("العلوم", ["علوم", "علمي", "فضاء", "ناسا", "اكتشاف", "بحث علمي", "مناخ", "بيئة", "طب", "صحة", "دراسة", "scientific", "science"]),
+    ]
+    for topic, keywords in groups:
+        if any(word in t for word in keywords):
+            return topic
+    return "المحافظات" if classify_region(title, "") == "iraq" else "العالم"
+
+
 def txt(node, name):
     el = node.find(name)
     return (el.text or "").strip() if el is not None else ""
@@ -87,6 +112,8 @@ for source, query in SOURCES:
             "timestamp": int(dt.timestamp()),
             "urgent": bool(URGENT.search(title)),
             "category": classify(title, source),
+            "region": classify_region(title, source),
+            "topic": classify_topic(title),
         })
     time.sleep(1)
 
