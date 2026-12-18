@@ -33,31 +33,45 @@ def txt(node, name):
 for source, query in SOURCES:
     q = urllib.parse.quote(query)
     url = f"https://news.google.com/rss/search?q={q}&hl=ar&gl=IQ&ceid=IQ:ar"
-    req = urllib.request.Request(url, headers={"User-Agent": "AS-WORLD-NewsBot/1.1"})
-    try:
-        with urllib.request.urlopen(req, timeout=18) as response:
-            root = ET.fromstring(response.read())
-        for entry in root.findall(".//item")[:25]:
-            title, link, pub = txt(entry, "title"), txt(entry, "link"), txt(entry, "pubDate")
-            if not title or not link or link in seen:
-                continue
-            try:
-                dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
-            except Exception:
-                continue
-            if dt < CUTOFF or dt > NOW + timedelta(minutes=10):
-                continue
-            seen.add(link)
-            items.append({
-                "title": title,
-                "url": link,
-                "source": source,
-                "published": dt.isoformat(),
-                "timestamp": int(dt.timestamp()),
-                "urgent": bool(URGENT.search(title)),
-            })
-    except Exception as exc:
-        print(f"Feed failed for {source}: {exc}")
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; AS-WORLD-NewsBot/1.2; +https://github.com/ahmedahmedsh1991-cmd/AS-WORLD)"
+    })
+    root = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                root = ET.fromstring(response.read())
+            break
+        except Exception as exc:
+            if attempt == 2:
+                print(f"Feed failed for {source} after 3 attempts: {exc}")
+            else:
+                delay = 2 ** (attempt + 1)
+                print(f"Temporary feed issue for {source}; retrying in {delay}s: {exc}")
+                time.sleep(delay)
+    if root is None:
+        time.sleep(1)
+        continue
+    for entry in root.findall(".//item")[:25]:
+        title, link, pub = txt(entry, "title"), txt(entry, "link"), txt(entry, "pubDate")
+        if not title or not link or link in seen:
+            continue
+        try:
+            dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
+        except Exception:
+            continue
+        if dt < CUTOFF or dt > NOW + timedelta(minutes=10):
+            continue
+        seen.add(link)
+        items.append({
+            "title": title,
+            "url": link,
+            "source": source,
+            "published": dt.isoformat(),
+            "timestamp": int(dt.timestamp()),
+            "urgent": bool(URGENT.search(title)),
+        })
+    time.sleep(1)
 
 items.sort(key=lambda x: x["timestamp"], reverse=True)
 urgent_count = sum(1 for item in items if item["urgent"])
