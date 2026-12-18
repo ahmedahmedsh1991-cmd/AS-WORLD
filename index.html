@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="as-world-version" content="2026-12-18-fix2">
+<meta name="as-world-version" content="2026-12-18-fix3">
 <meta name="description" content="AS WORLD — بوابتك العربية إلى المعرفة والأدوات الرقمية.">
 <title>AS WORLD | العالم بين يديك</title>
 <style>
@@ -43,7 +43,7 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <div><div class="eyebrow">بوابتك الرقمية العربية</div><h1>اكتشف العالم،<br><span>من مكان واحد.</span></h1><p>مساحة عربية تجمع المعرفة والأدوات الرقمية وروابط الخدمات المفيدة، بتجربة بسيطة وسريعة تناسب هاتفك.</p>
 <div class="search"><input id="searchInput" type="search" placeholder="ابحث عن قسم أو خدمة..." aria-label="ابحث في الموقع"><button id="searchBtn">بحث</button></div>
 </div>
-<div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>8</b><span>أقسام رئيسية</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
+<div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>12+</b><span>مجالات وخدمات</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
 </div>
 
 
@@ -62,6 +62,11 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <article class="card" data-cat="business"><div class="ico">◈</div><span class="tag">الأعمال</span><h3>الأعمال والمال</h3><p>معلومات وأدوات تساعدك على فهم الأعمال وتنظيم الأفكار المالية.</p><a href="https://www.investor.gov/" target="_blank" rel="noopener">مصادر تثقيفية ←</a></article>
 <article class="card" data-cat="fun"><div class="ico">▷</div><span class="tag">الترفيه</span><h3>الترفيه والثقافة</h3><p>اكتشف محتوى ثقافياً وترفيهياً من منصات رسمية.</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">افتح YouTube ←</a></article>
 <article class="card" data-cat="tools"><div class="ico">⌘</div><span class="tag">الأدوات</span><h3>أدوات يومية</h3><p>استخدم الحاسبات البسيطة وابحث عن خدمات عملية تحتاجها.</p><a href="#tools">اذهب إلى الأدوات ←</a></article>
+<article class="card" data-cat="religion"><div class="ico">🕌</div><span class="tag">الدين</span><h3>القرآن والعبادات</h3><p>القرآن والأذكار والتقويم ومواقيت الصلاة.</p><a href="#religion-hub">افتح القسم ←</a></article>
+<article class="card" data-cat="fun"><div class="ico">🎬</div><span class="tag">الترفيه</span><h3>الترفيه والثقافة</h3><p>منصات الفيديو والصوتيات والكتب الرقمية.</p><a href="#entertainment-hub">افتح القسم ←</a></article>
+<article class="card" data-cat="learn"><div class="ico">💼</div><span class="tag">العمل</span><h3>العمل والفرص المهنية</h3><p>بوابات الوظائف وأدوات السيرة الذاتية.</p><a href="#career-hub">افتح القسم ←</a></article>
+<article class="card" data-cat="business"><div class="ico">🏢</div><span class="tag">أعمالنا</span><h3>نشاط أحمد الشحماني</h3><p>تعرف على النشاط التجاري وانتقل إلى صفحة فيسبوك.</p><a href="#my-business">افتح أعمالنا ←</a></article>
+<article class="card" data-cat="tools"><div class="ico">🧮</div><span class="tag">حاسبات</span><h3>حاسبات المال والخدمات</h3><p>الربح والخصم وتحويل الوحدات والوقت والتاريخ.</p><a href="#daily-tools">افتح الحاسبات ←</a></article>
 </div><div class="empty" id="empty">ما لقينا نتائج مطابقة. جرّب كلمة ثانية.</div>
 <div class="notice">ملاحظة: هذه النسخة الأولى من الموقع. الروابط تفتح مواقع خارجية، وبعض الأقسام تعرض روابط مصادر فقط وليست بثاً مباشراً أو بيانات لحظية.</div>
 </section>
@@ -217,7 +222,7 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 <script>
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})}
-const cards=[...document.querySelectorAll('.card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
+const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
 function apply(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(c=>{const matchCat=category==='all'||c.dataset.cat===category;const matchText=(c.innerText+' '+c.dataset.cat).toLowerCase().includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block'}
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply()}));
