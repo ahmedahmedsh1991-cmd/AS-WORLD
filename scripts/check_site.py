@@ -22,7 +22,7 @@ class SiteParser(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "a":
             href = attrs.get("href", "")
-            if href.startswith("#"):
+            if href.startswith("#") and len(href) > 1:
                 self.anchors.append(href[1:])
             if href.startswith("https://"):
                 self.links.append((href, attrs.get("target"), attrs.get("rel", "")))
