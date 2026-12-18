@@ -1,0 +1,29 @@
+name: Refresh AS WORLD breaking news
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-breaking-news
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fetch publisher headlines
+        run: python3 scripts/fetch_breaking_news.py
+      - name: Commit updated feed
+        run: |
+          if git diff --quiet -- data/breaking.json; then
+            echo "No breaking news changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/breaking.json
+          git commit -m "Update AS WORLD breaking news feed"
+          git push
