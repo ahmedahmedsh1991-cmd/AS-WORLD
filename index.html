@@ -139,7 +139,7 @@ body.category-screen-open{overflow:hidden}
 .section-news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:12px 0 20px;padding:10px 12px;border:1px solid rgba(214,182,109,.28);border-radius:12px;background:linear-gradient(100deg,#102945,#0a1b30)}
 .section-news-ticker .news-ticker-label{color:var(--gold);flex:0 0 auto;font-weight:800;font-size:13px;white-space:nowrap}
 .section-news-ticker .news-ticker-window{min-width:0;flex:1;overflow:hidden;direction:rtl}
-.section-news-ticker .news-ticker-track{display:flex;flex-direction:row-reverse;direction:rtl;width:max-content;align-items:center;gap:34px;animation:asTickerMove 90s linear infinite}
+.section-news-ticker .news-ticker-track{display:flex;flex-direction:row-reverse;direction:rtl;width:max-content;align-items:center;gap:34px;animation:asTickerMove 300s linear infinite}
 .section-news-ticker:hover .news-ticker-track,.section-news-ticker:focus-within .news-ticker-track{animation-play-state:paused}
 .section-news-ticker .news-ticker-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--text);font-size:13px;text-decoration:none}
 .section-news-ticker .news-ticker-dot{color:var(--gold);font-size:17px}
@@ -632,7 +632,7 @@ function loadSectionNewsTicker(copy,targetId){
   'places-hub':/أماكن|محافظة|مدينة|معالم|آثار|مواقع أثرية|places|heritage/i,
   'daily-tools':/خدمات رقمية|خدمة إلكترونية|منصة حكومية|تطبيق حكومي|أدوات رقمية/i
  };
- const label=sectionLabels[targetId];if(!label||copy.querySelector('.section-news-ticker'))return;
+ const label=sectionLabels[targetId];if(!label||copy.querySelector('.news-ticker,.section-news-ticker'))return;
  const ticker=document.createElement('div');ticker.className='section-news-ticker';ticker.setAttribute('aria-label',label);
  const heading=document.createElement('strong');heading.className='news-ticker-label';heading.textContent=label;
  const windowEl=document.createElement('div');windowEl.className='news-ticker-window';
