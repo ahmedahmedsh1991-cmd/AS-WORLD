@@ -930,6 +930,19 @@ if(directory)directory.addEventListener('click',event=>{
  }
 });
 
+/* روابط القائمة العلوية والتذييل تفتح القسم الداخلي مباشرة بعد نقل المحتوى إلى المخزن المخفي */
+document.querySelectorAll('#siteMenu a[href^="#"],footer a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  const id=decodeURIComponent(link.getAttribute('href').slice(1));
+  const target=document.getElementById(id);
+  const panel=target&&target.querySelector(':scope > details.fold-section');
+  if(!panel)return;
+  event.preventDefault();
+  const title=panel.querySelector('summary')?.childNodes[0]?.textContent?.trim()||'القسم';
+  openCategory(id,title);
+  if(siteMenu){siteMenu.classList.remove('open');mobileMenuButton?.setAttribute('aria-expanded','false');if(mobileMenuButton)mobileMenuButton.textContent='☰'}
+ });
+});
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
  const id=decodeURIComponent(link.getAttribute('href').slice(1));
  const target=document.getElementById(id);
