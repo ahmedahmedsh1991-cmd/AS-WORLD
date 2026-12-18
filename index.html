@@ -626,7 +626,8 @@ async function loadBreakingNews(panel){
  }
 }
 loadBreakingNews();
-setInterval(loadBreakingNews,120000);
+function refreshVisibleNews(){loadBreakingNews();const screen=document.getElementById('categoryScreen');if(screen&&screen.classList.contains('visible'))loadBreakingNews(screen)}
+setInterval(refreshVisibleNews,120000);
 
 function updateLocalClock(){const now=new Date();document.getElementById('localClock').textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('localDate').textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
 fillUnits();updateLocalClock();document.getElementById('refreshClock').addEventListener('click',updateLocalClock);
