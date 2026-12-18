@@ -99,14 +99,14 @@ body.category-screen-open{overflow:hidden}
 /* شريط الأخبار المتحرك */
 .news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:14px 0 18px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#102945,#0a1b30);}
 .news-ticker-label{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
-.news-ticker-window{min-width:0;flex:1;overflow:hidden;direction:ltr}
-.news-ticker-track{display:flex;width:max-content;align-items:center;gap:34px;animation:asTickerMove 85s linear infinite;}
+.news-ticker-window{min-width:0;flex:1;overflow:hidden;direction:rtl}
+.news-ticker-track{display:flex;flex-direction:row-reverse;direction:rtl;width:max-content;align-items:center;gap:34px;animation:asTickerMove 160s linear infinite;}
 .news-ticker:hover .news-ticker-track,.news-ticker:focus-within .news-ticker-track{animation-play-state:paused}
 .news-ticker-item{display:inline-flex;align-items:center;gap:8px;direction:rtl;white-space:nowrap;color:var(--text);font-size:13px;text-decoration:none}
 .news-ticker-item:hover,.news-ticker-item:focus{color:var(--gold);text-decoration:underline}
 .news-ticker-dot{color:var(--gold);font-size:18px}
 .news-ticker-item.is-urgent .news-ticker-dot{color:#ff6868}
-@keyframes asTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes asTickerMove{from{transform:translateX(50%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.news-ticker-track{animation:none;flex-wrap:wrap;width:auto}.news-ticker-window{overflow:visible}.news-ticker{align-items:flex-start}}
 
 </style>
