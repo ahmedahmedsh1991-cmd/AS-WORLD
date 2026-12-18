@@ -71,6 +71,14 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 body.category-screen-open{overflow:hidden}
 
 
+.world-portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 30px}
+.world-portal{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid rgba(214,182,109,.5);border-radius:18px;background:linear-gradient(135deg,#142f4b,#091b2e);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
+.world-portal:hover{transform:translateY(-2px);border-color:var(--gold)}
+.world-portal-icon{font-size:32px}.world-portal strong{display:block;font-size:18px}.world-portal small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.6}.world-portal>b{margin-inline-start:auto;color:var(--gold);font-size:20px}
+.daily-portal-switch{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.daily-portal-button{border:1px solid var(--line);border-radius:13px;background:#0b1d32;color:var(--muted);padding:10px 15px;font:inherit;cursor:pointer}
+.daily-portal-button.active{background:#173d64;border-color:var(--gold);color:#fff}
+@media(max-width:560px){.world-portals{grid-template-columns:1fr;gap:10px}.world-portal{padding:14px}.world-portal strong{font-size:16px}}
 .daily-brief{margin:20px 0 24px;padding:18px;border:1px solid rgba(214,182,109,.42);border-radius:20px;background:linear-gradient(145deg,rgba(18,43,68,.96),rgba(8,25,43,.96));}
 .daily-brief-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .daily-brief-head h2{margin:2px 0 4px;font-size:24px;color:var(--text)}
@@ -144,8 +152,10 @@ body.category-screen-open{overflow:hidden}
 </div>
 <div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>12+</b><span>مجالات وخدمات</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
 </div>
-
-
+<div class="world-portals" aria-label="بوابتا العراق والعالم">
+<a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
+<a class="world-portal global-portal" href="#latest-news" data-brief-portal="world"><span class="world-portal-icon">🌍</span><span><strong>بوابة العالم</strong><small>أخبار دولية وتقنية واقتصاد وعلوم ورياضة</small></span><b>←</b></a>
+</div>
 
 <section id="sections">
 <div class="section-head"><div><h2>استكشف الأقسام</h2><p>اختر المجال الذي تريد الوصول إليه.</p></div></div>
@@ -222,6 +232,11 @@ body.category-screen-open{overflow:hidden}
 <div class="news-ticker" aria-label="شريط آخر الأخبار"><strong class="news-ticker-label">آخر الأخبار</strong><div class="news-ticker-window"><div id="newsTickerTrack" class="news-ticker-track"><span class="news-ticker-item">جارٍ تحميل العناوين الإخبارية…</span></div></div></div>
 <div id="dailyBrief" class="daily-brief" aria-live="polite">
 <div class="daily-brief-head"><div><span class="tag">AS WORLD • موجز يومي</span><h2>موجز اليوم</h2><p id="dailyBriefDate">أبرز العناوين المنشورة حديثاً من مصادرها.</p></div><button type="button" id="refreshDailyBrief" class="news-refresh">تحديث الموجز ↻</button></div>
+<div class="daily-portal-switch" role="group" aria-label="اختيار بوابة الأخبار">
+<button type="button" class="daily-portal-button active" data-brief-portal="all">الكل</button>
+<button type="button" class="daily-portal-button" data-brief-portal="iraq">🇮🇶 بوابة العراق</button>
+<button type="button" class="daily-portal-button" data-brief-portal="world">🌍 بوابة العالم</button>
+</div>
 <div class="daily-brief-note">عرض مختصر للعناوين المنشورة خلال آخر 24 ساعة، وليس تحليلاً أو تأكيداً مستقلاً للأخبار. افتح المصدر الأصلي للتفاصيل.</div>
 <div class="daily-brief-filters" id="dailyBriefFilters" aria-label="تصفية موجز اليوم">
 <button type="button" class="daily-brief-filter active" data-brief-category="الكل">الكل</button>
@@ -575,7 +590,18 @@ loadASWorldNews();
 
 /* AS WORLD daily brief: renders the latest 24-hour headlines from the automated feed */
 let selectedDailyBriefCategory='الكل';
+let selectedDailyBriefPortal='all';
 document.addEventListener('click',event=>{
+ const portal=event.target.closest('[data-brief-portal]');
+ if(portal){
+  selectedDailyBriefPortal=portal.dataset.briefPortal||'all';
+  selectedDailyBriefCategory='الكل';
+  const root=portal.closest('.category-screen-content')||document;
+  root.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));
+  root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory==='الكل'));
+  if(portal.matches('a.world-portal')){const target=document.getElementById('latest-news');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+  loadDailyBrief(root);
+ }
  const filter=event.target.closest('.daily-brief-filter');
  if(filter){
   selectedDailyBriefCategory=filter.dataset.briefCategory||'الكل';
@@ -603,7 +629,8 @@ async function loadDailyBrief(root){
    .map(item=>({...item,_time:Date.parse(item.published||'')||Number(item.timestamp||0)*1000}))
    .filter(item=>item._time&&item._time>=cutoff)
    .sort((a,b)=>b._time-a._time);
-  const visible=selectedDailyBriefCategory==='الكل'?items:items.filter(item=>item.category===selectedDailyBriefCategory);
+  const portalItems=selectedDailyBriefPortal==='iraq'?items.filter(item=>item.category==='العراق'):selectedDailyBriefPortal==='world'?items.filter(item=>item.category!=='العراق'):items;
+  const visible=selectedDailyBriefCategory==='الكل'?portalItems:portalItems.filter(item=>item.category===selectedDailyBriefCategory);
   host.replaceChildren();
   visible.slice(0,12).forEach(item=>{
    const card=document.createElement('article');card.className='daily-brief-item';
