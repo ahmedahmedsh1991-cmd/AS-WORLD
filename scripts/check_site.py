@@ -44,8 +44,9 @@ for href, target, rel in parser.links:
     if target == "_blank" and "noopener" not in rel:
         fail("External new-tab link missing rel=noopener: " + href)
 
+dynamic_ids = set(re.findall(r"\.id\s*=\s*['\"]([^'\"]+)['\"]", html))
 for element_id in re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", html):
-    if element_id not in parser.ids:
+    if element_id not in parser.ids and element_id not in dynamic_ids:
         fail("JavaScript references missing element ID: " + element_id)
 
 data = json.loads(DATA.read_text(encoding="utf-8"))
