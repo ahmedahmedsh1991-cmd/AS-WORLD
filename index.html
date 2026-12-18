@@ -71,6 +71,20 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 body.category-screen-open{overflow:hidden}
 
 
+.daily-brief{margin:20px 0 24px;padding:18px;border:1px solid rgba(214,182,109,.42);border-radius:20px;background:linear-gradient(145deg,rgba(18,43,68,.96),rgba(8,25,43,.96));}
+.daily-brief-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.daily-brief-head h2{margin:2px 0 4px;font-size:24px;color:var(--text)}
+.daily-brief-head p{margin:0;color:var(--muted);font-size:13px}
+.daily-brief-note{margin:13px 0;color:#c5d2df;font-size:12px;line-height:1.8}
+.daily-brief-filters{display:flex;gap:8px;overflow-x:auto;padding:8px 0 13px;scrollbar-width:thin}
+.daily-brief-filter{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:#0b1d32;color:var(--muted);padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.daily-brief-filter.active{background:#173d64;border-color:var(--gold);color:#fff}
+.daily-brief-items{display:grid;grid-template-columns:1fr;gap:10px}
+.daily-brief-item{padding:13px;border:1px solid rgba(150,190,225,.18);border-radius:13px;background:rgba(5,18,32,.62)}
+.daily-brief-item h3{font-size:15px;line-height:1.7;margin:6px 0 8px}
+.daily-brief-item a{color:#91c7ff;font-size:13px}
+.daily-brief-meta{display:flex;gap:10px;flex-wrap:wrap;color:#d6bd80;font-size:12px}
+.daily-brief-empty{color:var(--muted);padding:10px 0}
 .news-headlines{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(14,35,58,.7)}
 .news-headlines .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .news-refresh{border:1px solid var(--line);background:#173d64;color:#fff;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
@@ -205,6 +219,20 @@ body.category-screen-open{overflow:hidden}
 
 <section id="latest-news">
 <div class="section-head"><div><h2>تابع آخر العناوين</h2><p>افتح صفحات الأخبار المحدثة من الناشر نفسه، وستجد تاريخ ووقت كل خبر هناك.</p></div></div>
+<div id="dailyBrief" class="daily-brief" aria-live="polite">
+<div class="daily-brief-head"><div><span class="tag">AS WORLD • موجز يومي</span><h2>موجز اليوم</h2><p id="dailyBriefDate">أبرز العناوين المنشورة حديثاً من مصادرها.</p></div><button type="button" id="refreshDailyBrief" class="news-refresh">تحديث الموجز ↻</button></div>
+<div class="daily-brief-note">عرض مختصر للعناوين المنشورة خلال آخر 24 ساعة، وليس تحليلاً أو تأكيداً مستقلاً للأخبار. افتح المصدر الأصلي للتفاصيل.</div>
+<div class="daily-brief-filters" id="dailyBriefFilters" aria-label="تصفية موجز اليوم">
+<button type="button" class="daily-brief-filter active" data-brief-category="الكل">الكل</button>
+<button type="button" class="daily-brief-filter" data-brief-category="العراق">العراق</button>
+<button type="button" class="daily-brief-filter" data-brief-category="العالم">العالم</button>
+<button type="button" class="daily-brief-filter" data-brief-category="الاقتصاد">الاقتصاد</button>
+<button type="button" class="daily-brief-filter" data-brief-category="الرياضة">الرياضة</button>
+<button type="button" class="daily-brief-filter" data-brief-category="التكنولوجيا">التكنولوجيا</button>
+</div>
+<div id="dailyBriefStatus" class="news-status" role="status">جارٍ إعداد موجز اليوم…</div>
+<div id="dailyBriefItems" class="daily-brief-items"></div>
+</div>
 <div class="news-ticker" aria-label="شريط آخر الأخبار"><strong class="news-ticker-label">آخر الأخبار</strong><div class="news-ticker-window"><div id="newsTickerTrack" class="news-ticker-track"><span class="news-ticker-item">جارٍ تحميل العناوين الإخبارية…</span></div></div></div>
  <div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
  <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>آخر الأخبار والعاجل</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
@@ -545,6 +573,58 @@ if(refreshNewsButton)refreshNewsButton.addEventListener('click',loadASWorldNews)
 loadASWorldNews();
 
 
+/* AS WORLD daily brief: renders the latest 24-hour headlines from the automated feed */
+let selectedDailyBriefCategory='الكل';
+document.addEventListener('click',event=>{
+ const filter=event.target.closest('.daily-brief-filter');
+ if(filter){
+  selectedDailyBriefCategory=filter.dataset.briefCategory||'الكل';
+  const root=filter.closest('.category-screen-content')||filter.closest('.daily-brief')||document;
+  root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory===selectedDailyBriefCategory));
+  loadDailyBrief(root);
+ }
+ const refresh=event.target.closest('#refreshDailyBrief,[data-clone-id="refreshDailyBrief"]');
+ if(refresh){const root=refresh.closest('.category-screen-content')||document;loadDailyBrief(root)}
+});
+async function loadDailyBrief(root){
+ const scope=root||document;
+ const host=scope.querySelector('[data-clone-id="dailyBriefItems"]')||scope.querySelector('#dailyBriefItems')||document.getElementById('dailyBriefItems');
+ const status=scope.querySelector('[data-clone-id="dailyBriefStatus"]')||scope.querySelector('#dailyBriefStatus')||document.getElementById('dailyBriefStatus');
+ const date=scope.querySelector('[data-clone-id="dailyBriefDate"]')||scope.querySelector('#dailyBriefDate')||document.getElementById('dailyBriefDate');
+ if(!host)return;
+ if(status)status.textContent='جارٍ تحديث موجز اليوم…';
+ try{
+  const response=await fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Daily brief unavailable');
+  const data=await response.json();
+  const cutoff=Date.now()-24*60*60*1000;
+  const items=(Array.isArray(data.items)?data.items:[])
+   .filter(item=>item&&item.title&&item.url&&/^https:\/\//i.test(item.url))
+   .map(item=>({...item,_time:Date.parse(item.published||'')||Number(item.timestamp||0)*1000}))
+   .filter(item=>item._time&&item._time>=cutoff)
+   .sort((a,b)=>b._time-a._time);
+  const visible=selectedDailyBriefCategory==='الكل'?items:items.filter(item=>item.category===selectedDailyBriefCategory);
+  host.replaceChildren();
+  visible.slice(0,12).forEach(item=>{
+   const card=document.createElement('article');card.className='daily-brief-item';
+   const meta=document.createElement('div');meta.className='daily-brief-meta';
+   const category=document.createElement('span');category.textContent=item.category||'العالم';
+   const source=document.createElement('span');source.textContent=item.source||'المصدر';
+   const time=document.createElement('time');time.dateTime=item.published||'';time.textContent=new Date(item._time).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'});
+   meta.append(category,source,time);
+   const title=document.createElement('h3');title.textContent=item.title;
+   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='اقرأ التفاصيل لدى المصدر ←';
+   card.append(meta,title,link);host.append(card);
+  });
+  if(!visible.length){const empty=document.createElement('p');empty.className='daily-brief-empty';empty.textContent='لا توجد عناوين منشورة خلال آخر 24 ساعة في هذا التصنيف حالياً.';host.append(empty)}
+  if(status)status.textContent='عدد العناوين المعروضة: '+Math.min(visible.length,12)+' • البيانات من موجز الأخبار المحدث.';
+  if(date)date.textContent='موجز '+new Date().toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ }catch(error){
+  if(status)status.textContent='تعذر تحميل موجز اليوم حالياً. حاول التحديث لاحقاً.';
+  host.textContent='الموجز غير متاح مؤقتاً.';
+ }
+}
+loadDailyBrief();
 /* AS WORLD automated breaking news feed - generated by scheduled GitHub Action */
 let selectedBreakingCategory='الكل';
 document.addEventListener('click',event=>{const button=event.target.closest('.breaking-filter');if(!button)return;selectedBreakingCategory=button.dataset.category||'الكل';const root=button.closest('.category-screen-content')||button.closest('.breaking-panel')||document;root.querySelectorAll('.breaking-filter').forEach(b=>b.classList.toggle('active',b===button));loadBreakingNews(root);});
@@ -626,7 +706,7 @@ async function loadBreakingNews(panel){
  }
 }
 loadBreakingNews();
-function refreshVisibleNews(){loadBreakingNews();const screen=document.getElementById('categoryScreen');if(screen&&screen.classList.contains('visible'))loadBreakingNews(screen)}
+function refreshVisibleNews(){loadBreakingNews();loadDailyBrief();const screen=document.getElementById('categoryScreen');if(screen&&screen.classList.contains('visible')){loadBreakingNews(screen);loadDailyBrief(screen)}}
 setInterval(refreshVisibleNews,120000);
 
 function updateLocalClock(){const now=new Date();document.getElementById('localClock').textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('localDate').textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
