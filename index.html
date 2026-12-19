@@ -251,6 +251,12 @@ body.category-screen-open{overflow:hidden}
 .mini-clock{display:flex;flex:0 0 116px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
 .mini-clock-time{font-size:15px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
 .mini-clock-date{color:#b9c8d8;font-size:9px;line-height:1.4;max-width:100%}
+
+/* عدّاد المناسبة الرئيسية */
+.new-year-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px;padding:16px 18px;border:1px solid rgba(214,182,109,.48);border-radius:17px;background:linear-gradient(110deg,rgba(20,47,75,.96),rgba(9,26,44,.96));box-shadow:0 12px 30px #0002}
+.new-year-copy{min-width:0}.new-year-kicker{display:block;color:var(--gold);font-size:12px;font-weight:800}.new-year-copy h2{margin:3px 0;font-size:19px}.new-year-copy p{margin:0;color:var(--muted);font-size:12px}
+.new-year-count{display:flex;gap:7px;direction:ltr;flex:0 0 auto}.new-year-unit{min-width:48px;padding:8px 6px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff09;text-align:center}.new-year-unit b{display:block;color:#f5e6bf;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}.new-year-unit span{display:block;color:var(--muted);font-size:10px}
+@media(max-width:520px){.new-year-card{align-items:flex-start;flex-direction:column;gap:10px;padding:14px}.new-year-count{width:100%;justify-content:space-between}.new-year-unit{flex:1;min-width:0}.new-year-unit b{font-size:19px}}
 @media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:12px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
 </style>
 </head>
@@ -276,6 +282,10 @@ body.category-screen-open{overflow:hidden}
 </div>
 <div class="hero-box"><strong>مرحباً بك في AS WORLD</strong><p>نطوّر بوابة عربية منظمة تساعدك على الوصول إلى مصادر موثوقة وأدوات عملية.</p><div class="stats"><div class="stat"><b>12+</b><span>مجالات وخدمات</span></div><div class="stat"><b>مجاني</b><span>للتصفح</span></div><div class="stat"><b>عربي</b><span>من البداية</span></div></div></div>
 </div>
+<section class="new-year-card" id="newYearCountdown" aria-label="العد التنازلي لرأس السنة الميلادية">
+ <div class="new-year-copy"><span class="new-year-kicker">AS WORLD • مناسبة قادمة</span><h2 id="newYearTitle">باقي على رأس السنة الجديدة</h2><p id="newYearMessage">نستقبل عاماً جديداً معكم.</p></div>
+ <div class="new-year-count" dir="ltr" aria-live="off"><div class="new-year-unit"><b id="newYearDays">--</b><span>يوم</span></div><div class="new-year-unit"><b id="newYearHours">--</b><span>ساعة</span></div><div class="new-year-unit"><b id="newYearMinutes">--</b><span>دقيقة</span></div><div class="new-year-unit"><b id="newYearSeconds">--</b><span>ثانية</span></div></div>
+</section>
 <div class="world-portals" aria-label="بوابتا العراق والعالم">
 <a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
 <a class="world-portal global-portal" href="#latest-news" data-brief-portal="world"><span class="world-portal-icon">🌍</span><span><strong>بوابة العالم</strong><small>أخبار دولية وتقنية واقتصاد وعلوم ورياضة</small></span><b>←</b></a>
@@ -597,7 +607,7 @@ body.category-screen-open{overflow:hidden}
 </div></details></section>
 <section id="privacy-hub"><div class="section-head"><div><h2>الخصوصية والاستخدام</h2><p>معلومات واضحة حول طريقة استخدام الموقع.</p></div></div><div class="grid"><article class="card"><div class="ico">🔒</div><h3>البحث داخل الموقع</h3><p>عبارات البحث في دليل الأقسام تتم معالجتها داخل صفحة الموقع لعرض النتائج، ولا يتطلب استخدامها إنشاء حساب.</p></article><article class="card"><div class="ico">↗</div><h3>الروابط الخارجية</h3><p>عند فتح موقع خارجي، تنتقل إلى الجهة صاحبة الموقع وتخضع لسياسة الخصوصية وشروط تلك الجهة.</p></article><article class="card"><div class="ico">ℹ️</div><h3>دقة المعلومات</h3><p>نبذل جهداً لتنظيم الروابط والعناوين، لكن لا نضمن استمرار الخدمات أو دقة محتوى الجهات الخارجية؛ تحقق دائماً من المصدر الأصلي.</p></article></div><div class="notice">لا تدخل كلمات المرور أو بيانات البطاقات أو المعلومات الشخصية الحساسة في أي نموذج أو رابط ما لم تتحقق من هوية الجهة الخارجية وأمان موقعها.</div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
+<footer><div class="wrap foot"><span>© <span id="copyrightYear">2026</span> AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
 <script>
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else closeMenu()}})}
@@ -605,6 +615,18 @@ if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('o
 let heroClockZone='local';
 function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'Baghdad ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'long',month:'short',day:'numeric'}).format(now)}
 updateHeroClock();setInterval(()=>{heroClockZone=heroClockZone==='local'?'world':'local';updateHeroClock()},5000);
+
+/* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
+function updateNewYearCountdown(){
+ const zone='Asia/Baghdad',parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric'}).formatToParts(new Date()),year=Number(parts.find(part=>part.type==='year')?.value)||new Date().getUTCFullYear();
+ const now=new Date(),target=new Date(`${year+1}-01-01T00:00:00+03:00`),remaining=Math.max(0,target-now),total=Math.floor(remaining/1000);
+ const values={newYearDays:Math.floor(total/86400),newYearHours:Math.floor(total%86400/3600),newYearMinutes:Math.floor(total%3600/60),newYearSeconds:total%60};
+ Object.entries(values).forEach(([id,value])=>{const node=document.getElementById(id);if(node)node.textContent=String(value).padStart(2,'0')});
+ const title=document.getElementById('newYearTitle'),message=document.getElementById('newYearMessage');
+ if(total===0){if(title)title.textContent='كل عام وأنتم بخير';if(message)message.textContent='بدأ عام جديد؛ نتمنى لكم عاماً مليئاً بالخير والإنجاز.'}
+}
+updateNewYearCountdown();setInterval(updateNewYearCountdown,1000);
+const copyrightYear=document.getElementById('copyrightYear');if(copyrightYear)copyrightYear.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',year:'numeric'}).format(new Date());
 const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
 function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
