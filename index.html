@@ -1182,6 +1182,16 @@ if(!categoryStore){categoryStore=document.createElement('div');categoryStore.id=
 foldableSectionIds.forEach(id=>{const section=document.getElementById(id);if(section&&section!==latestNewsSection&&section.parentElement!==categoryStore)categoryStore.append(section)});
 if(latestNewsSection&&latestNewsSection.parentElement!==categoryStore)categoryStore.append(latestNewsSection);
 
+/* إصلاح فتح قسم الدين من البطاقة: معالج البطاقات العام يمنع الرابط الافتراضي، لذلك نعالج النقر هنا قبل وصوله إليه */
+const cardsDirectory=document.getElementById('cards');
+if(cardsDirectory)cardsDirectory.addEventListener('click',event=>{
+ const card=event.target.closest('.card[data-cat="religion"]');
+ if(!card)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const target=document.getElementById('religion-hub');
+ if(target){target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState({},'', '#religion-hub');}
+},true);
+
 /* يبقى القسم الديني ظاهراً في الصفحة؛ رابطه ينتقل إليه مباشرة دون الاعتماد على نافذة الأقسام */
 /* فتح بطاقات الأقسام كصفحات داخلية مستقلة بدلاً من النزول إلى مكانها */
 const directory=document.getElementById('cards');
