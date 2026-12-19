@@ -17,7 +17,9 @@ jobs:
       - name: Refresh today's live scores and next seven days
         env:
           SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
-        run: python3 scripts/fetch_sports.py
+        run: |
+          python3 -m py_compile scripts/fetch_sports.py
+          python3 scripts/fetch_sports.py
       - name: Commit updated sports feed
         run: |
           if git diff --quiet -- data/sports.json; then
