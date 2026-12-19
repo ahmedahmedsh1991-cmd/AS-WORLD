@@ -798,8 +798,8 @@ let categoryOpener=null;
 function openCategory(targetId,customTitle,portalMode=false){
  categoryOpener=document.activeElement;
  const target=document.getElementById(targetId);if(!target)return;
- const panel=target.querySelector(':scope > details.fold-section');
- const content=panel&&panel.querySelector(':scope > .fold-content');if(!content)return;
+ const panel=target.querySelector(':scope > details.fold-section')||target.querySelector('details.fold-section');
+ const content=panel&&(panel.querySelector(':scope > .fold-content')||panel.querySelector('.fold-content'));if(!content)return;
  let screen=document.getElementById('categoryScreen');
  if(!screen){screen=document.createElement('div');screen.id='categoryScreen';screen.className='category-screen';screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.dataset.focusTrapReady='1';screen.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const focusable=[...screen.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.getClientRects().length);if(!focusable.length){event.preventDefault();return}const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&(document.activeElement===first||!screen.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!screen.contains(document.activeElement))){event.preventDefault();first.focus()}});document.body.append(screen)}
  screen.innerHTML='';
@@ -1182,7 +1182,14 @@ if(!categoryStore){categoryStore=document.createElement('div');categoryStore.id=
 foldableSectionIds.forEach(id=>{const section=document.getElementById(id);if(section&&section!==latestNewsSection&&section.parentElement!==categoryStore)categoryStore.append(section)});
 if(latestNewsSection&&latestNewsSection.parentElement!==categoryStore)categoryStore.append(latestNewsSection);
 
-/* فتح بطاقة القسم كصفحة داخلية مستقلة بدلاً من النزول إلى مكانها */
+/* فتح بطاقة الدين الإسلامي مباشرة وبشكل مستقل، حتى لو تغيّر ترتيب مستمعات النقر */
+const religionCard=document.querySelector('#cards .card[data-cat="religion"]');
+if(religionCard)religionCard.addEventListener('click',event=>{
+ event.preventDefault();event.stopImmediatePropagation();
+ openCategory('religion-hub','الدين والثقافة الإسلامية');
+},true);
+
+/* فتح بطاقات الأقسام كصفحات داخلية مستقلة بدلاً من النزول إلى مكانها */
 const directory=document.getElementById('cards');
 if(directory)directory.addEventListener('click',event=>{
  const link=event.target.closest('a[href^="#"]');if(!link)return;
