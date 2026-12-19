@@ -21,3 +21,9 @@ jobs:
         run: python3 scripts/check_site.py
       - name: Check news fetcher syntax
         run: python3 -m py_compile scripts/fetch_breaking_news.py
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Test Islamic section navigation in mobile browser
+        run: python3 scripts/test_religion_navigation.py
