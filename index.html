@@ -874,7 +874,33 @@ function closeCategory(){
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
-document.addEventListener('click',event=>{const religionLink=event.target.closest('#cards a[href="#religion-hub"],#cards article.card[data-cat="religion"]');if(!religionLink)return;event.preventDefault();event.stopPropagation();selectedDailyBriefPortal='all';openCategory('religion-hub','الدين الإسلامي ومصادره المتنوعة')},true);
+document.addEventListener('click',event=>{
+ const card=event.target.closest('#cards article.card[data-cat="religion"]');
+ if(!card)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const source=document.getElementById('religion-hub');if(!source)return;
+ let page=document.getElementById('religionDirectScreen');
+ if(!page){
+  page=document.createElement('div');page.id='religionDirectScreen';
+  page.style.cssText='position:fixed;inset:0;z-index:100000;overflow-y:auto;background:linear-gradient(145deg,#071525,#102e4c 70%,#071525);color:#f3f7ff;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 28px);';
+  document.body.append(page);
+ }
+ page.replaceChildren();
+ const top=document.createElement('div');top.style.cssText='position:sticky;top:0;z-index:2;padding:10px 0 14px;background:#0a1b2e;border-bottom:1px solid rgba(150,190,225,.18);margin-bottom:18px;';
+ const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى الأقسام';back.style.cssText='border:1px solid #355675;background:#173653;color:white;border-radius:11px;padding:10px 14px;font:inherit;';
+ back.addEventListener('click',()=>{page.remove();document.body.style.overflow='';});
+ const title=document.createElement('h1');title.textContent='الدين الإسلامي ومصادره المتنوعة';title.style.cssText='font-size:23px;margin:14px 0 0;text-align:right;';
+ top.append(back,title);
+ const content=source.cloneNode(true);content.removeAttribute('id');content.style.cssText='display:block;max-width:760px;margin:0 auto;';
+ content.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ content.querySelectorAll('.religion-subsection').forEach(el=>el.style.display='none');
+ content.querySelectorAll('a[href="#religion-shia"],a[href="#religion-sunni"],a[href="#religion-shared"]').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();const id=link.getAttribute('href').slice(1);const sub=source.querySelector('#'+id);if(!sub)return;
+  const view=sub.cloneNode(true);view.removeAttribute('id');view.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  page.replaceChildren();page.append(top,view);title.textContent=link.querySelector('h3')?.textContent?.trim()||'القسم الديني';
+ }));
+ page.append(top,content);document.body.style.overflow='hidden';
+},true);
 cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault();const key=card.dataset.cat,target=categoryTargets[key];if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم')}})});
 document.querySelectorAll('[data-brief-portal]').forEach(portal=>portal.addEventListener('click',event=>{event.preventDefault();selectedDailyBriefPortal=portal.dataset.briefPortal||'all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';openCategory('latest-news',selectedDailyBriefPortal==='iraq'?'بوابة العراق':'بوابة العالم',true)}));
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
