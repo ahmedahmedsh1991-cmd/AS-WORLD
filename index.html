@@ -1213,10 +1213,24 @@ document.getElementById('tvDirectory')?.addEventListener('click',event=>{
 
 
 /* صفحة نتائج المباريات داخل قسم الرياضة */
-const sportsBoard=document.querySelector('[data-sports-board]');
-const sportsEntry=document.querySelector('.sports-results-entry');
-document.querySelector('[data-open-sports-results]')?.addEventListener('click',()=>{if(sportsBoard&&sportsEntry){sportsBoard.hidden=false;sportsEntry.hidden=true;sportsBoard.scrollIntoView({behavior:'smooth',block:'start'});}});
-document.querySelector('[data-back-sports]')?.addEventListener('click',()=>{if(sportsBoard&&sportsEntry){sportsBoard.hidden=true;sportsEntry.hidden=false;sportsEntry.scrollIntoView({behavior:'smooth',block:'center'});}});
+/* Event delegation is required because category pages are rendered from cloned content. */
+document.addEventListener('click',event=>{
+ const openButton=event.target.closest('[data-open-sports-results]');
+ if(openButton){
+  const scope=openButton.closest('.category-screen-content')||openButton.closest('#sports-hub')||document;
+  const entry=scope.querySelector('.sports-results-entry');
+  const board=scope.querySelector('[data-sports-board]');
+  if(entry&&board){entry.hidden=true;board.hidden=false;loadAsSportsData();board.scrollIntoView({behavior:'smooth',block:'start'});}
+  return;
+ }
+ const backButton=event.target.closest('[data-back-sports]');
+ if(backButton){
+  const scope=backButton.closest('.category-screen-content')||backButton.closest('#sports-hub')||document;
+  const entry=scope.querySelector('.sports-results-entry');
+  const board=scope.querySelector('[data-sports-board]');
+  if(entry&&board){board.hidden=true;entry.hidden=false;entry.scrollIntoView({behavior:'smooth',block:'center'});}
+ }
+});
 
 /* لوحة المباريات اليومية — تقرأ البيانات المنشورة من مهمة التحديث الآلية */
 let asSportsData=null;
