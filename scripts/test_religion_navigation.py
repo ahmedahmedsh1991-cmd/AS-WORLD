@@ -41,7 +41,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             ("المصادر الإسلامية المشتركة", "قراءة واستماع وتفسير"),
         ]
         for choice, expected in checks:
-            panel.get_by_role("link", name=lambda name, c=choice: c in name).click()
+            panel.locator("a.religion-choice").filter(has_text=choice).click()
             panel.get_by_text(expected, exact=False).wait_for(state="visible", timeout=3000)
             panel.get_by_role("button", name="← رجوع إلى الأقسام").click()
             panel.wait_for(state="detached", timeout=3000)
