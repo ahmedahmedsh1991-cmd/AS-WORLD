@@ -112,12 +112,21 @@ with tempfile.TemporaryDirectory() as temp:
 sports_data = json.loads(SPORTS_DATA.read_text(encoding="utf-8"))
 if not isinstance(sports_data.get("days"), dict):
     fail("sports.json days must be an object")
+allowed_sports_leagues = {
+    "premier league", "english premier league",
+    "spanish la liga", "la liga", "laliga",
+    "italian serie a", "serie a",
+    "iraq stars league", "iraqi stars league", "iraq premier league",
+    "iraqi premier league", "iraq division one", "iraqi league",
+}
 for day, matches in sports_data["days"].items():
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or not isinstance(matches, list):
         fail("sports.json contains an invalid date or match list")
     for index, match in enumerate(matches):
         if not isinstance(match, dict) or not match.get("home") or not match.get("away"):
             fail(f"sports match {day}[{index}] is missing a team")
+        if str(match.get("league", "")).strip().casefold() not in allowed_sports_leagues:
+            fail(f"sports match {day}[{index}] belongs to an unapproved league: {match.get('league')}")
         if match.get("kickoff_utc") and not str(match["kickoff_utc"]).startswith("20"):
             fail(f"sports match {day}[{index}] has an invalid kickoff timestamp")
 
