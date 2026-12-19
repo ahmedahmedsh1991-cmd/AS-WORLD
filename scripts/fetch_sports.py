@@ -183,9 +183,10 @@ def main():
     else:
         schedule_updated_for = existing.get("schedule_updated_for")
 
-    # Retain only today and the next seven days.
+    # Retain only today and the next seven days, and purge any old unfiltered fixtures.
     keep = {(today + timedelta(days=i)).isoformat() for i in range(8)}
-    days = {key: value for key, value in days.items() if key in keep}
+    days = {key: [match for match in value if is_allowed_league(match.get("league"))]
+            for key, value in days.items() if key in keep}
     download_team_logos(days, api_key)
     payload = {
         "provider": "SportAPI",
