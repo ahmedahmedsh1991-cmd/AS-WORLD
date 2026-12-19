@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="as-world-version" content="2026-12-19-sports-directory2">
+<meta name="as-world-version" content="2026-12-19-daily-sports-board1">
 <meta name="description" content="AS WORLD — بوابتك العربية إلى المعرفة والأدوات الرقمية.">
 <link rel="canonical" href="https://ahmedahmedsh1991-cmd.github.io/AS-WORLD/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -278,6 +278,30 @@ body.category-screen-open{overflow:hidden}
 .sports-center-note{color:var(--muted);font-size:12px;line-height:1.8;margin:10px 0 0}
 @media(max-width:430px){.tv-channel-list,.sports-shortcuts{grid-template-columns:1fr}}
 
+
+/* لوحة مباريات AS WORLD */
+.sports-board{margin:18px 0 22px;padding:17px;border:1px solid rgba(214,182,109,.45);border-radius:19px;background:linear-gradient(145deg,#132f4d,#081a2d);box-shadow:0 12px 30px #0002}
+.sports-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sports-board-head h3{margin:0;font-size:21px}.sports-board-head p{margin:3px 0;color:var(--muted);font-size:12px}
+.sports-board-updated{color:#d6bd80;font-size:11px}
+.sports-days,.sports-status-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.sports-day,.sports-status-tab{flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:#071a2d;color:var(--muted);padding:9px 13px;font:inherit;font-size:12px;cursor:pointer}
+.sports-day.active,.sports-status-tab.active{background:#173d64;border-color:var(--gold);color:#fff}
+.sports-matches{display:grid;grid-template-columns:1fr;gap:10px}
+.sports-match{border:1px solid rgba(150,190,225,.2);border-radius:14px;background:rgba(5,18,32,.7);padding:13px}
+.sports-match-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d6bd80;font-size:11px;margin-bottom:10px}
+.sports-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
+.sports-team{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:700}
+.sports-team.away{flex-direction:row-reverse;text-align:left}
+.sports-team-name{overflow-wrap:anywhere}
+.sports-team-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(214,182,109,.55);border-radius:50%;background:linear-gradient(145deg,#1b4265,#09182b);color:#f1d99c;font-size:10px;font-weight:900}
+.sports-score{min-width:58px;text-align:center;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
+.sports-score small{display:block;color:#d6bd80;font-size:10px;font-weight:500}
+.sports-match-bottom{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:11px}
+.sports-live{color:#ff8585;font-weight:800}.sports-empty,.sports-error{padding:20px 10px;text-align:center;color:var(--muted);font-size:13px}
+.sports-board-foot{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:430px){.sports-board{padding:13px}.sports-match{padding:11px}.sports-team{font-size:11px;gap:5px}.sports-team-mark{width:29px;height:29px;flex-basis:29px}.sports-score{min-width:48px;font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -371,6 +395,20 @@ body.category-screen-open{overflow:hidden}
 
 <section id="sports-hub">
 <div class="section-head"><div><h2>عالم الرياضة</h2><p>مصادر لمتابعة المنتخب العراقي والبطولات والنتائج من الجهات الرسمية والمواقع الرياضية.</p></div></div>
+
+<div class="sports-board" data-sports-board>
+ <div class="sports-board-head"><div><h3>⚽ مباريات اليوم وكل الأيام</h3><p>الأندية والمنتخبات • المواعيد بتوقيت بغداد</p></div><span class="sports-board-updated" data-sports-updated>بانتظار تفعيل بيانات المباريات</span></div>
+ <div class="sports-days" data-sports-days aria-label="اختيار يوم المباريات"></div>
+ <div class="sports-status-tabs" data-sports-tabs role="group" aria-label="حالة المباريات">
+  <button type="button" class="sports-status-tab active" data-sports-status="all">الكل</button>
+  <button type="button" class="sports-status-tab" data-sports-status="live">مباشر</button>
+  <button type="button" class="sports-status-tab" data-sports-status="upcoming">قادمة</button>
+  <button type="button" class="sports-status-tab" data-sports-status="finished">منتهية</button>
+ </div>
+ <div class="sports-matches" data-sports-matches><div class="sports-empty">سيظهر جدول المباريات هنا بعد تفعيل مصدر البيانات.</div></div>
+ <p class="sports-board-foot">تُحدّث بيانات اليوم كل 15 دقيقة، ويُحدّث جدول الأيام القادمة يومياً. آخر تحديث يظهر أعلى اللوحة. المصدر: SportAPI.</p>
+</div>
+
 <div class="grid">
 <article class="card"><div class="ico">🇮🇶</div><span class="tag">المصدر الرسمي</span><h3>الاتحاد العراقي لكرة القدم</h3><p>أخبار المنتخب الوطني والاتحادات والمسابقات المحلية.</p><a href="https://www.ifa.iq/" target="_blank" rel="noopener noreferrer">زيارة موقع الاتحاد ←</a></article>
 <article class="card"><div class="ico">🏆</div><span class="tag">كرة القدم الآسيوية</span><h3>الاتحاد الآسيوي AFC</h3><p>أخبار البطولات الآسيوية والمنتخبات والأندية.</p><a href="https://www.the-afc.com/" target="_blank" rel="noopener noreferrer">زيارة الاتحاد الآسيوي ←</a></article>
@@ -1186,6 +1224,23 @@ document.getElementById('tvDirectory')?.addEventListener('click',event=>{
  if(description)description.textContent=channel.description;
  if(link){link.href=channel.url;link.textContent='فتح البث الرسمي ←';}
 });
+
+
+/* لوحة المباريات اليومية — تقرأ البيانات المنشورة من مهمة التحديث الآلية */
+let asSportsData=null;
+let asSportsSelectedDate=null;
+let asSportsSelectedStatus='all';
+const asSportsTZ='Asia/Baghdad';
+function asSportsEsc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function asSportsDateLabel(day){const d=new Date(day+'T12:00:00Z');return new Intl.DateTimeFormat('ar-IQ',{weekday:'short',day:'numeric',month:'short',timeZone:asSportsTZ}).format(d);}
+function asSportsTime(match){if(match.kickoff_utc){const d=new Date(match.kickoff_utc);if(!Number.isNaN(d.getTime()))return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:asSportsTZ}).format(d);}return 'الوقت غير متاح';}
+function asSportsStatus(match){const v=String(match.status||'').toLowerCase();if(['live','ht','1h','2h','et','p','in play','in_progress'].includes(v)||match.minute)return 'live';if(['ft','aet','pens','finished','complete'].includes(v))return 'finished';return 'upcoming';}
+function asSportsStatusText(match){const group=asSportsStatus(match),v=String(match.status||'');if(group==='live')return match.minute?('مباشر • '+match.minute):'مباشر';if(group==='finished')return v==='AET'?'بعد التمديد':v==='PENS'?'ركلات الترجيح':'انتهت';if(/postpon/i.test(v))return 'مؤجلة';if(/cancel/i.test(v))return 'ملغاة';return asSportsTime(match);}
+function asSportsMark(name){const words=String(name||'').trim().split(/\s+/);return (words.length>1?words[0][0]+words[1][0]:words[0]?.slice(0,2)||'⚽').toUpperCase();}
+function asSportsRender(board){if(!asSportsData)return;const dates=Object.keys(asSportsData.days||{}).sort();if(!dates.length)return;if(!asSportsSelectedDate||!dates.includes(asSportsSelectedDate))asSportsSelectedDate=dates[0];const daysHost=board.querySelector('[data-sports-days]');if(daysHost)daysHost.innerHTML=dates.map(day=>'<button type="button" class="sports-day '+(day===asSportsSelectedDate?'active':'')+'" data-sports-date="'+day+'">'+asSportsEsc(asSportsDateLabel(day))+'</button>').join('');const matchesHost=board.querySelector('[data-sports-matches]');const all=(asSportsData.days[asSportsSelectedDate]||[]);const selected=asSportsSelectedStatus==='all'?all:all.filter(m=>asSportsStatus(m)===asSportsSelectedStatus);if(!matchesHost)return;if(!selected.length){matchesHost.innerHTML='<div class="sports-empty">لا توجد مباريات مسجلة لهذا اليوم ضمن البيانات المتاحة.</div>';return;}matchesHost.innerHTML=selected.slice().sort((a,b)=>String(a.kickoff_utc||'').localeCompare(String(b.kickoff_utc||''))).map(m=>{const group=asSportsStatus(m),hasScore=m.home_score!==null&&m.home_score!==undefined&&m.away_score!==null&&m.away_score!==undefined;const score=hasScore?asSportsEsc(m.home_score)+' - '+asSportsEsc(m.away_score):'—';const pens=m.penalty_home!==null&&m.penalty_home!==undefined?' <small>('+asSportsEsc(m.penalty_home)+' - '+asSportsEsc(m.penalty_away)+')</small>':'';return '<article class="sports-match"><div class="sports-match-top"><span>'+asSportsEsc(m.league||'بطولة')+'</span><span class="'+(group==='live'?'sports-live':'')+'">'+asSportsEsc(asSportsStatusText(m))+'</span></div><div class="sports-match-teams"><div class="sports-team"><span class="sports-team-mark">'+asSportsEsc(asSportsMark(m.home))+'</span><span class="sports-team-name">'+asSportsEsc(m.home)+'</span></div><div class="sports-score">'+score+pens+'<small>'+(group==='live'?'النتيجة الحالية':group==='finished'?'النتيجة النهائية':'بتوقيت بغداد')+'</small></div><div class="sports-team away"><span class="sports-team-mark">'+asSportsEsc(asSportsMark(m.away))+'</span><span class="sports-team-name">'+asSportsEsc(m.away)+'</span></div></div><div class="sports-match-bottom"><span>'+(m.stage?asSportsEsc(m.stage):'')+'</span><span>'+asSportsEsc(asSportsTime(m))+'</span></div></article>';}).join('');}
+async function loadAsSportsData(){try{const response=await fetch('./data/sports.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('feed unavailable');const data=await response.json();if(!data||typeof data.days!=='object')throw new Error('invalid sports feed');asSportsData=data;const updated=data.updated_at?new Date(data.updated_at):null;document.querySelectorAll('[data-sports-board]').forEach(board=>{const stamp=board.querySelector('[data-sports-updated]');if(stamp)stamp.textContent=updated&&!Number.isNaN(updated.getTime())?'آخر تحديث: '+new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short',timeZone:asSportsTZ}).format(updated):'لم يصل تحديث بعد';asSportsRender(board);});}catch(error){document.querySelectorAll('[data-sports-matches]').forEach(host=>{host.innerHTML='<div class="sports-error">تعذر تحميل جدول المباريات حالياً. ستتم المحاولة تلقائياً مرة أخرى.</div>';});}}
+document.addEventListener('click',event=>{const dateButton=event.target.closest('[data-sports-date]');if(dateButton){asSportsSelectedDate=dateButton.dataset.sportsDate;document.querySelectorAll('[data-sports-board]').forEach(asSportsRender);}const statusButton=event.target.closest('[data-sports-status]');if(statusButton){asSportsSelectedStatus=statusButton.dataset.sportsStatus;const board=statusButton.closest('[data-sports-board]');if(board){board.querySelectorAll('[data-sports-status]').forEach(b=>b.classList.toggle('active',b===statusButton));asSportsRender(board);}}});
+loadAsSportsData();setInterval(loadAsSportsData,60000);
 
 </script>
 </body>
