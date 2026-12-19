@@ -112,7 +112,6 @@ def main():
 
     # Refresh the next seven days once per Baghdad calendar day.
     if existing.get("schedule_updated_for") != today_key:
-        future_ok = True
         for offset in range(1, 8):
             day = today + timedelta(days=offset)
             try:
@@ -120,7 +119,6 @@ def main():
                 days[day.isoformat()] = [x for x in matches if x]
                 print("Updated", day.isoformat(), "fixtures:", len(days[day.isoformat()]))
             except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-                future_ok = False
                 errors.append(day.isoformat() + ": " + str(exc))
                 print(errors[-1], file=sys.stderr)
         if future_ok:
