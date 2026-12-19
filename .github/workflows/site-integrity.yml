@@ -27,3 +27,5 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Test Islamic section navigation in mobile browser
         run: python3 scripts/test_religion_navigation.py
+      - name: Test all category cards in mobile browser
+        run: python3 scripts/test_category_navigation.py
