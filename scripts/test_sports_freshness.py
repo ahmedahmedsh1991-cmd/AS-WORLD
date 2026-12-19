@@ -50,7 +50,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             screen = page.locator("#categoryScreen")
             screen.wait_for(state="visible", timeout=4000)
             page.locator("[data-open-sports-results]:visible").first.click()
-            board = page.locator("[data-sports-board]")
+            board = page.locator("[data-sports-board]:visible").first
             board.wait_for(state="visible", timeout=5000)
             stamp = board.locator("[data-sports-updated]")
             if expected_stale:
