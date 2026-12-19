@@ -898,7 +898,7 @@ document.addEventListener('click',event=>{
   content.append(choices);
  content.querySelectorAll('a[href="#religion-shia"],a[href="#religion-sunni"],a[href="#religion-shared"]').forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault();const id=link.getAttribute('href').slice(1);const sub=source.querySelector('#'+id);if(!sub)return;
-  const view=sub.cloneNode(true);view.removeAttribute('id');view.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  const view=sub.cloneNode(true);view.removeAttribute('id');view.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));view.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;';
   page.replaceChildren();page.append(top,view);title.textContent=link.querySelector('h3')?.textContent?.trim()||'القسم الديني';
  }));
  page.append(top,content);document.body.style.overflow='hidden';
