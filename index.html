@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<meta name="as-world-version" content="2026-12-19-search-feedback1">
+<meta name="as-world-version" content="2026-12-19-tv-sports1">
 <meta name="description" content="AS WORLD — بوابتك العربية إلى المعرفة والأدوات الرقمية.">
 <link rel="canonical" href="https://ahmedahmedsh1991-cmd.github.io/AS-WORLD/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -261,6 +261,23 @@ body.category-screen-open{overflow:hidden}
 .new-year-count{display:flex;gap:7px;direction:ltr;flex:0 0 auto}.new-year-unit{min-width:48px;padding:8px 6px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff09;text-align:center}.new-year-unit b{display:block;color:#f5e6bf;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}.new-year-unit span{display:block;color:var(--muted);font-size:10px}
 @media(max-width:520px){.new-year-card{align-items:flex-start;flex-direction:column;gap:10px;padding:14px}.new-year-count{width:100%;justify-content:space-between}.new-year-unit{flex:1;min-width:0}.new-year-unit b{font-size:19px}}
 @media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:12px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
+
+/* AS WORLD: دليل القنوات ومركز البطولات */
+.tv-directory{margin:18px 0;padding:17px;border:1px solid rgba(214,182,109,.42);border-radius:18px;background:linear-gradient(145deg,#122e49,#091b30)}
+.tv-directory h3,.sports-center h3{margin:0 0 8px}
+.tv-channel-list,.sports-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.tv-channel{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#071a2d;color:var(--text);font:inherit;text-align:right;cursor:pointer}
+.tv-channel.active{border-color:var(--gold);background:#173653}
+.tv-channel span:first-child{font-size:22px}
+.tv-channel small{display:block;color:var(--muted);font-size:11px}
+.tv-selected{padding:14px;border:1px solid #ffffff18;border-radius:13px;background:#061629}
+.tv-selected p{margin:5px 0 12px;color:var(--muted);font-size:13px}
+.tv-open,.sports-shortcuts a{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #3d6790;border-radius:10px;background:#173d64;color:white;font-size:13px}
+.sports-center{margin:18px 0;padding:17px;border:1px solid rgba(214,182,109,.4);border-radius:18px;background:linear-gradient(145deg,#122e49,#091b30)}
+.sports-shortcuts a{min-height:48px;text-align:center}
+.sports-center-note{color:var(--muted);font-size:12px;line-height:1.8;margin:10px 0 0}
+@media(max-width:430px){.tv-channel-list,.sports-shortcuts{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -362,6 +379,23 @@ body.category-screen-open{overflow:hidden}
 <article class="card"><div class="ico">⚽</div><span class="tag">أخبار ومتابعة</span><h3>ESPN</h3><p>تغطية رياضية وأخبار ونتائج من رياضات متعددة.</p><a href="https://www.espn.com/" target="_blank" rel="noopener noreferrer">زيارة ESPN ←</a></article>
 <article class="card"><div class="ico">🥇</div><span class="tag">رياضات متعددة</span><h3>الألعاب الأولمبية</h3><p>أخبار الرياضات الأولمبية والبطولات والرياضيين.</p><a href="https://olympics.com/" target="_blank" rel="noopener noreferrer">زيارة الموقع الأولمبي ←</a></article>
 </div>
+
+<div class="sports-center" aria-label="مركز البطولات والأندية">
+ <h3>🏟️ مركز البطولات والأندية</h3>
+ <p class="sports-center-note">اختَر البطولة أو النادي للوصول إلى الجداول والنتائج من صفحات المتابعة المعروفة. هذه روابط متابعة وليست نتائج لحظية مستضافة داخل AS WORLD.</p>
+ <div class="sports-shortcuts">
+  <a href="https://www.premierleague.com/" target="_blank" rel="noopener noreferrer">الدوري الإنجليزي الممتاز</a>
+  <a href="https://www.laliga.com/" target="_blank" rel="noopener noreferrer">الدوري الإسباني</a>
+  <a href="https://www.legaseriea.it/" target="_blank" rel="noopener noreferrer">الدوري الإيطالي</a>
+  <a href="https://www.bundesliga.com/" target="_blank" rel="noopener noreferrer">الدوري الألماني</a>
+  <a href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener noreferrer">دوري أبطال أوروبا</a>
+  <a href="https://www.ifa.iq/" target="_blank" rel="noopener noreferrer">الدوري العراقي والاتحاد</a>
+  <a href="https://www.fcbarcelona.com/en/football/first-team/schedule" target="_blank" rel="noopener noreferrer">مباريات برشلونة</a>
+  <a href="https://www.realmadrid.com/en-US/football/first-team/fixtures" target="_blank" rel="noopener noreferrer">مباريات ريال مدريد</a>
+  <a href="https://www.manutd.com/en/matches/fixtures" target="_blank" rel="noopener noreferrer">مباريات مانشستر يونايتد</a>
+ </div>
+ <p class="sports-center-note">سنعرض النتائج والترتيب داخل الموقع عند تجهيز ربط بيانات آمن ومسموح به. حالياً لا ندّعي وجود تحديث مباشر غير متوفر.</p>
+</div>
 <div class="notice">المواعيد والنتائج تتغير باستمرار؛ افتح المصدر للتأكد من آخر تحديث. AS WORLD لا يعرض حالياً نتائج مباشرة خاصة به ولا يقدم بثاً غير مرخص.</div>
 </section>
 
@@ -403,6 +437,23 @@ body.category-screen-open{overflow:hidden}
 </div>
 <div id="news-live" class="live-news-block">
 <div class="section-head"><div><h2>البث المباشر للقنوات الإخبارية</h2><p>شاهد القنوات من صفحاتها الرسمية. قد يختلف توفر البث حسب البلد أو حقوق العرض.</p></div></div>
+
+<div class="tv-directory" id="tvDirectory">
+ <h3>📺 اختَر قناتك</h3>
+ <p class="sports-center-note">دليل قنوات رسمي داخل AS WORLD. اضغط على القناة لعرض معلوماتها ورابط البث الأصلي.</p>
+ <div class="tv-channel-list" role="group" aria-label="اختيار قناة تلفزيونية">
+  <button type="button" class="tv-channel active" data-tv="aljazeera"><span>📡</span><span>الجزيرة<small>البث الرسمي</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>البث الرسمي</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alhadath"><span>🔴</span><span>الحدث<small>البث الرسمي</small></span></button>
+  <button type="button" class="tv-channel" data-tv="skynews"><span>🌍</span><span>سكاي نيوز عربية<small>البث الرسمي</small></span></button>
+ </div>
+ <div class="tv-selected" aria-live="polite">
+  <strong id="tvSelectedName">قناة الجزيرة</strong>
+  <p id="tvSelectedDescription">افتح البث من صفحة الجزيرة الرسمية. قد تمنع بعض القنوات تضمين الفيديو داخل مواقع أخرى.</p>
+  <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">فتح البث الرسمي ←</a>
+ </div>
+ <p class="sports-center-note">ملاحظة: مشغّل الفيديو داخل الصفحة يتطلب رابط تضمين رسمي تسمح به القناة. لن نستخدم روابط بث غير مرخصة أو نتجاوز قيود الناشر.</p>
+</div>
 <div class="grid">
 <article class="card"><div class="ico">📡</div><span class="tag">بث رسمي مباشر</span><h3>قناة الجزيرة</h3><p>البث الحي وجدول البرامج من موقع الجزيرة الرسمي.</p><a href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">شاهد الجزيرة مباشر ←</a></article>
 <article class="card"><div class="ico">📺</div><span class="tag">بث رسمي مباشر</span><h3>قناة العربية</h3><p>البث الحي عبر قناة العربية الرسمية على يوتيوب.</p><a href="https://www.youtube.com/@AlArabiya/live" target="_blank" rel="noopener noreferrer">شاهد العربية مباشر ←</a></article>
@@ -1104,6 +1155,24 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
  const details=target&&target.querySelector(':scope > details.fold-section');
  if(details) details.open=true;
 }));
+
+
+/* اختيار القناة من دليل البث الرسمي */
+const tvChannels={
+ aljazeera:{name:'قناة الجزيرة',description:'افتح البث من صفحة الجزيرة الرسمية. قد تمنع بعض القنوات تضمين الفيديو داخل مواقع أخرى.',url:'https://www.aljazeera.net/video/live/'},
+ alarabiya:{name:'قناة العربية',description:'البث من القناة الرسمية على يوتيوب.',url:'https://www.youtube.com/@AlArabiya/live'},
+ alhadath:{name:'قناة الحدث',description:'افتح صفحة البث المباشر الرسمية لقناة الحدث.',url:'https://www.alhadath.net/live-stream'},
+ skynews:{name:'سكاي نيوز عربية',description:'البث المباشر من موقع سكاي نيوز عربية الرسمي.',url:'https://www.skynewsarabia.com/livestream-%D8%A7%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1'}
+};
+document.getElementById('tvDirectory')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-tv]');if(!button)return;
+ const channel=tvChannels[button.dataset.tv];if(!channel)return;
+ document.querySelectorAll('#tvDirectory [data-tv]').forEach(item=>item.classList.toggle('active',item===button));
+ const name=document.getElementById('tvSelectedName'),description=document.getElementById('tvSelectedDescription'),link=document.getElementById('tvSelectedLink');
+ if(name)name.textContent=channel.name;
+ if(description)description.textContent=channel.description;
+ if(link){link.href=channel.url;link.textContent='فتح البث الرسمي ←';}
+});
 
 </script>
 </body>
