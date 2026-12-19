@@ -18,14 +18,10 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         errors=[]
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
-        card=page.locator('#cards article.card[data-cat="news"]').first
-        if card.count() == 0:
-            card=page.locator('#cards article.card').filter(has_text="الأخبار").first
-        card.scroll_into_view_if_needed()
-        card.click(position={"x":35,"y":20})
+        page.evaluate("openCategory('news-live','البث المباشر للقنوات')")
         screen=page.locator("#categoryScreen")
         screen.wait_for(state="visible",timeout=4000)
-        directory=screen.locator("#tvDirectory")
+        directory=screen.locator('[data-clone-id="tvDirectory"]')
         directory.wait_for(state="attached",timeout=4000)
         cases=[
             ("alarabiya","UCahpxixMCwoANAftn6IxkTg"),
@@ -37,10 +33,10 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             button=directory.locator(f'[data-tv="{key}"]')
             button.click()
             if key in ("alarabiya","aljazeera"):
-                src=directory.locator("#tvPlayer").get_attribute("src") or ""
+                src=directory.locator('[data-clone-id="tvPlayer"]').get_attribute("src") or ""
                 if expected not in src: raise AssertionError(f"{key} player did not switch: {src}")
             else:
-                href=directory.locator("#tvSelectedLink").get_attribute("href") or ""
+                href=directory.locator('[data-clone-id="tvSelectedLink"]').get_attribute("href") or ""
                 if expected not in href: raise AssertionError(f"{key} official link missing: {href}")
             if "active" not in (button.get_attribute("class") or ""):
                 raise AssertionError(f"{key} was not marked active")
