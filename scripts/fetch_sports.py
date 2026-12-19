@@ -32,6 +32,19 @@ def request_day(day, api_key):
     return payload["data"]
 
 
+ALLOWED_LEAGUES = {
+    "premier league", "english premier league",
+    "spanish la liga", "la liga", "laliga",
+    "italian serie a", "serie a",
+    "iraq stars league", "iraqi stars league", "iraq premier league",
+    "iraqi premier league", "iraq division one",
+}
+
+
+def is_allowed_league(name):
+    return str(name or "").strip().casefold() in ALLOWED_LEAGUES
+
+
 def clean_match(item, day):
     if not isinstance(item, dict):
         return None
@@ -149,7 +162,7 @@ def main():
     # Refresh today's games every 15 minutes for live score/status changes.
     try:
         matches = [clean_match(x, today) for x in request_day(today, api_key)]
-        days[today_key] = [x for x in matches if x]
+        days[today_key] = [x for x in matches if x and is_allowed_league(x["league"])]
         print("Updated today's fixtures:", len(days[today_key]))
     except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
         errors.append("today: " + str(exc))
@@ -161,7 +174,7 @@ def main():
             day = today + timedelta(days=offset)
             try:
                 matches = [clean_match(x, day) for x in request_day(day, api_key)]
-                days[day.isoformat()] = [x for x in matches if x]
+                days[day.isoformat()] = [x for x in matches if x and is_allowed_league(x["league"])]
                 print("Updated", day.isoformat(), "fixtures:", len(days[day.isoformat()]))
             except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
                 errors.append(day.isoformat() + ": " + str(exc))
