@@ -272,6 +272,11 @@ body.category-screen-open{overflow:hidden}
 .tv-channel small{display:block;color:var(--muted);font-size:11px}
 .tv-selected{padding:14px;border:1px solid #ffffff18;border-radius:13px;background:#061629}
 .tv-selected p{margin:5px 0 12px;color:var(--muted);font-size:13px}
+.tv-player-wrap{position:relative;width:100%;aspect-ratio:16/9;margin:12px 0;border:1px solid rgba(214,182,109,.45);border-radius:13px;overflow:hidden;background:#000}
+.tv-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv-selected{margin-top:12px}
+.tv-channel{min-height:66px}
+
 .tv-open,.sports-shortcuts a{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #3d6790;border-radius:10px;background:#173d64;color:white;font-size:13px}
 .sports-center{margin:18px 0;padding:17px;border:1px solid rgba(214,182,109,.4);border-radius:18px;background:linear-gradient(145deg,#122e49,#091b30)}
 .sports-shortcuts a{min-height:48px;text-align:center}
@@ -498,17 +503,23 @@ body.category-screen-open{overflow:hidden}
  <h3>📺 اختَر قناتك</h3>
  <p class="sports-center-note">دليل قنوات رسمي داخل AS WORLD. اضغط على القناة لعرض معلوماتها ورابط البث الأصلي.</p>
  <div class="tv-channel-list" role="group" aria-label="اختيار قناة تلفزيونية">
-  <button type="button" class="tv-channel active" data-tv="aljazeera"><span>📡</span><span>الجزيرة<small>البث الرسمي</small></span></button>
-  <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>البث الرسمي</small></span></button>
-  <button type="button" class="tv-channel" data-tv="alhadath"><span>🔴</span><span>الحدث<small>البث الرسمي</small></span></button>
-  <button type="button" class="tv-channel" data-tv="skynews"><span>🌍</span><span>سكاي نيوز عربية<small>البث الرسمي</small></span></button>
+  <button type="button" class="tv-channel active" data-tv="aljazeera"><span>📡</span><span>الجزيرة<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alhadath"><span>🔴</span><span>الحدث<small>القناة الرسمية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="skynews"><span>🌍</span><span>سكاي نيوز عربية<small>القناة الرسمية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="iraqia"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="sharqiya"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="sharqiyaNews"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
  </div>
  <div class="tv-selected" aria-live="polite">
   <strong id="tvSelectedName">قناة الجزيرة</strong>
-  <p id="tvSelectedDescription">افتح البث من صفحة الجزيرة الرسمية. قد تمنع بعض القنوات تضمين الفيديو داخل مواقع أخرى.</p>
-  <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">فتح البث الرسمي ←</a>
+  <p id="tvSelectedDescription">اختر القناة من الخانات لتبديل البث داخل الشاشة.</p>
+  <div class="tv-player-wrap">
+   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">إذا لم يعمل البث، افتح الموقع الرسمي ←</a>
  </div>
- <p class="sports-center-note">ملاحظة: مشغّل الفيديو داخل الصفحة يتطلب رابط تضمين رسمي تسمح به القناة. لن نستخدم روابط بث غير مرخصة أو نتجاوز قيود الناشر.</p>
+ <p class="sports-center-note">يُعرض البث من مشغّل القناة الرسمي أو قناتها الموثقة. قد تمنع بعض القنوات التضمين أو توقف البث مؤقتاً؛ عندها استخدم رابط الموقع الرسمي.</p>
 </div>
 <div class="grid">
 <article class="card"><div class="ico">📡</div><span class="tag">بث رسمي مباشر</span><h3>قناة الجزيرة</h3><p>البث الحي وجدول البرامج من موقع الجزيرة الرسمي.</p><a href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">شاهد الجزيرة مباشر ←</a></article>
@@ -1318,19 +1329,23 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
- aljazeera:{name:'قناة الجزيرة',description:'افتح البث من صفحة الجزيرة الرسمية. قد تمنع بعض القنوات تضمين الفيديو داخل مواقع أخرى.',url:'https://www.aljazeera.net/video/live/'},
- alarabiya:{name:'قناة العربية',description:'البث من القناة الرسمية على يوتيوب.',url:'https://www.youtube.com/@AlArabiya/live'},
- alhadath:{name:'قناة الحدث',description:'افتح صفحة البث المباشر الرسمية لقناة الحدث.',url:'https://www.alhadath.net/live-stream'},
- skynews:{name:'سكاي نيوز عربية',description:'البث المباشر من موقع سكاي نيوز عربية الرسمي.',url:'https://www.skynewsarabia.com/livestream-%D8%A7%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1'}
+ aljazeera:{name:'قناة الجزيرة',description:'البث الحي من قناة الجزيرة العربية الموثقة على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw',url:'https://www.aljazeera.net/video/live/'},
+ alarabiya:{name:'قناة العربية',description:'البث الحي من قناة العربية الموثقة على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg',url:'https://www.alarabiya.net/'},
+ alhadath:{name:'قناة الحدث',description:'صفحة البث المباشر الرسمية لقناة الحدث.',embed:'',url:'https://www.alhadath.net/live-stream'},
+ skynews:{name:'سكاي نيوز عربية',description:'صفحة البث المباشر الرسمية لسكاي نيوز عربية.',embed:'',url:'https://www.skynewsarabia.com/livestream-%D8%A7%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1'},
+ iraqia:{name:'قناة العراقية العامة',description:'البث المباشر الرسمي لشبكة الإعلام العراقي.',embed:'',url:'https://imn.iq/'},
+ sharqiya:{name:'قناة الشرقية',description:'البث المباشر الرسمي لقناة الشرقية العراقية.',embed:'',url:'https://www.alsharqiya.com/ar/sharqiya-live'},
+ sharqiyaNews:{name:'الشرقية نيوز',description:'البث من قناة الشرقية نيوز الرسمية على يوتيوب.',embed:'',url:'https://www.youtube.com/@alsharqiyatube/live'}
 };
 document.getElementById('tvDirectory')?.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
  const channel=tvChannels[button.dataset.tv];if(!channel)return;
  document.querySelectorAll('#tvDirectory [data-tv]').forEach(item=>item.classList.toggle('active',item===button));
- const name=document.getElementById('tvSelectedName'),description=document.getElementById('tvSelectedDescription'),link=document.getElementById('tvSelectedLink');
+ const name=document.getElementById('tvSelectedName'),description=document.getElementById('tvSelectedDescription'),link=document.getElementById('tvSelectedLink'),player=document.getElementById('tvPlayer');
  if(name)name.textContent=channel.name;
  if(description)description.textContent=channel.description;
- if(link){link.href=channel.url;link.textContent='فتح البث الرسمي ←';}
+ if(player){player.src=channel.embed||'about:blank';player.title=channel.name+' - البث المباشر';}
+ if(link){link.href=channel.url;link.textContent=channel.embed?'فتح صفحة القناة الرسمية ←':'مشاهدة القناة من موقعها الرسمي ←';}
 });
 
 
