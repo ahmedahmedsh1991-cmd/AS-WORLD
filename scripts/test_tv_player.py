@@ -18,7 +18,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         errors=[]
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
-        page.evaluate("openCategory('news-live','البث المباشر للقنوات')")
+        page.evaluate("openCategory('latest-news','آخر الأخبار')")
         screen=page.locator("#categoryScreen")
         screen.wait_for(state="visible",timeout=4000)
         directory=screen.locator('[data-clone-id="tvDirectory"]')
