@@ -29,3 +29,5 @@ jobs:
         run: python3 scripts/test_religion_navigation.py
       - name: Test all category cards in mobile browser
         run: python3 scripts/test_category_navigation.py
+      - name: Test global search in mobile browser
+        run: python3 scripts/test_global_search.py
