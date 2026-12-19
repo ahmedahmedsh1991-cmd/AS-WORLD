@@ -31,3 +31,5 @@ jobs:
         run: python3 scripts/test_category_navigation.py
       - name: Test global search in mobile browser
         run: python3 scripts/test_global_search.py
+      - name: Test sports data freshness warnings in mobile browser
+        run: python3 scripts/test_sports_freshness.py
