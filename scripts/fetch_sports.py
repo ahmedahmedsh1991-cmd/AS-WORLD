@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Refresh AS WORLD football fixtures using the SportAPI free API key."""
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime, timedelta
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "data" / "sports.json"
+TZ = ZoneInfo("Asia/Baghdad")
+BASE = "https://sportapi.ai/api/fixtures/date/"
+TIMEOUT = 25
+
+
+def request_day(day, api_key):
+    req = Request(BASE + day.isoformat(), headers={
+        "X-Api-Key": api_key,
+        "Accept": "application/json",
+        "User-Agent": "AS-WORLD-sports-board/1.0",
+    })
+    with urlopen(req, timeout=TIMEOUT) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if not payload.get("success") or not isinstance(payload.get("data"), list):
+        raise ValueError("Sports provider returned an unexpected response for " + day.isoformat())
+    return payload["data"]
+
+
+def clean_match(item, day):
+    if not isinstance(item, dict):
+        return None
+    home = item.get("home_team")
+    away = item.get("away_team")
+    if not home or not away:
+        return None
+    kickoff = item.get("kickoff_utc")
+    if not kickoff:
+        # Provider's datetime is CET/CEST when a UTC timestamp is not supplied.
+        local_text = item.get("datetime")
+        if local_text:
+            try:
+                from zoneinfo import ZoneInfo
+                kickoff = datetime.strptime(local_text, "%Y-%m-%d %H:%M:%S").replace(
+                    tzinfo=ZoneInfo("Europe/Berlin")
+                ).astimezone(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z")
+            except ValueError:
+                kickoff = None
+    return {
+        "id": item.get("id"),
+        "date": day.isoformat(),
+        "kickoff_utc": kickoff,
+        "status": item.get("status") or "Scheduled",
+        "minute": item.get("minute"),
+        "league": item.get("league_name") or "بطولة غير محددة",
+        "league_zone": item.get("league_zone") or "",
+        "stage": item.get("stage") or "",
+        "home": str(home),
+        "away": str(away),
+        "home_id": item.get("home_id"),
+        "away_id": item.get("away_id"),
+        "home_logo": item.get("home_logo"),
+        "away_logo": item.get("away_logo"),
+        "home_score": item.get("home_score"),
+        "away_score": item.get("away_score"),
+        "penalty_home": item.get("penalty_home"),
+        "penalty_away": item.get("penalty_away"),
+        "winner": item.get("winner"),
+    }
+
+
+def load_existing():
+    try:
+        return json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"days": {}}
+
+
+def save(payload):
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as tmp:
+        json.dump(payload, tmp, ensure_ascii=False, separators=(",", ":"))
+        tmp.write("\n")
+        temp_name = tmp.name
+    os.replace(temp_name, OUTPUT)
+
+
+def main():
+    api_key = os.environ.get("SPORTS_API_KEY", "").strip()
+    if not api_key:
+        print("SPORTS_API_KEY is not configured; keeping the sports feed empty until the owner adds the repository secret.")
+        return 0
+
+    now = datetime.now(TZ)
+    today = now.date()
+    existing = load_existing()
+    days = existing.get("days") if isinstance(existing.get("days"), dict) else {}
+    today_key = today.isoformat()
+    errors = []
+
+    # Refresh today's games every 15 minutes for live score/status changes.
+    try:
+        matches = [clean_match(x, today) for x in request_day(today, api_key)]
+        days[today_key] = [x for x in matches if x]
+        print("Updated today's fixtures:", len(days[today_key]))
+    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        errors.append("today: " + str(exc))
+        print(errors[-1], file=sys.stderr)
+
+    # Refresh the next seven days once per Baghdad calendar day.
+    if existing.get("schedule_updated_for") != today_key:
+        future_ok = True
+        for offset in range(1, 8):
+            day = today + timedelta(days=offset)
+            try:
+                matches = [clean_match(x, day) for x in request_day(day, api_key)]
+                days[day.isoformat()] = [x for x in matches if x]
+                print("Updated", day.isoformat(), "fixtures:", len(days[day.isoformat()]))
+            except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+                future_ok = False
+                errors.append(day.isoformat() + ": " + str(exc))
+                print(errors[-1], file=sys.stderr)
+        if future_ok:
+            schedule_updated_for = today_key
+        else:
+            schedule_updated_for = existing.get("schedule_updated_for")
+    else:
+        schedule_updated_for = existing.get("schedule_updated_for")
+
+    # Retain only today and the next seven days.
+    keep = {(today + timedelta(days=i)).isoformat() for i in range(8)}
+    days = {key: value for key, value in days.items() if key in keep}
+    payload = {
+        "provider": "SportAPI",
+        "provider_url": "https://sportapi.ai/",
+        "timezone": "Asia/Baghdad",
+        "updated_at": now.isoformat(),
+        "schedule_updated_for": schedule_updated_for,
+        "refresh_interval_minutes": 15,
+        "days": days,
+        "last_error": errors[-1] if errors else None,
+    }
+    save(payload)
+    return 0 if today_key in days else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
