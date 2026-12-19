@@ -44,6 +44,11 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
+            sports_card = page.locator('#cards article.card[data-cat="sports"]')
+            sports_card.scroll_into_view_if_needed()
+            sports_card.click(position={"x": 40, "y": 20})
+            screen = page.locator("#categoryScreen")
+            screen.wait_for(state="visible", timeout=4000)
             page.locator("[data-open-sports-results]").click()
             board = page.locator("[data-sports-board]")
             board.wait_for(state="visible", timeout=5000)
