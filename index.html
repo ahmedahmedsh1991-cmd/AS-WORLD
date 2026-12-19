@@ -306,6 +306,21 @@ body.category-screen-open{overflow:hidden}
 @media(max-width:430px){.sports-board{padding:13px}.sports-match{padding:11px}.sports-team{font-size:11px;gap:5px}.sports-team-mark{width:29px;height:29px;flex-basis:29px}.sports-score{min-width:48px;font-size:18px}}
 
 .religion-landing{margin:18px 0 26px}.religion-choice{display:block;border:1px solid rgba(214,182,109,.35);background:linear-gradient(145deg,#102945,#0b1b30);transition:transform .18s,border-color .18s}.religion-choice:hover{transform:translateY(-3px);border-color:var(--gold)}.religion-choice-link{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700}.religion-subsection{padding:18px 0 8px;scroll-margin-top:100px}.religion-subsection .section-head h3{font-size:21px;margin:0}.religion-subsection .grid{margin-bottom:18px}
+
+/* البحث الشامل في جميع أقسام الموقع */
+.global-search-results{margin:14px 0 4px;max-width:760px;border:1px solid rgba(214,182,109,.38);border-radius:16px;background:linear-gradient(145deg,#102640,#091a2d);padding:13px;box-shadow:0 12px 28px #0003}
+.global-search-results[hidden]{display:none!important}
+.global-search-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--gold);font-size:14px}
+.global-search-heading span{color:var(--muted);font-size:12px;white-space:nowrap}
+.global-search-list{display:grid;gap:8px;max-height: min(58vh,520px);overflow:auto}
+.global-search-result{display:grid;gap:4px;width:100%;text-align:right;padding:12px;border:1px solid rgba(150,190,225,.18);border-radius:11px;background:#071a2d;color:var(--text);font:inherit;cursor:pointer}
+.global-search-result:hover,.global-search-result:focus-visible{border-color:var(--gold);background:#12304d;outline:none}
+.global-search-result strong{font-size:14px;color:#91c7ff}
+.global-search-result span{font-size:12px;color:var(--muted);line-height:1.7}
+.global-search-result small{font-size:11px;color:var(--gold)}
+.global-search-empty{margin:8px 0;color:var(--muted);font-size:13px}
+@media(max-width:560px){.global-search-results{padding:10px}.global-search-result{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -740,8 +755,63 @@ updateNewYearCountdown();setInterval(updateNewYearCountdown,1000);
 const copyrightYear=document.getElementById('copyrightYear');if(copyrightYear)copyrightYear.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',year:'numeric'}).format(new Date());
 const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
-function normalizeSearch(value){return value.toLowerCase().normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
-function apply(){const q=normalizeSearch(search.value);let count=0;cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block';const feedback=document.getElementById('searchFeedback');if(feedback){feedback.textContent=q?(count?'عدد النتائج المطابقة: '+count:'ما لقينا نتائج مطابقة داخل الموقع. تگدر تبحث بالويب من الروابط أدناه.'):'اكتب كلمة للبحث داخل أقسام الموقع وخدماته.'}const fallback=document.getElementById('webSearchFallback');if(fallback){fallback.style.display=q&&count===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}}
+function normalizeSearch(value){return String(value||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').trim()}
+const globalSearchPanel=document.createElement('div');
+globalSearchPanel.id='globalSearchResults';globalSearchPanel.className='global-search-results';globalSearchPanel.hidden=true;
+globalSearchPanel.setAttribute('aria-live','polite');globalSearchPanel.setAttribute('aria-label','نتائج البحث الشامل');
+document.getElementById('searchFeedback')?.insertAdjacentElement('afterend',globalSearchPanel);
+function getGlobalSearchItems(){
+ const roots=[...document.querySelectorAll('#cards,#categoryContentStore,main section')];
+ const seen=new Set(),items=[];
+ roots.forEach(root=>root.querySelectorAll('.card,.toolbox,.world-portal,.news-item,.breaking-item,.daily-brief-item,.sports-match').forEach(el=>{
+  if(seen.has(el)||el.closest('#globalSearchResults'))return;seen.add(el);
+  const text=(el.innerText||el.textContent||'').trim();if(text.length<2)return;
+  const section=el.closest('section[id]');const directoryCard=el.matches('#cards .card')||!!el.closest('#cards');
+  let targetId=section?.id||'';
+  if(directoryCard){const key=el.dataset.cat;targetId=categoryTargets?.[key]||targetId}
+  const link=el.querySelector('a[href^="#"]');
+  if(link){const linkedId=decodeURIComponent(link.getAttribute('href').slice(1));if(document.getElementById(linkedId))targetId=linkedId}
+  items.push({el,text,targetId,title:el.querySelector('h3,h2,strong')?.textContent?.trim()||text.slice(0,100)});
+ }));
+ return items;
+}
+function renderGlobalSearch(q){
+ globalSearchPanel.replaceChildren();
+ if(!q){globalSearchPanel.hidden=true;return 0}
+ const matches=getGlobalSearchItems().filter(item=>normalizeSearch(item.text).includes(q));
+ globalSearchPanel.hidden=false;
+ const heading=document.createElement('div');heading.className='global-search-heading';
+ const title=document.createElement('strong');title.textContent='نتائج البحث في جميع أقسام AS WORLD';
+ const count=document.createElement('span');count.textContent=matches.length+' نتيجة';
+ heading.append(title,count);globalSearchPanel.append(heading);
+ if(!matches.length){const none=document.createElement('p');none.className='global-search-empty';none.textContent='ما لقينا نتائج مطابقة داخل محتوى الموقع. جرّب كلمة ثانية.';globalSearchPanel.append(none);return 0}
+ const list=document.createElement('div');list.className='global-search-list';
+ matches.slice(0,30).forEach(item=>{
+  const button=document.createElement('button');button.type='button';button.className='global-search-result';
+  const name=document.createElement('strong');name.textContent=item.title;
+  const detail=document.createElement('span');detail.textContent=item.text.replace(/\s+/g,' ').slice(0,190);
+  const section=document.createElement('small');section.textContent=item.targetId?(document.querySelector('#'+CSS.escape(item.targetId)+' > .section-head h2')?.textContent||document.querySelector('#'+CSS.escape(item.targetId)+' > details > summary')?.childNodes[0]?.textContent||'قسم من الموقع'):'دليل الأقسام';
+  button.append(name,detail,section);
+  button.addEventListener('click',()=>{
+   if(item.targetId&&document.getElementById(item.targetId)){closeCategory();openCategory(item.targetId,item.title)}
+   else{document.getElementById('sections')?.scrollIntoView({behavior:'smooth'})}
+  });
+  list.append(button);
+ });
+ globalSearchPanel.append(list);
+ if(matches.length>30){const more=document.createElement('p');more.className='global-search-empty';more.textContent='تم عرض أول 30 نتيجة من أصل '+matches.length+'. أضف كلمة أدق لتضييق البحث.';globalSearchPanel.append(more)}
+ return matches.length;
+}
+function apply(){
+ const q=normalizeSearch(search.value);let directoryCount=0;
+ cards.forEach(c=>{const text=normalizeSearch(c.innerText+' '+c.dataset.cat);const matchCat=category==='all'||c.dataset.cat===category;const matchText=!q||text.includes(q);const show=matchCat&&matchText;c.style.display=show?'':'none';if(show)directoryCount++});
+ empty.style.display=directoryCount?'none':'block';
+ const total=q?renderGlobalSearch(q):0;
+ const feedback=document.getElementById('searchFeedback');
+ if(feedback)feedback.textContent=q?(total?'عدد النتائج في جميع الأقسام: '+total:'ما لقينا نتائج مطابقة داخل الموقع.'):'اكتب كلمة للبحث داخل أقسام الموقع وخدماته.';
+ const fallback=document.getElementById('webSearchFallback');
+ if(fallback){fallback.style.display=q&&total===0?'block':'none';const encoded=encodeURIComponent(search.value.trim());document.getElementById('googleSearchLink').href='https://www.google.com/search?q='+encoded;document.getElementById('bingSearchLink').href='https://www.bing.com/search?q='+encoded}
+}
 const categoryTargets={news:'latest-news',sports:'sports-hub',ai:'ai-tools',learn:'learning-hub',jobs:'career-hub',business:'finance-tools',tools:'daily-tools',health:'health-hub',travel:'travel-hub',food:'food-hub',shopping:'shopping-hub',cars:'cars-hub',tech:'tech-hub',fun:'entertainment-hub',music:'music-hub',design:'design-hub',language:'language-hub',places:'places-hub',services:'daily-tools',religion:'religion-hub'};
 function loadSectionNewsTicker(copy,targetId){
  const sectionLabels={'latest-news':'آخر الأخبار','sports-hub':'أخبار الرياضة','finance-tools':'أخبار المال والأعمال','tech-hub':'أخبار التقنية','ai-tools':'أخبار الذكاء الاصطناعي','health-hub':'أخبار الصحة','travel-hub':'أخبار السفر','food-hub':'أخبار الطعام','shopping-hub':'أخبار التسوق','cars-hub':'أخبار السيارات','religion-hub':'أخبار الدين والثقافة','learning-hub':'أخبار التعليم','career-hub':'أخبار الوظائف','entertainment-hub':'أخبار الترفيه','music-hub':'أخبار الموسيقى','design-hub':'أخبار التصميم','language-hub':'أخبار اللغات','places-hub':'أخبار الأماكن','daily-tools':'أخبار الخدمات والأدوات'};
@@ -906,8 +976,9 @@ document.addEventListener('click',event=>{
 cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault();const key=card.dataset.cat,target=categoryTargets[key];if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم')}})});
 document.querySelectorAll('[data-brief-portal]').forEach(portal=>portal.addEventListener('click',event=>{event.preventDefault();selectedDailyBriefPortal=portal.dataset.briefPortal||'all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';openCategory('latest-news',selectedDailyBriefPortal==='iraq'?'بوابة العراق':'بوابة العالم',true)}));
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
-document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
-search.addEventListener('input',apply);search.addEventListener('keydown',e=>{if(e.key==='Enter'){category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();document.getElementById('sections').scrollIntoView({behavior:'smooth'})}});
+document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();if(search.value.trim())globalSearchPanel.scrollIntoView({behavior:'smooth',block:'start'});else document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
+search.addEventListener('input',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply()});
+search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();if(search.value.trim())globalSearchPanel.scrollIntoView({behavior:'smooth',block:'start'})}});
 document.getElementById('calcPercent').addEventListener('click',()=>{const rawA=document.getElementById('amount').value,rawP=document.getElementById('percent').value,out=document.getElementById('percentResult');if(rawA===''||rawP===''||!Number.isFinite(Number(rawA))||!Number.isFinite(Number(rawP))){out.textContent='أدخل المبلغ والنسبة بصورة صحيحة.';return}out.textContent='قيمة النسبة: '+(Number(rawA)*Number(rawP)/100).toLocaleString('ar-IQ',{maximumFractionDigits:4})});
 document.getElementById('calcSum').addEventListener('click',()=>{const a=document.getElementById('num1').value,b=document.getElementById('num2').value,out=document.getElementById('sumResult');if(a===''||b===''||!Number.isFinite(Number(a))||!Number.isFinite(Number(b))){out.textContent='أدخل الرقمين بصورة صحيحة.';return}out.textContent='المجموع: '+(Number(a)+Number(b)).toLocaleString('ar-IQ',{maximumFractionDigits:4})});
 
