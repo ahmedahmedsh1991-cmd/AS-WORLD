@@ -294,6 +294,7 @@ body.category-screen-open{overflow:hidden}
 .sports-team{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:700}
 .sports-team.away{flex-direction:row-reverse;text-align:left}
 .sports-team-name{overflow-wrap:anywhere}
+.sports-open-results{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:11px 16px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:linear-gradient(135deg,#172b4d,#263d60);color:#f4d58d;font:inherit;font-weight:700;cursor:pointer}.sports-open-results:focus-visible,.sports-back-button:focus-visible{outline:3px solid #d6b45d;outline-offset:3px}.sports-back-button{padding:8px 12px;border:1px solid rgba(212,175,55,.45);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.sports-board[hidden],.sports-results-entry[hidden]{display:none!important}
 .sports-team-logo{object-fit:contain;background:#fff;padding:3px;border-radius:50%;}
 .sports-team-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(214,182,109,.55);border-radius:50%;background:linear-gradient(145deg,#1b4265,#09182b);color:#f1d99c;font-size:10px;font-weight:900}
 .sports-score{min-width:58px;text-align:center;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
@@ -397,8 +398,10 @@ body.category-screen-open{overflow:hidden}
 <section id="sports-hub">
 <div class="section-head"><div><h2>عالم الرياضة</h2><p>مصادر لمتابعة المنتخب العراقي والبطولات والنتائج من الجهات الرسمية والمواقع الرياضية.</p></div></div>
 
-<div class="sports-board" data-sports-board>
- <div class="sports-board-head"><div><h3>⚽ مباريات اليوم وكل الأيام</h3><p>الأندية والمنتخبات • المواعيد بتوقيت بغداد</p></div><span class="sports-board-updated" data-sports-updated>بانتظار تفعيل بيانات المباريات</span></div>
+<article class="card sports-results-entry"><div class="ico">⚽</div><span class="tag">نتائج ومواعيد مباشرة</span><h3>مشاهدة نتائج المباريات</h3><p>تابع مباريات اليوم والأيام القادمة، النتائج المباشرة والنهائية، المواعيد وأسماء الأندية والمنتخبات بتوقيت بغداد.</p><button type="button" class="sports-open-results" data-open-sports-results>مشاهدة المباريات والنتائج ←</button></article>
+
+<div class="sports-board" data-sports-board hidden>
+ <div class="sports-board-head"><div><h3>⚽ مباريات اليوم وكل الأيام</h3><p>الأندية والمنتخبات • المواعيد بتوقيت بغداد</p></div><button type="button" class="sports-back-button" data-back-sports>العودة إلى الرياضة</button><span class="sports-board-updated" data-sports-updated>بانتظار تفعيل بيانات المباريات</span></div>
  <div class="sports-days" data-sports-days aria-label="اختيار يوم المباريات"></div>
  <div class="sports-status-tabs" data-sports-tabs role="group" aria-label="حالة المباريات">
   <button type="button" class="sports-status-tab active" data-sports-status="all">الكل</button>
@@ -1226,6 +1229,12 @@ document.getElementById('tvDirectory')?.addEventListener('click',event=>{
  if(link){link.href=channel.url;link.textContent='فتح البث الرسمي ←';}
 });
 
+
+/* صفحة نتائج المباريات داخل قسم الرياضة */
+const sportsBoard=document.querySelector('[data-sports-board]');
+const sportsEntry=document.querySelector('.sports-results-entry');
+document.querySelector('[data-open-sports-results]')?.addEventListener('click',()=>{if(sportsBoard&&sportsEntry){sportsBoard.hidden=false;sportsEntry.hidden=true;sportsBoard.scrollIntoView({behavior:'smooth',block:'start'});}});
+document.querySelector('[data-back-sports]')?.addEventListener('click',()=>{if(sportsBoard&&sportsEntry){sportsBoard.hidden=true;sportsEntry.hidden=false;sportsEntry.scrollIntoView({behavior:'smooth',block:'center'});}});
 
 /* لوحة المباريات اليومية — تقرأ البيانات المنشورة من مهمة التحديث الآلية */
 let asSportsData=null;
