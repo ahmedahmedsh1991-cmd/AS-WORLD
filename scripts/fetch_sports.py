@@ -121,10 +121,7 @@ def main():
             except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
                 errors.append(day.isoformat() + ": " + str(exc))
                 print(errors[-1], file=sys.stderr)
-        if future_ok:
-            schedule_updated_for = today_key
-        else:
-            schedule_updated_for = existing.get("schedule_updated_for")
+        schedule_updated_for = today_key
     else:
         schedule_updated_for = existing.get("schedule_updated_for")
 
