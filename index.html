@@ -305,6 +305,7 @@ body.category-screen-open{overflow:hidden}
 .sports-board-foot{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
 @media(max-width:430px){.sports-board{padding:13px}.sports-match{padding:11px}.sports-team{font-size:11px;gap:5px}.sports-team-mark{width:29px;height:29px;flex-basis:29px}.sports-score{min-width:48px;font-size:18px}}
 
+.religion-landing{margin:18px 0 26px}.religion-choice{display:block;border:1px solid rgba(214,182,109,.35);background:linear-gradient(145deg,#102945,#0b1b30);transition:transform .18s,border-color .18s}.religion-choice:hover{transform:translateY(-3px);border-color:var(--gold)}.religion-choice-link{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700}.religion-subsection{padding:18px 0 8px;scroll-margin-top:100px}.religion-subsection .section-head h3{font-size:21px;margin:0}.religion-subsection .grid{margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -536,30 +537,46 @@ body.category-screen-open{overflow:hidden}
 
 
 <section id="religion-hub">
-<div class="section-head"><div><h2>الدين والثقافة الإسلامية</h2><p>قسم جامع للمسلمين من مختلف المذاهب؛ القرآن الكريم، التفسير، الحديث، الفقه، مواقيت الصلاة، الأدعية، السيرة، والمناسبات الإسلامية، مع مصادر شيعية وسنية وروابط خاصة بكربلاء والنجف والعتبات المقدسة.</p></div></div>
-<div class="grid">
-<article class="card"><div class="ico">📖</div><span class="tag">القرآن الكريم</span><h3>القرآن الكريم – قراءة واستماع</h3><p>تصفح المصحف واستمع للتلاوات وابحث في الآيات.</p><a href="https://quran.com/ar" target="_blank" rel="noopener noreferrer">افتح القرآن الكريم ←</a></article>
-<article class="card"><div class="ico">☀️</div><span class="tag">مصدر سني</span><h3>الأزهر الشريف</h3><p>مؤسسة إسلامية سنية تقدم مواد علمية وفتاوى ومقالات.</p><a href="https://www.azhar.eg/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للأزهر ←</a></article>
-<article class="card"><div class="ico">📚</div><span class="tag">مصدر سني</span><h3>إسلام ويب</h3><p>مقالات وفتاوى ومواد إسلامية من منظور أهل السنة.</p><a href="https://www.islamweb.net/ar/" target="_blank" rel="noopener noreferrer">افتح إسلام ويب ←</a></article>
-<article class="card"><div class="ico">🕌</div><span class="tag">مصدر شيعي</span><h3>موقع السيد السيستاني</h3><p>الأحكام الشرعية والاستفتاءات والمواد الدينية.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">الموقع الرسمي ←</a></article>
-<article class="card"><div class="ico">🌙</div><span class="tag">مواقيت الصلاة</span><h3>مواقيت الصلاة للمدن</h3><p>ابحث عن مواقيت الصلاة واختر المدينة وطريقة الحساب المناسبة.</p><a href="https://www.islamicfinder.org/" target="_blank" rel="noopener noreferrer">ابحث عن المواقيت ←</a></article>
-<article class="card"><div class="ico">📜</div><span class="tag">الحديث والسيرة</span><h3>الدرر السنية</h3><p>موسوعة للحديث النبوي والسيرة والموضوعات الإسلامية.</p><a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">افتح الموسوعة ←</a></article>
+<div class="section-head"><div><h2>الدين والثقافة الإسلامية</h2><p>مساحة منظمة للتعرّف على القرآن الكريم والعبادات والفقه والسيرة والمناسبات، مع فصل واضح بين المصادر الشيعية والسنية واحترام الجميع.</p></div></div>
+<div class="religion-landing grid">
+ <a class="card religion-choice" href="#religion-shia"><div class="ico">🕌</div><span class="tag">المسار الأول</span><h3>القسم الشيعي</h3><p>الفقه والاستفتاءات وفق المصادر الرسمية لمكتب السيد علي السيستاني، والعبادات والأدعية والزيارات والمناسبات.</p><span class="religion-choice-link">الدخول إلى القسم الشيعي ←</span></a>
+ <a class="card religion-choice" href="#religion-sunni"><div class="ico">🌙</div><span class="tag">المسار الثاني</span><h3>القسم السني</h3><p>القرآن والسنة والفقه والعبادات والسيرة والمناسبات، بالرجوع إلى المؤسسات والمصادر السنية.</p><span class="religion-choice-link">الدخول إلى القسم السني ←</span></a>
+ <a class="card religion-choice" href="#religion-shared"><div class="ico">📖</div><span class="tag">مشترك</span><h3>المصادر الإسلامية المشتركة</h3><p>القرآن الكريم، اللغة العربية، السيرة العامة، الأخلاق، والتقويم والمناسبات الإسلامية.</p><span class="religion-choice-link">الدخول إلى القسم المشترك ←</span></a>
 </div>
 
-<div class="notice">مواقيت الصلاة تختلف حسب المدينة والضوابط الشرعية المعتمدة. اعرضنا روابط المصادر الرسمية أدناه، ولا نعتمد توقيتاً موحداً لكل المدن.</div>
+<div class="religion-subsection" id="religion-shia">
+<div class="section-head"><div><h3>🕌 القسم الشيعي</h3><p>روابط ومواد شيعية مع تمييز الفتاوى الرسمية عن المواد الثقافية والتعريفية.</p></div></div>
 <div class="grid">
-<article class="card"><div class="ico">🕌</div><span class="tag">مواقيت الصلاة – كربلاء</span><h3>الأوقات الشرعية في كربلاء المقدسة</h3><p>مواقيت الصبح والظهرين والعشائين والشروق ومنتصف الليل من موقع شبكة الكفيل.</p><a href="https://www.main.home.alkafeel.net/?lang=ar" target="_blank" rel="noopener noreferrer">اعرض مواقيت كربلاء ←</a></article>
-<article class="card"><div class="ico">🕌</div><span class="tag">مواقيت الصلاة – النجف</span><h3>الأوقات الشرعية في النجف الأشرف</h3><p>مواقيت الصلاة المنشورة من الموقع الرسمي للعتبة العلوية المقدسة.</p><a href="https://www.imamali.net/index.php?fid=1" target="_blank" rel="noopener noreferrer">اعرض مواقيت النجف ←</a></article>
-<article class="card"><div class="ico">📍</div><span class="tag">العتبات والمزارات</span><h3>دليل الأماكن المقدسة في كربلاء</h3><p>معلومات عن مرقد الإمام الحسين وأبي الفضل العباس والمقامات والمزارات.</p><a href="https://main.home.alkafeel.net/muharram?lang=ar" target="_blank" rel="noopener noreferrer">افتح دليل الزائر ←</a></article>
-<article class="card"><div class="ico">🕋</div><span class="tag">العتبة الحسينية</span><h3>العتبة الحسينية المقدسة</h3><p>الأخبار، الزيارات، البث المباشر، المعارف الحسينية والخدمات الإلكترونية.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي ←</a></article>
-<article class="card"><div class="ico">🕯️</div><span class="tag">العتبة العباسية</span><h3>العتبة العباسية المقدسة – شبكة الكفيل</h3><p>أخبار العتبة، البث المباشر، دليل الزائر، الخدمات والزيارات بالإنابة.</p><a href="https://www.main.home.alkafeel.net/?lang=ar" target="_blank" rel="noopener noreferrer">زيارة شبكة الكفيل ←</a></article>
-<article class="card"><div class="ico">📿</div><span class="tag">الأدعية والزيارات</span><h3>الأدعية والزيارات المأثورة</h3><p>مصادر للزيارات والأدعية والمناسبات الدينية من مواقع العتبات المقدسة.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">استكشف المصادر ←</a></article>
-<article class="card"><div class="ico">📚</div><span class="tag">الفقه والاستفتاءات</span><h3>المسائل الشرعية وفق فتاوى المرجعية</h3><p>الرجوع إلى الموقع الرسمي لسماحة السيد السيستاني لمعرفة الأحكام والاستفتاءات.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للمرجعية ←</a></article>
-<article class="card"><div class="ico">📅</div><span class="tag">المناسبات والمواسم</span><h3>المناسبات الإسلامية الشيعية</h3><p>متابعة مواسم محرم وصفر وشهر رمضان والأعياد والزيارات المليونية من مصادر العتبات.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">تابع أخبار المناسبات ←</a></article>
-<article class="card"><div class="ico">🎥</div><span class="tag">البث المباشر</span><h3>البث من العتبات المقدسة</h3><p>مشاهدة البث والفعاليات المنشورة على القنوات والمواقع الرسمية.</p><a href="https://imamhussain.gov.iq/arabic/live" target="_blank" rel="noopener noreferrer">شاهد البث الرسمي ←</a></article>
-<article class="card"><div class="ico">🧭</div><span class="tag">الزيارة والخدمات</span><h3>خدمات الزائرين في كربلاء والنجف</h3><p>أدلة الزائر والمرافق والخدمات المرتبطة بالعتبات المقدسة.</p><a href="https://main.home.alkafeel.net/muharram?lang=ar" target="_blank" rel="noopener noreferrer">افتح دليل الزائر ←</a></article>
+ <article class="card"><div class="ico">📜</div><span class="tag">المصدر الرسمي للمرجعية</span><h3>مكتب السيد علي السيستاني</h3><p>الموقع الرسمي، البيانات، الكتب الفتوائية، الاستفتاءات، مكاتب المرجعية والاتصال.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">فتح الموقع الرسمي ←</a></article>
+ <article class="card"><div class="ico">⚖️</div><span class="tag">الفقه والأحكام</span><h3>الاستفتاءات حسب الموضوع</h3><p>البحث في أبواب الطهارة والصلاة والصوم والخمس والزكاة والحج والمعاملات وغيرها.</p><a href="https://www.sistani.org/arabic/qa/" target="_blank" rel="noopener noreferrer">تصفح الاستفتاءات ←</a></article>
+ <article class="card"><div class="ico">📚</div><span class="tag">كتب فتوائية</span><h3>منهاج الصالحين والكتب الفقهية</h3><p>الكتب الفتوائية المنشورة من الموقع الرسمي، ومنها المسائل المنتخبة ومناسك الحج.</p><a href="https://www.sistani.org/arabic/book/fatwa/" target="_blank" rel="noopener noreferrer">عرض الكتب الفتوائية ←</a></article>
+ <article class="card"><div class="ico">❓</div><span class="tag">إرسال سؤال</span><h3>الاستفتاء من المكتب</h3><p>التعرّف على آلية إرسال الاستفتاء عبر القنوات الرسمية للمكتب.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">الدخول إلى موقع المكتب ←</a></article>
+ <article class="card"><div class="ico">🕋</div><span class="tag">العتبات المقدسة</span><h3>العتبة الحسينية والعباسية والعلوية</h3><p>الأخبار والزيارات والخدمات والمكتبات والمواد المنشورة من المواقع الرسمية للعتبات.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">العتبة الحسينية ←</a><p><a href="https://www.alkafeel.net/" target="_blank" rel="noopener noreferrer">شبكة الكفيل – العتبة العباسية ←</a></p><p><a href="https://www.imamali.net/" target="_blank" rel="noopener noreferrer">العتبة العلوية ←</a></p></article>
+ <article class="card"><div class="ico">📿</div><span class="tag">الأدعية والزيارات</span><h3>الأدعية والزيارات والمناسبات</h3><p>روابط للمواد المنشورة من الجهات الدينية والعتبات، مع توضيح مصدر كل مادة.</p><a href="https://imamhussain.gov.iq/arabic" target="_blank" rel="noopener noreferrer">استكشف مواد العتبة الحسينية ←</a></article>
 </div>
-<div class="notice">هذا القسم يجمع مصادر إسلامية متنوعة، ويعرض الروابط مع توضيح الجهة الناشرة دون ترجيح مذهب على آخر. المسائل الفقهية يرجع فيها الزائر إلى المرجع أو المؤسسة الدينية التي يثق بها. مواقيت الصلاة تختلف حسب المدينة وطريقة الحساب؛ يجب التحقق من المصدر المحلي.</div>
+</div>
+
+<div class="religion-subsection" id="religion-sunni">
+<div class="section-head"><div><h3>🌙 القسم السني</h3><p>مواد دينية وفقهية سنية، مع تقديم المؤسسات الرسمية والمراجع العلمية المعروفة بوضوح.</p></div></div>
+<div class="grid">
+ <article class="card"><div class="ico">🏛️</div><span class="tag">المؤسسة الرسمية في العراق</span><h3>ديوان الوقف السني</h3><p>الأخبار والأنشطة والخدمات الدينية والقرآن والبرامج التي ينشرها الديوان في العراق.</p><a href="https://dws.gov.iq/" target="_blank" rel="noopener noreferrer">الموقع الرسمي لديوان الوقف السني ←</a></article>
+ <article class="card"><div class="ico">🎓</div><span class="tag">مؤسسة علمية</span><h3>الأزهر الشريف</h3><p>مواد علمية وتعليمية وبيانات ومقالات وفتاوى منشورة من المؤسسة.</p><a href="https://www.azhar.eg/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للأزهر ←</a></article>
+ <article class="card"><div class="ico">📚</div><span class="tag">فتاوى وموضوعات</span><h3>إسلام ويب</h3><p>مكتبة موضوعات وأسئلة وأجوبة فقهية من منظور أهل السنة.</p><a href="https://www.islamweb.net/ar/" target="_blank" rel="noopener noreferrer">فتح إسلام ويب ←</a></article>
+ <article class="card"><div class="ico">📜</div><span class="tag">الحديث النبوي</span><h3>موسوعة الحديث – الدرر السنية</h3><p>البحث في الأحاديث وموضوعات السنة والسيرة مع بيانات التخريج المتاحة.</p><a href="https://dorar.net/" target="_blank" rel="noopener noreferrer">فتح الموسوعة ←</a></article>
+ <article class="card"><div class="ico">🕌</div><span class="tag">العبادات والفقه</span><h3>أبواب العبادات والمعاملات</h3><p>الوصول إلى المواد الفقهية المنشورة لدى المؤسسات السنية، مع الانتباه لاختلاف المذاهب الفقهية الأربعة.</p><a href="https://www.azhar.eg/" target="_blank" rel="noopener noreferrer">مصادر الأزهر ←</a><p><a href="https://dws.gov.iq/" target="_blank" rel="noopener noreferrer">مصادر ديوان الوقف السني ←</a></p></article>
+ <article class="card"><div class="ico">🗓️</div><span class="tag">المناسبات والخدمات</span><h3>المناسبات والأنشطة الدينية</h3><p>متابعة أخبار وأنشطة المساجد والبرامج الدينية المنشورة من الجهات الرسمية.</p><a href="https://dws.gov.iq/" target="_blank" rel="noopener noreferrer">متابعة الديوان ←</a></article>
+</div>
+</div>
+
+<div class="religion-subsection" id="religion-shared">
+<div class="section-head"><div><h3>📖 المصادر الإسلامية المشتركة</h3><p>مواد عامة لا تُنسب إلى مذهب بعينه، مع توضيح مصدر المحتوى.</p></div></div>
+<div class="grid">
+ <article class="card"><div class="ico">📖</div><span class="tag">القرآن الكريم</span><h3>قراءة واستماع وتفسير</h3><p>تصفح المصحف واستمع للتلاوات وابحث في الآيات.</p><a href="https://quran.com/ar" target="_blank" rel="noopener noreferrer">افتح القرآن الكريم ←</a></article>
+ <article class="card"><div class="ico">🌍</div><span class="tag">المعرفة الإسلامية</span><h3>السيرة والأخلاق والتاريخ</h3><p>مواد تعريفية وتاريخية، مع الإشارة إلى اختلاف الروايات أو وجهات النظر عند وجوده.</p><a href="https://www.azhar.eg/" target="_blank" rel="noopener noreferrer">مواد تعليمية من الأزهر ←</a></article>
+ <article class="card"><div class="ico">🌙</div><span class="tag">التقويم والمواقيت</span><h3>التقويم الهجري ومواقيت الصلاة</h3><p>تختلف بدايات الأشهر وبعض المواقيت بحسب الرؤية والجهة الشرعية والمدينة؛ تحقق من المرجع أو الجهة التي تتبعها.</p><a href="https://www.sistani.org/arabic/" target="_blank" rel="noopener noreferrer">مواقيت الأهلة – مكتب السيد السيستاني ←</a><p><a href="https://dws.gov.iq/" target="_blank" rel="noopener noreferrer">ديوان الوقف السني ←</a></p></article>
+</div>
+</div>
+<div class="notice">تنبيه: الموقع دليل للمصادر وليس جهة إصدار فتاوى. الفتوى تُؤخذ من المرجع أو المؤسسة التي يتبعها الزائر. قد تختلف الأحكام والمواقيت والروايات بين المذاهب والجهات؛ لذلك نعرض اسم المصدر بوضوح ولا نخلط بينها.</div>
 </section>
 
 <section id="entertainment-hub">
