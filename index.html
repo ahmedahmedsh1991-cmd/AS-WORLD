@@ -873,6 +873,7 @@ function closeCategory(){
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
+document.addEventListener('click',event=>{const religionLink=event.target.closest('#cards a[href="#religion-hub"],#cards article.card[data-cat="religion"]');if(!religionLink)return;event.preventDefault();event.stopPropagation();selectedDailyBriefPortal='all';openCategory('religion-hub','الدين الإسلامي ومصادره المتنوعة')},true);
 cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault();const key=card.dataset.cat,target=categoryTargets[key];if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم')}})});
 document.querySelectorAll('[data-brief-portal]').forEach(portal=>portal.addEventListener('click',event=>{event.preventDefault();selectedDailyBriefPortal=portal.dataset.briefPortal||'all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';openCategory('latest-news',selectedDailyBriefPortal==='iraq'?'بوابة العراق':'بوابة العالم',true)}));
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
