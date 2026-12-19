@@ -1337,11 +1337,16 @@ const tvChannels={
  sharqiya:{name:'قناة الشرقية',description:'البث المباشر الرسمي لقناة الشرقية العراقية.',embed:'',url:'https://www.alsharqiya.com/ar/sharqiya-live'},
  sharqiyaNews:{name:'الشرقية نيوز',description:'البث من قناة الشرقية نيوز الرسمية على يوتيوب.',embed:'',url:'https://www.youtube.com/@alsharqiyatube/live'}
 };
-document.getElementById('tvDirectory')?.addEventListener('click',event=>{
+document.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
+ const directory=button.closest('[data-clone-id="tvDirectory"],#tvDirectory');if(!directory)return;
  const channel=tvChannels[button.dataset.tv];if(!channel)return;
- document.querySelectorAll('#tvDirectory [data-tv]').forEach(item=>item.classList.toggle('active',item===button));
- const name=document.getElementById('tvSelectedName'),description=document.getElementById('tvSelectedDescription'),link=document.getElementById('tvSelectedLink'),player=document.getElementById('tvPlayer');
+ directory.querySelectorAll('[data-tv]').forEach(item=>item.classList.toggle('active',item===button));
+ const scope=directory.closest('.category-screen')||directory.parentElement;
+ const name=scope.querySelector('[data-clone-id="tvSelectedName"],#tvSelectedName');
+ const description=scope.querySelector('[data-clone-id="tvSelectedDescription"],#tvSelectedDescription');
+ const link=scope.querySelector('[data-clone-id="tvSelectedLink"],#tvSelectedLink');
+ const player=scope.querySelector('[data-clone-id="tvPlayer"],#tvPlayer');
  if(name)name.textContent=channel.name;
  if(description)description.textContent=channel.description;
  if(player){player.src=channel.embed||'about:blank';player.title=channel.name+' - البث المباشر';}
