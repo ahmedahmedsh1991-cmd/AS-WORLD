@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://ahmedahmedsh1991-cmd.github.io/AS-WORLD"
 DATA = ROOT / "data" / "breaking.json"
+SPORTS_DATA = ROOT / "data" / "sports.json"
 SITEMAP = ROOT / "sitemap.xml"
 
 class SiteParser(HTMLParser):
@@ -108,6 +109,18 @@ with tempfile.TemporaryDirectory() as temp:
         if result.returncode:
             fail(f"JavaScript syntax error in {source}: {result.stderr.strip()}")
 
+sports_data = json.loads(SPORTS_DATA.read_text(encoding="utf-8"))
+if not isinstance(sports_data.get("days"), dict):
+    fail("sports.json days must be an object")
+for day, matches in sports_data["days"].items():
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or not isinstance(matches, list):
+        fail("sports.json contains an invalid date or match list")
+    for index, match in enumerate(matches):
+        if not isinstance(match, dict) or not match.get("home") or not match.get("away"):
+            fail(f"sports match {day}[{index}] is missing a team")
+        if match.get("kickoff_utc") and not str(match["kickoff_utc"]).startswith("20"):
+            fail(f"sports match {day}[{index}] has an invalid kickoff timestamp")
+
 data = json.loads(DATA.read_text(encoding="utf-8"))
 items = data.get("items")
 if not isinstance(items, list):
@@ -138,4 +151,4 @@ if set(listed) != expected:
     stale = sorted(set(listed) - expected)
     fail(f"sitemap coverage mismatch; missing={missing}; stale={stale}")
 
-print(f"AS WORLD checks passed: {len(html_files)} HTML pages, {total_ids} IDs, {total_links} links, {len(items)} news items, sitemap complete, inline JavaScript syntax valid.")
+print(f"AS WORLD checks passed: {len(html_files)} HTML pages, {total_ids} IDs, {total_links} links, {len(items)} news items, sports dates={len(sports_data['days'])}, sitemap complete, inline JavaScript syntax valid.")
