@@ -15,6 +15,8 @@ OUTPUT = ROOT / "data" / "sports.json"
 TZ = ZoneInfo("Asia/Baghdad")
 BASE = "https://sportapi.ai/api/fixtures/date/"
 TIMEOUT = 25
+LOGO_DIR = ROOT / "assets" / "sports-teams"
+MAX_NEW_LOGOS_PER_RUN = 150
 
 
 def request_day(day, api_key):
@@ -70,6 +72,49 @@ def clean_match(item, day):
         "penalty_away": item.get("penalty_away"),
         "winner": item.get("winner"),
     }
+
+
+def download_team_logos(days, api_key):
+    """Cache official team logo images locally; never expose the API key in the browser."""
+    LOGO_DIR.mkdir(parents=True, exist_ok=True)
+    team_ids = set()
+    for matches in days.values():
+        for match in matches:
+            for key in ("home_id", "away_id"):
+                value = match.get(key)
+                if isinstance(value, int) or (isinstance(value, str) and value.isdigit()):
+                    team_ids.add(str(value))
+    downloaded = 0
+    for team_id in sorted(team_ids, key=lambda value: int(value)):
+        target = LOGO_DIR / (team_id + ".png")
+        if target.is_file() and target.stat().st_size > 100:
+            continue
+        if downloaded >= MAX_NEW_LOGOS_PER_RUN:
+            print("Logo download cap reached; remaining logos will be fetched on a later refresh.")
+            break
+        req = Request("https://sportapi.ai/api/teams/" + team_id + "/logo", headers={
+            "X-Api-Key": api_key,
+            "Accept": "image/png,image/*",
+            "User-Agent": "AS-WORLD-sports-board/1.0",
+        })
+        try:
+            with urlopen(req, timeout=TIMEOUT) as response:
+                content_type = response.headers.get("Content-Type", "").lower()
+                image_data = response.read(2_000_001)
+            if content_type.startswith("image/") and 100 < len(image_data) <= 2_000_000:
+                target.write_bytes(image_data)
+                downloaded += 1
+            else:
+                print("No usable logo for team", team_id)
+        except (HTTPError, URLError, TimeoutError, OSError) as exc:
+            print("Logo fetch failed for team", team_id, ":", exc)
+    for matches in days.values():
+        for match in matches:
+            for side in ("home", "away"):
+                team_id = match.get(side + "_id")
+                logo = LOGO_DIR / (str(team_id) + ".png") if team_id is not None else None
+                match[side + "_logo_path"] = ("./assets/sports-teams/" + str(team_id) + ".png") if logo and logo.is_file() else None
+    print("New team logos cached:", downloaded)
 
 
 def load_existing():
@@ -128,6 +173,7 @@ def main():
     # Retain only today and the next seven days.
     keep = {(today + timedelta(days=i)).isoformat() for i in range(8)}
     days = {key: value for key, value in days.items() if key in keep}
+    download_team_logos(days, api_key)
     payload = {
         "provider": "SportAPI",
         "provider_url": "https://sportapi.ai/",
