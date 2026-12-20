@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the hero clock alternates between Baghdad and UTC and omits the year."""
+"""Verify the hero clock alternates between Baghdad and UTC and formats date DD / MM / YYYY."""
 import http.server, socketserver, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -27,8 +27,11 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         if second[:4] == first[:4]: raise AssertionError("Clock did not alternate time zones")
         date_text = date.inner_text()
         if not date_text.strip(): raise AssertionError("Date missing")
-        if any(str(y) in date_text for y in range(2020, 2036)):
-            raise AssertionError("Date should not show a year")
+        import re
+        if not re.fullmatch(r"\d{2} / \d{2} / \d{4}", date_text.strip()):
+            raise AssertionError(f"Date must use DD / MM / YYYY, got: {date_text!r}")
+        if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
+            raise AssertionError("Date and time must use the same font size")
         browser.close()
     server.shutdown()
-print("Hero clock test passed: Baghdad and UTC alternate; date has no year.")
+print("Hero clock test passed: Baghdad and UTC alternate; date is DD / MM / YYYY at matching size.")
