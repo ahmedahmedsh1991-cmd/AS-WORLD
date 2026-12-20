@@ -340,7 +340,7 @@ body.category-screen-open{overflow:hidden}
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
 <button type="button" class="menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-expanded="false">☰</button>
-<nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#career-hub">العمل</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#news-live">البث المباشر</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+<nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#career-hub">العمل</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#visitor-community">آراء الزوار</a><a href="#news-live">البث المباشر</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="hero">
@@ -1310,7 +1310,7 @@ window.addEventListener('load',()=>{cleanStrayText();});
 
 
 /* تحويل أقسام المحتوى إلى لوحات قابلة للفتح؛ تبقى مغلقة عند دخول الموقع */
-const foldableSectionIds=['religion-hub','health-hub','travel-hub','food-hub','shopping-hub','cars-hub','tech-hub','music-hub','design-hub','language-hub','places-hub','career-hub','entertainment-hub','sports-hub','latest-news','news-sources','learning-hub','ai-tools','daily-tools','finance-tools','tools','my-business','about'];
+const foldableSectionIds=['visitor-community','religion-hub','health-hub','travel-hub','food-hub','shopping-hub','cars-hub','tech-hub','music-hub','design-hub','language-hub','places-hub','career-hub','entertainment-hub','sports-hub','latest-news','news-sources','learning-hub','ai-tools','daily-tools','finance-tools','tools','my-business','about'];
 foldableSectionIds.forEach(id=>{
  const section=document.getElementById(id);
  if(!section||section.dataset.foldReady==='1') return;
