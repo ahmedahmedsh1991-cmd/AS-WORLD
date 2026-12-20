@@ -1644,13 +1644,24 @@ const roadeedSources={
  ]}
 };
 const roadeedLibrary=document.querySelector('.roadeed-library');
+/* توحيد الكتابة العربية في البحث مع إبقاء العناوين الأصلية كما هي */
+function normalizeRoadeedSearch(value){
+ return String(value||'').toLocaleLowerCase('ar')
+  .normalize('NFD')
+  .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا')
+  .replace(/ى/g,'ي')
+  .replace(/ؤ/g,'و')
+  .replace(/ئ/g,'ي')
+  .trim();
+}
 const roadeedSearch=roadeedLibrary?.querySelector('.roadeed-search');
 roadeedSearch?.addEventListener('input',()=>{
- const q=roadeedSearch.value.trim().toLocaleLowerCase('ar');
+ const q=normalizeRoadeedSearch(roadeedSearch.value);
  const artists=[...roadeedLibrary.querySelectorAll('[data-roadeed-artist]')];
  let visible=0;
  artists.forEach(button=>{
-  const match=button.textContent.toLocaleLowerCase('ar').includes(q);
+  const match=normalizeRoadeedSearch(button.textContent).includes(q);
   button.hidden=!match;if(match)visible++;
  });
  const empty=roadeedLibrary.querySelector('[data-roadeed-empty]');
@@ -1658,15 +1669,15 @@ roadeedSearch?.addEventListener('input',()=>{
 });
 const roadeedTrackSearch=roadeedLibrary?.querySelector('.roadeed-track-search');
 roadeedTrackSearch?.addEventListener('input',()=>{
- const q=roadeedTrackSearch.value.trim().toLocaleLowerCase('ar');
+ const q=normalizeRoadeedSearch(roadeedTrackSearch.value);
  const items=[...roadeedLibrary.querySelectorAll('[data-roadeed-track]')];
  let visible=0;
  items.forEach(item=>{
-  const match=item.textContent.toLocaleLowerCase('ar').includes(q);
+  const match=normalizeRoadeedSearch(item.textContent).includes(q);
   item.hidden=!match;if(match)visible++;
  });
  const count=roadeedLibrary.querySelector('[data-roadeed-track-count]');
- if(count)count.textContent='النتائج: '+visible+' من '+items.length+' قصيدة';
+ if(count)count.textContent=q?'النتائج: '+visible+' من '+items.length+' قصيدة':'عدد القصائد: '+items.length;
 });
 function playRoadeedTrack(library,source,index){
  const track=source.tracks?.[index];if(!track)return;
