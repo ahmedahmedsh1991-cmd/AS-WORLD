@@ -467,6 +467,14 @@ body.category-screen-open{overflow:hidden}
 <div class="tv-directory" id="tvDirectory">
  <h3>📺 اختَر قناتك</h3>
  <p class="sports-center-note">دليل قنوات رسمي داخل AS WORLD. اضغط على القناة لعرض معلوماتها ورابط البث الأصلي.</p>
+  <div class="tv-selected" aria-live="polite">
+  <strong id="tvSelectedName">قناة الجزيرة</strong>
+  <p id="tvSelectedDescription">اختر القناة من الخانات لتبديل البث داخل الشاشة.</p>
+  <div class="tv-player-wrap">
+   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">إذا لم يعمل البث، افتح الموقع الرسمي ←</a>
+ </div>
  <div class="tv-channel-list" role="group" aria-label="اختيار قناة تلفزيونية">
   <button type="button" class="tv-channel active" data-tv="aljazeera"><span>📡</span><span>الجزيرة<small>بث مباشر</small></span></button>
   <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>بث مباشر</small></span></button>
@@ -475,14 +483,6 @@ body.category-screen-open{overflow:hidden}
   <button type="button" class="tv-channel" data-tv="iraqia"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
   <button type="button" class="tv-channel" data-tv="sharqiya"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
   <button type="button" class="tv-channel" data-tv="sharqiyaNews"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
- </div>
- <div class="tv-selected" aria-live="polite">
-  <strong id="tvSelectedName">قناة الجزيرة</strong>
-  <p id="tvSelectedDescription">اختر القناة من الخانات لتبديل البث داخل الشاشة.</p>
-  <div class="tv-player-wrap">
-   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
-  <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">إذا لم يعمل البث، افتح الموقع الرسمي ←</a>
  </div>
  <p class="sports-center-note">يُعرض البث من مشغّل القناة الرسمي أو قناتها الموثقة. قد تمنع بعض القنوات التضمين أو توقف البث مؤقتاً؛ عندها استخدم رابط الموقع الرسمي.</p>
 </div>
@@ -1332,13 +1332,13 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
- aljazeera:{name:'قناة الجزيرة',description:'البث الحي من قناة الجزيرة العربية الموثقة على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw',url:'https://www.aljazeera.net/video/live/'},
- alarabiya:{name:'قناة العربية',description:'البث الحي من قناة العربية الموثقة على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg',url:'https://www.alarabiya.net/'},
- alhadath:{name:'قناة الحدث',description:'صفحة البث المباشر الرسمية لقناة الحدث.',embed:'',url:'https://www.alhadath.net/live-stream'},
- skynews:{name:'سكاي نيوز عربية',description:'صفحة البث المباشر الرسمية لسكاي نيوز عربية.',embed:'',url:'https://www.skynewsarabia.com/livestream-%D8%A7%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1'},
- iraqia:{name:'قناة العراقية العامة',description:'البث المباشر الرسمي لشبكة الإعلام العراقي.',embed:'',url:'https://imn.iq/'},
- sharqiya:{name:'قناة الشرقية',description:'البث المباشر الرسمي لقناة الشرقية العراقية.',embed:'',url:'https://www.alsharqiya.com/ar/sharqiya-live'},
- sharqiyaNews:{name:'الشرقية نيوز',description:'البث من قناة الشرقية نيوز الرسمية على يوتيوب.',embed:'',url:'https://www.youtube.com/@alsharqiyatube/live'}
+ aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw'},
+ alarabiya:{name:'قناة العربية',description:'البث المباشر الرسمي للعربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg'},
+ alhadath:{name:'قناة الحدث',description:'البث المباشر الرسمي لقناة الحدث.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA'},
+ skynews:{name:'سكاي نيوز عربية',description:'البث المباشر الرسمي لسكاي نيوز عربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA'},
+ iraqia:{name:'قناة العراقية الإخبارية',description:'البث المباشر من قناة العراقية الإخبارية الرسمية التابعة لشبكة الإعلام العراقي.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC5h9SokuzgNiebEOzU2BHoA'},
+ sharqiya:{name:'قناة الشرقية',description:'البث المباشر من قناة الشرقية العراقية الرسمية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ'},
+ sharqiyaNews:{name:'الشرقية نيوز',description:'البث من القناة الرسمية للشرقية على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ'}
 };
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
@@ -1352,8 +1352,8 @@ document.addEventListener('click',event=>{
  const player=scope.querySelector('[data-clone-id="tvPlayer"],#tvPlayer');
  if(name)name.textContent=channel.name;
  if(description)description.textContent=channel.description;
- if(player){player.src=channel.embed||'about:blank';player.title=channel.name+' - البث المباشر';}
- if(link){link.href=channel.url;link.textContent=channel.embed?'فتح صفحة القناة الرسمية ←':'مشاهدة القناة من موقعها الرسمي ←';}
+ if(player){player.src=channel.embed;player.title=channel.name+' - البث المباشر';}
+ if(link){link.removeAttribute('href');link.textContent='تم تبديل القناة داخل الشاشة أعلاه';link.removeAttribute('target');}
 });
 
 
