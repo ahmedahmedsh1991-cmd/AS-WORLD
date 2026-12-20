@@ -149,6 +149,8 @@ body.category-screen-open{overflow:hidden}
 
 
 /* مكتبة الرواديد: اختيار الرادود وتشغيل القصائد داخل نفس الشاشة */
+.roadeed-choose-heading{margin:8px 0 12px;color:var(--gold);font-size:18px}
+.roadeed-player-card{order:-1}
 .roadeed-artists{grid-template-columns:repeat(3,minmax(0,1fr));}
 .roadeed-artist{width:100%;text-align:right;color:var(--text);font:inherit;cursor:pointer}
 .roadeed-artist.active{border-color:var(--gold);background:linear-gradient(145deg,#173d60,#10243b);box-shadow:0 0 0 1px #d6b66d33}
@@ -595,15 +597,16 @@ body.category-screen-open{overflow:hidden}
  <div class="section-head"><div><h3>🎙️ الرواديد والقصائد الحسينية</h3><p>مكتبة للمقاطع المنشورة من القنوات الرسمية، ويعمل الفيديو داخل هذه الصفحة دون مغادرة AS WORLD.</p></div></div>
  <div class="roadeed-library">
   <p class="portal-page-intro">اختَر الرادود حتى تظهر قصائده هنا، وبعدها اختَر القصيدة من قائمة المشغّل. ما راح ينقلك إلى صفحة ثانية.</p>
+  <div class="card roadeed-player-card" style="margin:0 0 16px">
+   <div class="section-head"><div><h3 data-roadeed-title>قصائد الشيخ حسين الأكرف</h3><p data-roadeed-description>تصفّح قائمة القصائد داخل المشغّل واضغط على أي قصيدة حتى تشتغل هنا بنفس الشاشة.</p></div></div>
+   <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد الشيخ حسين الأكرف" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+   <p class="sports-center-note" data-roadeed-note>اختَر أي قصيدة من قائمة التشغيل داخل المشغّل؛ تبقى داخل AS WORLD ولا تفتح صفحة خارجية.</p>
+  </div>
+  <h3 class="roadeed-choose-heading">اختَر الرادود لتصفح قصائده</h3>
   <div class="grid roadeed-artists">
    <button type="button" class="card roadeed-artist active" data-roadeed-artist="akraf" aria-pressed="true"><span class="ico">🎙️</span><span class="tag">مكتبة القصائد</span><h3>الشيخ حسين الأكرف</h3><p>قائمة قصائد داخل الموقع.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
    <button type="button" class="card roadeed-artist" data-roadeed-artist="jalil" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">إصدارات القناة</span><h3>ملا جليل الكربلائي</h3><p>عرض المقاطع المنشورة من قناته الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
-   <button type="button" class="card roadeed-artist" data-roadeed-artist="basim" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">قصيدة رسمية</span><h3>باسم الكربلائي</h3><p>تشغيل قصيدة منشورة من قناته الرسمية.</p><span class="roadeed-open-label">تشغيل القصيدة ←</span></button>
-  </div>
-  <div class="card roadeed-player-card" style="margin-top:16px">
-   <div class="section-head"><div><h3 data-roadeed-title>قصائد الشيخ حسين الأكرف</h3><p data-roadeed-description>اختَر القصيدة من القائمة داخل المشغّل.</p></div></div>
-   <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد الشيخ حسين الأكرف" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-   <p class="sports-center-note" data-roadeed-note>التشغيل داخل AS WORLD. قد تتوقف بعض المقاطع إذا قيّد صاحب الحقوق تضمينها.</p>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="basim" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">قصيدة رسمية</span><h3>باسم الكربلائي</h3><p>تشغيل قصيدة منشورة من قناته الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
   </div>
  </div>
 </div>
