@@ -253,14 +253,14 @@ body.category-screen-open{overflow:hidden}
 .hero-heading-copy h1{font-size:clamp(30px,5.7vw,58px)}
 .mini-clock{display:flex;flex:0 0 116px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
 .mini-clock-time{font-size:15px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
-.mini-clock-date{color:#b9c8d8;font-size:9px;line-height:1.4;max-width:100%}
+.mini-clock-date{color:#b9c8d8;font-size:15px;font-weight:850;line-height:1.2;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* عدّاد المناسبة الرئيسية */
 .new-year-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px;padding:16px 18px;border:1px solid rgba(214,182,109,.48);border-radius:17px;background:linear-gradient(110deg,rgba(20,47,75,.96),rgba(9,26,44,.96));box-shadow:0 12px 30px #0002}
 .new-year-copy{min-width:0}.new-year-kicker{display:block;color:var(--gold);font-size:12px;font-weight:800}.new-year-copy h2{margin:3px 0;font-size:19px}.new-year-copy p{margin:0;color:var(--muted);font-size:12px}
 .new-year-count{display:flex;gap:7px;direction:ltr;flex:0 0 auto}.new-year-unit{min-width:48px;padding:8px 6px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff09;text-align:center}.new-year-unit b{display:block;color:#f5e6bf;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}.new-year-unit span{display:block;color:var(--muted);font-size:10px}
 @media(max-width:520px){.new-year-card{align-items:flex-start;flex-direction:column;gap:10px;padding:14px}.new-year-count{width:100%;justify-content:space-between}.new-year-unit{flex:1;min-width:0}.new-year-unit b{font-size:19px}}
-@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:12px}.mini-clock-date{font-size:8px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
+@media(max-width:520px){.hero-heading-row{gap:7px}.mini-clock{flex-basis:104px;min-height:0;padding:0}.mini-clock-time{font-size:12px}.mini-clock-date{font-size:12px}.hero-heading-copy h1{font-size:clamp(29px,6.2vw,39px);line-height:1.25}.hero{padding-top:38px}}
 
 /* AS WORLD: دليل القنوات ومركز البطولات */
 .tv-directory{margin:18px 0;padding:17px;border:1px solid rgba(214,182,109,.42);border-radius:18px;background:linear-gradient(145deg,#122e49,#091b30)}
@@ -749,7 +749,7 @@ const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=docu
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else closeMenu()}})}
 
 let heroClockZone='local';
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'Baghdad ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(now)}
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'Baghdad ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit',year:'numeric'}).format(now).replaceAll('/',' / ')}
 updateHeroClock();setInterval(()=>{heroClockZone=heroClockZone==='local'?'world':'local';updateHeroClock()},5000);
 
 /* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
