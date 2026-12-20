@@ -268,6 +268,8 @@ body.category-screen-open{overflow:hidden}
 .tv-channel-list,.sports-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
 .tv-channel{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#071a2d;color:var(--text);font:inherit;text-align:right;cursor:pointer}
 .tv-channel.active{border-color:var(--gold);background:#173653}
+.tv-channel:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tv-channel[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--gold)}
 .tv-channel span:first-child{font-size:22px}
 .tv-channel small{display:block;color:var(--muted);font-size:11px}
 .tv-selected{padding:14px;border:1px solid #ffffff18;border-radius:13px;background:#061629}
@@ -462,11 +464,11 @@ body.category-screen-open{overflow:hidden}
 
 <section id="latest-news">
 <div id="news-live" class="live-news-block">
-<div class="section-head"><div><h2>البث المباشر للقنوات الإخبارية</h2><p>شاهد القنوات من صفحاتها الرسمية. قد يختلف توفر البث حسب البلد أو حقوق العرض.</p></div></div>
+<div class="section-head"><div><h2>البث المباشر للقنوات الإخبارية</h2><p>بدّل بين القنوات من الخانات أسفل الشاشة، وسيظهر الاختيار داخل المشغّل أعلاه.</p></div></div>
 
 <div class="tv-directory" id="tvDirectory">
  <h3>📺 اختَر قناتك</h3>
- <p class="sports-center-note">دليل قنوات رسمي داخل AS WORLD. اضغط على اسم القناة لتبديل البث مباشرة في الشاشة أعلاه.</p>
+ <p class="sports-center-note">ريموت القنوات: اضغط مرة واحدة على اسم القناة لتبديل البث في الشاشة أعلاه.</p>
   <div class="tv-selected" aria-live="polite">
   <strong id="tvSelectedName">قناة الجزيرة</strong>
   <p id="tvSelectedDescription">البث المباشر يظهر هنا. اختر قناة من الخانات بالأسفل للتبديل.</p>
@@ -1337,7 +1339,7 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
  const directory=button.closest('[data-clone-id="tvDirectory"],#tvDirectory');if(!directory)return;
  const channel=tvChannels[button.dataset.tv];if(!channel)return;
- directory.querySelectorAll('[data-tv]').forEach(item=>item.classList.toggle('active',item===button));
+ directory.querySelectorAll('[data-tv]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',selected?'true':'false');});
  const scope=directory.closest('.category-screen')||directory.parentElement;
  const name=scope.querySelector('[data-clone-id="tvSelectedName"],#tvSelectedName');
  const description=scope.querySelector('[data-clone-id="tvSelectedDescription"],#tvSelectedDescription');
