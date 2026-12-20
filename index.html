@@ -461,35 +461,6 @@ body.category-screen-open{overflow:hidden}
 </section>
 
 <section id="latest-news">
-<div class="section-head"><div><h2>تابع آخر العناوين</h2><p>افتح صفحات الأخبار المحدثة من الناشر نفسه، وستجد تاريخ ووقت كل خبر هناك.</p></div></div>
-<div class="news-ticker" aria-label="شريط آخر الأخبار"><strong class="news-ticker-label">آخر الأخبار</strong><div class="news-ticker-window"><div id="newsTickerTrack" class="news-ticker-track"><span class="news-ticker-item">جارٍ تحميل العناوين الإخبارية…</span></div></div></div>
-<div id="dailyBrief" class="daily-brief" aria-live="polite">
-<div class="daily-brief-head"><div><span class="tag">AS WORLD • موجز يومي</span><h2>موجز اليوم</h2><p id="dailyBriefDate">أبرز العناوين المنشورة حديثاً من مصادرها.</p></div><button type="button" id="refreshDailyBrief" class="news-refresh">تحديث الموجز ↻</button></div>
-<div class="daily-portal-switch" role="group" aria-label="اختيار بوابة الأخبار">
-<button type="button" class="daily-portal-button active" data-brief-portal="all">الكل</button>
-<button type="button" class="daily-portal-button" data-brief-portal="iraq">🇮🇶 بوابة العراق</button>
-<button type="button" class="daily-portal-button" data-brief-portal="world">🌍 بوابة العالم</button>
-</div>
-<div class="daily-brief-note">عرض مختصر للعناوين المنشورة خلال آخر 24 ساعة، وليس تحليلاً أو تأكيداً مستقلاً للأخبار. افتح المصدر الأصلي للتفاصيل.</div>
-<div class="daily-brief-filters" id="dailyBriefFilters" aria-label="تصفية موجز اليوم">
-<button type="button" class="daily-brief-filter active" data-brief-category="الكل">الكل</button>
-<button type="button" class="daily-brief-filter" data-brief-category="العراق">العراق</button>
-<button type="button" class="daily-brief-filter" data-brief-category="العالم">العالم</button>
-<button type="button" class="daily-brief-filter" data-brief-category="الاقتصاد">الاقتصاد</button>
-<button type="button" class="daily-brief-filter" data-brief-category="الرياضة">الرياضة</button>
-<button type="button" class="daily-brief-filter" data-brief-category="التكنولوجيا">التكنولوجيا</button>
-</div>
-<div id="dailyBriefStatus" class="news-status" role="status">جارٍ إعداد موجز اليوم…</div>
-<div id="dailyBriefItems" class="daily-brief-items"></div>
-</div>
- <div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
- <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>آخر الأخبار والعاجل</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
-<div class="breaking-filters" id="breakingFilters" aria-label="تصنيف الأخبار"><button type="button" class="breaking-filter active" data-category="الكل">الكل</button><button type="button" class="breaking-filter" data-category="العراق">العراق</button><button type="button" class="breaking-filter" data-category="العالم">العالم</button><button type="button" class="breaking-filter" data-category="الاقتصاد">الاقتصاد</button><button type="button" class="breaking-filter" data-category="الرياضة">الرياضة</button><button type="button" class="breaking-filter" data-category="التكنولوجيا">التكنولوجيا</button></div>
-  <div id="breakingNewsItems" class="breaking-items"><p class="breaking-empty">جارٍ تحميل الأخبار العاجلة من المصادر…</p></div>
- <div class="breaking-panel-foot">تُحدّث العناوين آلياً كل 10 دقائق تقريباً من موجزات أخبار مرتبطة بمواقع الناشرين. تُميّز الأخبار العاجلة إذا حمل عنوانها علامة عاجل أو Breaking. تحقق من المصدر الأصلي.</div>
-</div>
-</div>
-<div class="notice">لمنع تكرار الروابط، جمعنا المؤسسات الإخبارية في قائمة «مصادر الأخبار» داخل هذا القسم. استخدم الموجز والعناوين هنا للمتابعة، وافتح المصدر الأصلي للتفاصيل.</div>
 <div id="news-live" class="live-news-block">
 <div class="section-head"><div><h2>البث المباشر للقنوات الإخبارية</h2><p>شاهد القنوات من صفحاتها الرسمية. قد يختلف توفر البث حسب البلد أو حقوق العرض.</p></div></div>
 
@@ -523,6 +494,37 @@ body.category-screen-open{overflow:hidden}
 </div>
 <div class="notice">AS WORLD يوجّهك إلى البث الرسمي ولا يستضيف أو يعيد بث المحتوى. إذا لم يعمل البث داخل المتصفح، افتحه من تطبيق القناة أو يوتيوب الرسمي.</div>
 </div>
+
+<div class="section-head"><div><h2>تابع آخر العناوين</h2><p>افتح صفحات الأخبار المحدثة من الناشر نفسه، وستجد تاريخ ووقت كل خبر هناك.</p></div></div>
+<div class="news-ticker" aria-label="شريط آخر الأخبار"><strong class="news-ticker-label">آخر الأخبار</strong><div class="news-ticker-window"><div id="newsTickerTrack" class="news-ticker-track"><span class="news-ticker-item">جارٍ تحميل العناوين الإخبارية…</span></div></div></div>
+<div id="dailyBrief" class="daily-brief" aria-live="polite">
+<div class="daily-brief-head"><div><span class="tag">AS WORLD • موجز يومي</span><h2>موجز اليوم</h2><p id="dailyBriefDate">أبرز العناوين المنشورة حديثاً من مصادرها.</p></div><button type="button" id="refreshDailyBrief" class="news-refresh">تحديث الموجز ↻</button></div>
+<div class="daily-portal-switch" role="group" aria-label="اختيار بوابة الأخبار">
+<button type="button" class="daily-portal-button active" data-brief-portal="all">الكل</button>
+<button type="button" class="daily-portal-button" data-brief-portal="iraq">🇮🇶 بوابة العراق</button>
+<button type="button" class="daily-portal-button" data-brief-portal="world">🌍 بوابة العالم</button>
+</div>
+<div class="daily-brief-note">عرض مختصر للعناوين المنشورة خلال آخر 24 ساعة، وليس تحليلاً أو تأكيداً مستقلاً للأخبار. افتح المصدر الأصلي للتفاصيل.</div>
+<div class="daily-brief-filters" id="dailyBriefFilters" aria-label="تصفية موجز اليوم">
+<button type="button" class="daily-brief-filter active" data-brief-category="الكل">الكل</button>
+<button type="button" class="daily-brief-filter" data-brief-category="العراق">العراق</button>
+<button type="button" class="daily-brief-filter" data-brief-category="العالم">العالم</button>
+<button type="button" class="daily-brief-filter" data-brief-category="الاقتصاد">الاقتصاد</button>
+<button type="button" class="daily-brief-filter" data-brief-category="الرياضة">الرياضة</button>
+<button type="button" class="daily-brief-filter" data-brief-category="التكنولوجيا">التكنولوجيا</button>
+</div>
+<div id="dailyBriefStatus" class="news-status" role="status">جارٍ إعداد موجز اليوم…</div>
+<div id="dailyBriefItems" class="daily-brief-items"></div>
+</div>
+ <div id="breakingNewsPanel" class="breaking-panel" aria-live="polite">
+ <div class="breaking-panel-head"><span class="breaking-pulse"></span><strong>آخر الأخبار والعاجل</strong><span id="breakingUpdated" class="breaking-updated">جارٍ التحقق من الأخبار</span></div>
+<div class="breaking-filters" id="breakingFilters" aria-label="تصنيف الأخبار"><button type="button" class="breaking-filter active" data-category="الكل">الكل</button><button type="button" class="breaking-filter" data-category="العراق">العراق</button><button type="button" class="breaking-filter" data-category="العالم">العالم</button><button type="button" class="breaking-filter" data-category="الاقتصاد">الاقتصاد</button><button type="button" class="breaking-filter" data-category="الرياضة">الرياضة</button><button type="button" class="breaking-filter" data-category="التكنولوجيا">التكنولوجيا</button></div>
+  <div id="breakingNewsItems" class="breaking-items"><p class="breaking-empty">جارٍ تحميل الأخبار العاجلة من المصادر…</p></div>
+ <div class="breaking-panel-foot">تُحدّث العناوين آلياً كل 10 دقائق تقريباً من موجزات أخبار مرتبطة بمواقع الناشرين. تُميّز الأخبار العاجلة إذا حمل عنوانها علامة عاجل أو Breaking. تحقق من المصدر الأصلي.</div>
+</div>
+</div>
+<div class="notice">لمنع تكرار الروابط، جمعنا المؤسسات الإخبارية في قائمة «مصادر الأخبار» داخل هذا القسم. استخدم الموجز والعناوين هنا للمتابعة، وافتح المصدر الأصلي للتفاصيل.</div>
+
 <div class="notice">الشفافية أولاً: AS WORLD يفتح حالياً صفحات الناشرين مباشرة. لم نعرض عناوين أو تواريخ غير متحقق منها، ولم ننسخ موادهم. دمج العناوين داخل الموقع تلقائياً يحتاج ربطاً تقنياً مستقراً بموجزات RSS أو واجهات بيانات مسموح بها.</div>
 <div id="news-headlines" class="news-headlines">
 <div class="section-head"><div><h2>أحدث العناوين داخل AS WORLD</h2><p>عناوين وروابط من مصادر إخبارية، مع إظهار اسم الناشر ووقت النشر عندما يوفرهما المصدر.</p></div><button type="button" id="refreshNews" class="news-refresh">تحديث العناوين ↻</button></div>
