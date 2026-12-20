@@ -148,6 +148,13 @@ body.category-screen-open{overflow:hidden}
 .breaking-panel-foot{margin-top:13px;color:var(--muted);font-size:11px;line-height:1.7}
 
 
+/* مكتبة الرواديد: اختيار الرادود وتشغيل القصائد داخل نفس الشاشة */
+.roadeed-artists{grid-template-columns:repeat(3,minmax(0,1fr));}
+.roadeed-artist{width:100%;text-align:right;color:var(--text);font:inherit;cursor:pointer}
+.roadeed-artist.active{border-color:var(--gold);background:linear-gradient(145deg,#173d60,#10243b);box-shadow:0 0 0 1px #d6b66d33}
+.roadeed-open-label{display:block;color:#91c7ff;font-size:13px;margin-top:8px}
+.roadeed-player-card{scroll-margin-top:90px}
+@media(max-width:560px){.roadeed-artists{grid-template-columns:1fr}}
 /* شريط أخبار مستقل داخل كل قسم */
 .section-news-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;margin:12px 0 20px;padding:10px 12px;border:1px solid rgba(214,182,109,.28);border-radius:12px;background:linear-gradient(100deg,#102945,#0a1b30)}
 .section-news-ticker .news-ticker-label{color:var(--gold);flex:0 0 auto;font-weight:800;font-size:13px;white-space:nowrap}
@@ -586,15 +593,18 @@ body.category-screen-open{overflow:hidden}
 
 <div class="religion-subsection" id="religion-roadeed">
  <div class="section-head"><div><h3>🎙️ الرواديد والقصائد الحسينية</h3><p>مكتبة للمقاطع المنشورة من القنوات الرسمية، ويعمل الفيديو داخل هذه الصفحة دون مغادرة AS WORLD.</p></div></div>
- <div class="grid">
-  <article class="card"><div class="ico">🎙️</div><span class="tag">القناة الرسمية</span><h3>باسم الكربلائي</h3><p>قصائد وإصدارات من القناة الرسمية.</p><a href="https://www.youtube.com/@BasimKarbalaei" target="_blank" rel="noopener noreferrer">القناة الرسمية ←</a></article>
-  <article class="card"><div class="ico">🎙️</div><span class="tag">القناة الرسمية</span><h3>ملا جليل الكربلائي</h3><p>قصائد ومجالس من القناة الرسمية.</p><a href="https://www.youtube.com/@mollajalilalkarbalai" target="_blank" rel="noopener noreferrer">القناة الرسمية ←</a></article>
-  <article class="card"><div class="ico">🎙️</div><span class="tag">القناة الرسمية</span><h3>الشيخ حسين الأكرف</h3><p>قصائد وإصدارات من القناة الرسمية.</p><a href="https://www.youtube.com/@Husainalakraf" target="_blank" rel="noopener noreferrer">القناة الرسمية ←</a></article>
- </div>
- <div class="card" style="margin-top:16px">
-  <div class="section-head"><div><h3>قصائد الشيخ حسين الأكرف</h3><p>قائمة تشغيل منشورة عبر القناة الرسمية.</p></div></div>
-  <div class="tv-player-wrap"><iframe title="قائمة قصائد الشيخ حسين الأكرف" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-  <p class="sports-center-note">اختر القصيدة من قائمة التشغيل داخل المشغّل. قد تتوقف بعض المقاطع إذا قيّد صاحب الحقوق تضمينها.</p>
+ <div class="roadeed-library">
+  <p class="portal-page-intro">اختَر الرادود حتى تظهر قصائده هنا، وبعدها اختَر القصيدة من قائمة المشغّل. ما راح ينقلك إلى صفحة ثانية.</p>
+  <div class="grid roadeed-artists">
+   <button type="button" class="card roadeed-artist active" data-roadeed-artist="akraf" aria-pressed="true"><span class="ico">🎙️</span><span class="tag">مكتبة القصائد</span><h3>الشيخ حسين الأكرف</h3><p>قائمة قصائد داخل الموقع.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="jalil" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">إصدارات القناة</span><h3>ملا جليل الكربلائي</h3><p>عرض المقاطع المنشورة من قناته الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="basim" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">قصيدة رسمية</span><h3>باسم الكربلائي</h3><p>تشغيل قصيدة منشورة من قناته الرسمية.</p><span class="roadeed-open-label">تشغيل القصيدة ←</span></button>
+  </div>
+  <div class="card roadeed-player-card" style="margin-top:16px">
+   <div class="section-head"><div><h3 data-roadeed-title>قصائد الشيخ حسين الأكرف</h3><p data-roadeed-description>اختَر القصيدة من القائمة داخل المشغّل.</p></div></div>
+   <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد الشيخ حسين الأكرف" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+   <p class="sports-center-note" data-roadeed-note>التشغيل داخل AS WORLD. قد تتوقف بعض المقاطع إذا قيّد صاحب الحقوق تضمينها.</p>
+  </div>
  </div>
 </div>
 
@@ -1540,6 +1550,28 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
  if(details) details.open=true;
 }));
 
+
+/* مكتبة القصائد: تبديل الرادود وتحديث المشغّل في نفس الشاشة */
+const roadeedSources={
+ akraf:{name:'قصائد الشيخ حسين الأكرف',description:'اختَر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0'},
+ jalil:{name:'مقاطع ملا جليل الكربلائي',description:'قائمة المقاطع المنشورة على القناة الرسمية؛ اختَر القصيدة من داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUfOLagcfaUHoIXoGN0_rj1Q&autoplay=0'},
+ basim:{name:'قصيدة باسم الكربلائي',description:'قصيدة منشورة من القناة الرسمية، والتشغيل داخل الموقع.',src:'https://www.youtube-nocookie.com/embed/7wQ4MwAPrBg?autoplay=0'}
+};
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-roadeed-artist]');if(!button)return;
+ const library=button.closest('.roadeed-library');if(!library)return;
+ const source=roadeedSources[button.dataset.roadeedArtist];if(!source)return;
+ library.querySelectorAll('[data-roadeed-artist]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false')});
+ const title=library.querySelector('[data-roadeed-title]');
+ const description=library.querySelector('[data-roadeed-description]');
+ const player=library.querySelector('[data-roadeed-player]');
+ const note=library.querySelector('[data-roadeed-note]');
+ if(title)title.textContent=source.name;
+ if(description)description.textContent=source.description;
+ if(player){player.title=source.name;player.src=source.src}
+ if(note)note.textContent='التشغيل داخل AS WORLD. قد لا تتوفر بعض المقاطع للتضمين بحسب إعدادات الناشر.';
+ library.querySelector('.roadeed-player-card')?.scrollIntoView({behavior:'smooth',block:'start'});
+});
 
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
