@@ -24,22 +24,23 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         directory=screen.locator('[data-clone-id="tvDirectory"]')
         directory.wait_for(state="attached",timeout=4000)
         cases=[
-            ("alarabiya","UCahpxixMCwoANAftn6IxkTg"),
             ("aljazeera","UCfiwzLy-8yKzIbsmZTzxDgw"),
-            ("iraqia","imn.iq"),
-            ("sharqiya","alsharqiya.com"),
+            ("alarabiya","UCahpxixMCwoANAftn6IxkTg"),
+            ("alhadath","UCrj5BGAhtWxDfqbza9T9hqA"),
+            ("skynews","UCIJXOvggjKtCagMfxvcCzAA"),
+            ("iraqia","UC5h9SokuzgNiebEOzU2BHoA"),
+            ("sharqiya","UC4wI0bNpRBauwbKgRaQyTVQ"),
         ]
+        player=directory.locator('[data-clone-id="tvPlayer"]')
         for key, expected in cases:
-            button=directory.locator(f'[data-tv="{key}"]')
+            button=directory.locator('[data-tv="'+key+'"]')
             button.click()
-            if key in ("alarabiya","aljazeera"):
-                src=directory.locator('[data-clone-id="tvPlayer"]').get_attribute("src") or ""
-                if expected not in src: raise AssertionError(f"{key} player did not switch: {src}")
-            else:
-                href=directory.locator('[data-clone-id="tvSelectedLink"]').get_attribute("href") or ""
-                if expected not in href: raise AssertionError(f"{key} official link missing: {href}")
+            src=player.get_attribute("src") or ""
+            if expected not in src: raise AssertionError(key+" player did not switch: "+src)
             if "active" not in (button.get_attribute("class") or ""):
-                raise AssertionError(f"{key} was not marked active")
+                raise AssertionError(key+" was not marked active")
+        if player.evaluate("el => el.getBoundingClientRect().top") >= directory.locator('[data-tv="aljazeera"]').evaluate("el => el.getBoundingClientRect().top"):
+            raise AssertionError("TV player must appear above the channel buttons")
         if errors: raise AssertionError("JavaScript errors: "+" | ".join(errors))
         browser.close()
     server.shutdown()
