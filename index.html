@@ -603,11 +603,16 @@ body.category-screen-open{overflow:hidden}
    <p class="sports-center-note" data-roadeed-note>اختَر أي قصيدة من قائمة التشغيل داخل المشغّل؛ تبقى داخل AS WORLD ولا تفتح صفحة خارجية.</p>
   </div>
   <h3 class="roadeed-choose-heading">اختَر الرادود لتصفح قصائده</h3>
+  <input class="roadeed-search" type="search" placeholder="ابحث عن اسم الرادود…" aria-label="ابحث عن اسم الرادود">
   <div class="grid roadeed-artists">
-   <button type="button" class="card roadeed-artist active" data-roadeed-artist="akraf" aria-pressed="true"><span class="ico">🎙️</span><span class="tag">مكتبة القصائد</span><h3>الشيخ حسين الأكرف</h3><p>قائمة قصائد داخل الموقع.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
-   <button type="button" class="card roadeed-artist" data-roadeed-artist="jalil" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">إصدارات القناة</span><h3>ملا جليل الكربلائي</h3><p>عرض المقاطع المنشورة من قناته الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
-   <button type="button" class="card roadeed-artist" data-roadeed-artist="basim" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">قصيدة رسمية</span><h3>باسم الكربلائي</h3><p>تشغيل قصيدة منشورة من قناته الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist active" data-roadeed-artist="basim" aria-pressed="true"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>باسم الكربلائي</h3><p>تصفح إصداراته وقوائم قصائده.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="jalil" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>ملا جليل الكربلائي</h3><p>قوائم محرم والليالي الفاطمية وإصداراته.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="akraf" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>الشيخ حسين الأكرف</h3><p>قوائم القصائد والإصدارات الرسمية.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="mustafa" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>ملا مصطفى السوداني</h3><p>قصائد ومحاضرات وإصدارات متنوعة.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="muslim" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>مسلم الوائلي</h3><p>تصفح القصائد المنشورة على قناته.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
+   <button type="button" class="card roadeed-artist" data-roadeed-artist="jannami" aria-pressed="false"><span class="ico">🎙️</span><span class="tag">القناة الرسمية</span><h3>محمد الجنامي</h3><p>تصفح الإصدارات والمجالس المنشورة.</p><span class="roadeed-open-label">عرض القصائد ←</span></button>
   </div>
+  <p class="sports-center-note" data-roadeed-library-status>تم التحقق من القنوات الرسمية المعروضة. اختر رادوداً لتظهر قائمة تشغيل قناته داخل المشغّل.</p>
  </div>
 </div>
 
@@ -1556,10 +1561,22 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 
 /* مكتبة القصائد: تبديل الرادود وتحديث المشغّل في نفس الشاشة */
 const roadeedSources={
- akraf:{name:'قصائد الشيخ حسين الأكرف',description:'اختَر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0'},
- jalil:{name:'مقاطع ملا جليل الكربلائي',description:'قائمة المقاطع المنشورة على القناة الرسمية؛ اختَر القصيدة من داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUfOLagcfaUHoIXoGN0_rj1Q&autoplay=0'},
- basim:{name:'قصيدة باسم الكربلائي',description:'قصيدة منشورة من القناة الرسمية، والتشغيل داخل الموقع.',src:'https://www.youtube-nocookie.com/embed/7wQ4MwAPrBg?autoplay=0'}
+ basim:{name:'قصائد باسم الكربلائي',description:'قائمة إصدارات القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UULLMiPx_v5jFahvImDu_EFQ&autoplay=0'},
+ jalil:{name:'قصائد ملا جليل الكربلائي',description:'قوائم القصائد والمجالس من القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUfOLagcfaUHoIXoGN0_rj1Q&autoplay=0'},
+ akraf:{name:'قصائد الشيخ حسين الأكرف',description:'قائمة الليالي الكاظمية الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0'},
+ mustafa:{name:'قصائد ملا مصطفى السوداني',description:'إصدارات وقوائم القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUsIjGY8AApvnm_SwxRUuD_g&autoplay=0'},
+ muslim:{name:'قصائد مسلم الوائلي',description:'قائمة فيديوهات القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UU3B0rKVU3XWMjug0yROw6GQ&autoplay=0'},
+ jannami:{name:'قصائد محمد الجنامي',description:'إصدارات القناة الرسمية ومجالسها. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUDyoBTio1MI9fOrApobaRKg&autoplay=0'}
 };
+const roadeedLibrary=document.querySelector('.roadeed-library');
+const roadeedSearch=roadeedLibrary?.querySelector('.roadeed-search');
+roadeedSearch?.addEventListener('input',()=>{
+ const q=roadeedSearch.value.trim().toLocaleLowerCase('ar');
+ roadeedLibrary.querySelectorAll('[data-roadeed-artist]').forEach(button=>{
+  button.hidden=!button.textContent.toLocaleLowerCase('ar').includes(q);
+ });
+});
+
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-roadeed-artist]');if(!button)return;
  const library=button.closest('.roadeed-library');if(!library)return;
@@ -1572,7 +1589,7 @@ document.addEventListener('click',event=>{
  if(title)title.textContent=source.name;
  if(description)description.textContent=source.description;
  if(player){player.title=source.name;player.src=source.src}
- if(note)note.textContent='التشغيل داخل AS WORLD. قد لا تتوفر بعض المقاطع للتضمين بحسب إعدادات الناشر.';
+ if(note)note.textContent='القائمة من قناة الرادود الرسمية، والتشغيل داخل AS WORLD. اختر القصيدة من قائمة الفيديوهات في المشغّل.';
  library.querySelector('.roadeed-player-card')?.scrollIntoView({behavior:'smooth',block:'start'});
 });
 
