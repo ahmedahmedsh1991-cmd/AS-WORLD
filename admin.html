@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة تعليقات الزوار | AS WORLD</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243a;--line:#29445d;--gold:#d6b66d;--muted:#aab8c7;--green:#087b52;--red:#a93645}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071426,#101c2c);color:#f4f7fa;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:20px 14px}main{width:min(760px,100%);margin:0 auto}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 28px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px}.sub{color:var(--muted);font-size:14px}.panel,.comment{background:rgba(16,36,58,.94);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}h1{font-size:25px;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.7}.muted{color:var(--muted)}input,button,select{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--line)}input{width:100%;background:#071426;color:white;margin:10px 0}button{cursor:pointer;color:white;background:#1c3852}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--green);border-color:#1c9a6c}.danger{background:#6e2633}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{min-height:24px;color:var(--gold);font-size:14px}.meta{font-size:12px;color:var(--muted)}.body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.hidden{display:none}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 10px;font-size:12px;color:var(--gold)}a{color:var(--gold)}
+</style>
+</head>
+<body><main>
+<div class="brand"><div class="logo">AS</div><div><strong>AS WORLD</strong><div class="sub">لوحة إدارة تعليقات الزوار</div></div></div>
+<section class="panel" id="loginPanel">
+<h1>دخول المشرف</h1>
+<p class="muted">هذه الصفحة مخصصة لصاحب الموقع. أرسلنا رابط دخول آمن إلى البريد المعتمد للمشرف فقط.</p>
+<button class="primary" id="sendLink">إرسال رابط الدخول إلى بريدي المعتمد</button>
+<p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="top"><div><h1>مراجعة التعليقات</h1><p class="muted">لا يظهر التعليق للزوار إلا بعد الموافقة.</p></div><button id="logout">تسجيل الخروج</button></div>
+<div class="panel"><div class="top"><strong>التعليقات الواردة</strong><button id="reload">تحديث القائمة</button></div><p class="status" id="listStatus" role="status"></p><div id="comments"></div></div>
+</section>
+<p class="meta">AS WORLD • صفحة خاصة غير مفهرسة. لا تشارك رابط الدخول أو بريد التحقق مع الآخرين.</p>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm';
+const URL='https://grweknpfuvahkklmbdhg.supabase.co';
+const KEY='sb_publishable_o5tptZx2-U3nytKP54XkMQ_Y6QbWlm9';
+const ADMIN_EMAIL='ahmedaliraqi.91@gmail.com';
+const supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const loginPanel=document.getElementById('loginPanel'),dashboard=document.getElementById('dashboard'),loginStatus=document.getElementById('loginStatus'),listStatus=document.getElementById('listStatus'),comments=document.getElementById('comments');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function refreshAuth(){const {data:{session}}=await supabase.auth.getSession();const allowed=session?.user?.email?.toLowerCase()===ADMIN_EMAIL;loginPanel.classList.toggle('hidden',!!allowed);dashboard.classList.toggle('hidden',!allowed);if(allowed)await loadComments();else if(session){await supabase.auth.signOut();loginStatus.textContent='هذا الحساب غير مخوّل لإدارة تعليقات AS WORLD.'}}
+async function loadComments(){listStatus.textContent='جارٍ تحميل التعليقات…';comments.innerHTML='';const {data,error}=await supabase.from('site_comments').select('id,display_name,body,status,created_at').order('created_at',{ascending:false}).limit(100);if(error){listStatus.textContent='تعذر تحميل التعليقات. تحقق من جلسة المشرف وصلاحيات قاعدة البيانات.';return}listStatus.textContent=data.length?'عدد التعليقات: '+data.length:'لا توجد تعليقات حتى الآن.';for(const item of data){const card=document.createElement('article');card.className='comment';card.innerHTML='<div class="top"><strong>'+esc(item.display_name)+'</strong><span class="tag">'+({pending:'بانتظار المراجعة',approved:'منشور',rejected:'مرفوض'}[item.status]||'غير معروف')+'</span></div><p class="body">'+esc(item.body)+'</p><div class="meta">'+new Date(item.created_at).toLocaleString('ar-IQ')+'</div><div class="actions"><button class="primary" data-status="approved">موافقة ونشر</button><button class="danger" data-status="rejected">رفض</button>'+(item.status==='approved'?'<button data-status="pending">إخفاء وإعادة للمراجعة</button>':'')+'</div>';card.querySelectorAll('button[data-status]').forEach(btn=>btn.addEventListener('click',async()=>{btn.disabled=true;const {error}=await supabase.from('site_comments').update({status:btn.dataset.status}).eq('id',item.id);if(error){listStatus.textContent='لم يتم حفظ التغيير؛ تحقق من صلاحيات المشرف.';btn.disabled=false}else{listStatus.textContent='تم تحديث حالة التعليق.';await loadComments()}}));comments.appendChild(card)}}
+document.getElementById('sendLink').addEventListener('click',async()=>{const b=document.getElementById('sendLink');b.disabled=true;loginStatus.textContent='جارٍ إرسال رابط الدخول…';const {error}=await supabase.auth.signInWithOtp({email:ADMIN_EMAIL,options:{shouldCreateUser:true,emailRedirectTo:location.href.split('#')[0]}});loginStatus.textContent=error?'تعذر إرسال الرابط. قد تحتاج إضافة رابط هذه الصفحة إلى قائمة Redirect URLs في إعدادات Auth داخل Supabase.': 'تم إرسال رابط دخول إلى بريد المشرف. افتح الرسالة من هاتفك واضغط الرابط.';b.disabled=false});
+document.getElementById('reload').addEventListener('click',loadComments);
+document.getElementById('logout').addEventListener('click',async()=>{await supabase.auth.signOut();await refreshAuth()});
+supabase.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
+refreshAuth();
+</script></body></html>
