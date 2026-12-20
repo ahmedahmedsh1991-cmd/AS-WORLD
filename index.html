@@ -154,6 +154,12 @@ body.category-screen-open{overflow:hidden}
 .roadeed-artists{grid-template-columns:repeat(3,minmax(0,1fr));}
 .roadeed-artist{width:100%;text-align:right;color:var(--text);font:inherit;cursor:pointer}
 .roadeed-artist.active{border-color:var(--gold);background:linear-gradient(145deg,#173d60,#10243b);box-shadow:0 0 0 1px #d6b66d33}
+.roadeed-track-list{display:grid;gap:8px;margin-top:14px}
+.roadeed-track{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,38,.72);color:var(--text);text-align:right;font:inherit;cursor:pointer}
+.roadeed-track:before{content:"▶";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:rgba(214,182,109,.14);color:var(--gold);font-size:13px}
+.roadeed-track.active{border-color:var(--gold);background:linear-gradient(110deg,#173d60,#10243b)}
+.roadeed-track small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
 .roadeed-artist[hidden],[data-roadeed-empty][hidden]{display:none!important}
 .roadeed-open-label{display:block;color:#91c7ff;font-size:13px;margin-top:8px}
 .roadeed-player-card{scroll-margin-top:90px}
@@ -601,7 +607,8 @@ body.category-screen-open{overflow:hidden}
   <div class="card roadeed-player-card" style="margin:0 0 16px">
    <div class="section-head"><div><h3 data-roadeed-title>قصائد باسم الكربلائي</h3><p data-roadeed-description>قائمة إصدارات القناة الرسمية. اختر الفيديو من القائمة داخل المشغّل.</p></div></div>
    <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد باسم الكربلائي" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULLMiPx_v5jFahvImDu_EFQ&autoplay=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-   <p class="sports-center-note" data-roadeed-note aria-live="polite">قائمة الفيديوهات مضمّنة داخل AS WORLD. قد تختلف إمكانية التشغيل حسب إعدادات الفيديو أو القناة.</p>
+   <p class="sports-center-note" data-roadeed-note aria-live="polite">اختَر عنوان القصيدة من القائمة أدناه لتشغيلها مباشرة داخل AS WORLD.</p>
+   <div class="roadeed-track-list" data-roadeed-tracks aria-label="قائمة القصائد" aria-live="polite"></div>
   </div>
   <h3 class="roadeed-choose-heading">اختَر الرادود لتصفح قصائده</h3>
   <input class="roadeed-search" type="search" placeholder="ابحث عن اسم الرادود…" aria-label="ابحث عن اسم الرادود" aria-controls="roadeed-artists-list">
@@ -1561,14 +1568,25 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 }));
 
 
-/* مكتبة القصائد: تبديل الرادود وتحديث المشغّل في نفس الشاشة */
+/* مكتبة الرواديد: تشغيل مباشر مع قائمة عناوين مستقلة أسفل المشغّل */
 const roadeedSources={
- basim:{name:'قصائد باسم الكربلائي',description:'قائمة إصدارات القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UULLMiPx_v5jFahvImDu_EFQ&autoplay=0'},
- jalil:{name:'قصائد ملا جليل الكربلائي',description:'قوائم القصائد والمجالس من القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUfOLagcfaUHoIXoGN0_rj1Q&autoplay=0'},
- akraf:{name:'قصائد الشيخ حسين الأكرف',description:'قائمة الليالي الكاظمية الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=PLPnEX9k14Mwydx2QB0AqqYduNPu_mxaGt&autoplay=0'},
- mustafa:{name:'قصائد ملا مصطفى السوداني',description:'إصدارات وقوائم القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUsIjGY8AApvnm_SwxRUuD_g&autoplay=0'},
- muslim:{name:'قصائد مسلم الوائلي',description:'قائمة فيديوهات القناة الرسمية. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UU3B0rKVU3XWMjug0yROw6GQ&autoplay=0'},
- jannami:{name:'قصائد محمد الجنامي',description:'إصدارات القناة الرسمية ومجالسها. اختر القصيدة من قائمة التشغيل داخل المشغّل.',src:'https://www.youtube-nocookie.com/embed/videoseries?list=UUDyoBTio1MI9fOrApobaRKg&autoplay=0'}
+ basim:{name:'قصائد باسم الكربلائي',description:'اختَر القصيدة من القائمة لتشغيلها مباشرة.',tracks:[
+  {title:'قصة حزن',videoId:'YiK3BulNaWQ',start:0}
+ ],defaultTrack:0},
+ jalil:{name:'قصائد ملا جليل الكربلائي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUfOLagcfaUHoIXoGN0_rj1Q'},
+ akraf:{name:'قصائد الشيخ حسين الأكرف',description:'اختَر القصيدة من القائمة لتشغيلها مباشرة.',tracks:[
+  {title:'تعال',videoId:'JAYrJ8ZBWdM',start:0},
+  {title:'ما يستوعب قلبي اجروحك',videoId:'JAYrJ8ZBWdM',start:46},
+  {title:'خيل وطفلة وتل وخيمة',videoId:'JAYrJ8ZBWdM',start:160},
+  {title:'من طف عاشر بس ننتظرك',videoId:'JAYrJ8ZBWdM',start:274},
+  {title:'نيابة عنكم',videoId:'xDIANWcGlQ8',start:0},
+  {title:'ويلي يا راحة حنيني',videoId:'xDIANWcGlQ8',start:82},
+  {title:'لست وحدي ماشياً في كربلاء',videoId:'xDIANWcGlQ8',start:785},
+  {title:'بالأصالة عن حنيني',videoId:'xDIANWcGlQ8',start:1325}
+ ],defaultTrack:0},
+ mustafa:{name:'قصائد ملا مصطفى السوداني',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUsIjGY8AApvnm_SwxRUuD_g'},
+ muslim:{name:'قصائد مسلم الوائلي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UU3B0rKVU3XWMjug0yROw6GQ'},
+ jannami:{name:'قصائد محمد الجنامي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUDyoBTio1MI9fOrApobaRKg'}
 };
 const roadeedLibrary=document.querySelector('.roadeed-library');
 const roadeedSearch=roadeedLibrary?.querySelector('.roadeed-search');
@@ -1578,14 +1596,30 @@ roadeedSearch?.addEventListener('input',()=>{
  let visible=0;
  artists.forEach(button=>{
   const match=button.textContent.toLocaleLowerCase('ar').includes(q);
-  button.hidden=!match;
-  if(match)visible++;
+  button.hidden=!match;if(match)visible++;
  });
  const empty=roadeedLibrary.querySelector('[data-roadeed-empty]');
  if(empty)empty.hidden=visible!==0;
 });
-
+function playRoadeedTrack(library,source,index){
+ const track=source.tracks?.[index];if(!track)return;
+ const player=library.querySelector('[data-roadeed-player]');
+ if(player){player.title=track.title;player.src='https://www.youtube-nocookie.com/embed/'+track.videoId+'?autoplay=1&playsinline=1&start='+track.start+'&rel=0';}
+ library.querySelectorAll('[data-roadeed-track]').forEach((item,i)=>{
+  const active=i===index;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');
+ });
+ const note=library.querySelector('[data-roadeed-note]');
+ if(note)note.textContent='يتم تشغيل: '+track.title+' — داخل AS WORLD.';
+}
 document.addEventListener('click',event=>{
+ const trackButton=event.target.closest('[data-roadeed-track]');
+ if(trackButton){
+  const library=trackButton.closest('.roadeed-library');
+  const artist=library?.querySelector('[data-roadeed-artist].active');
+  const source=artist&&roadeedSources[artist.dataset.roadeedArtist];
+  if(source?.tracks){playRoadeedTrack(library,source,Number(trackButton.dataset.trackIndex));}
+  return;
+ }
  const button=event.target.closest('[data-roadeed-artist]');if(!button)return;
  const library=button.closest('.roadeed-library');if(!library)return;
  const source=roadeedSources[button.dataset.roadeedArtist];if(!source)return;
@@ -1594,13 +1628,26 @@ document.addEventListener('click',event=>{
  const description=library.querySelector('[data-roadeed-description]');
  const player=library.querySelector('[data-roadeed-player]');
  const note=library.querySelector('[data-roadeed-note]');
+ const list=library.querySelector('[data-roadeed-tracks]');
  if(title)title.textContent=source.name;
  if(description)description.textContent=source.description;
- if(player){player.title=source.name;player.src=source.src}
- if(note)note.textContent='قائمة الفيديوهات من قناة الرادود المحددة، ومضمّنة داخل AS WORLD. اختر الفيديو من قائمة المشغّل؛ قد تمنع بعض القنوات التضمين.';
+ if(list){
+  list.replaceChildren();
+  if(source.tracks?.length){
+   source.tracks.forEach((track,index)=>{
+    const item=document.createElement('button');item.type='button';item.className='roadeed-track';item.dataset.roadeedTrack='';item.dataset.trackIndex=String(index);item.setAttribute('aria-pressed','false');
+    const label=document.createElement('span');label.textContent=track.title;
+    const meta=document.createElement('small');meta.textContent='تشغيل داخل الموقع';
+    label.append(meta);item.append(label);list.append(item);
+   });
+  }else{
+   const info=document.createElement('p');info.className='sports-center-note';info.textContent='قائمة القناة مضمّنة حالياً. فهرسة عناوين كل القصائد بشكل مستقل قيد الإكمال.';list.append(info);
+  }
+ }
+ if(source.tracks?.length){playRoadeedTrack(library,source,source.defaultTrack||0);}
+ else if(player&&source.playlist){player.title=source.name;player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+source.playlist+'&autoplay=1';if(note)note.textContent='قائمة فيديوهات القناة الرسمية مضمّنة داخل AS WORLD.';}
  library.querySelector('.roadeed-player-card')?.scrollIntoView({behavior:'smooth',block:'start'});
 });
-
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
  aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
