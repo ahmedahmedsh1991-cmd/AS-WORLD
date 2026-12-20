@@ -1191,7 +1191,7 @@ document.addEventListener('click',event=>{
   const choices=document.createElement('div');choices.style.cssText='display:grid!important;grid-template-columns:1fr;gap:14px;margin:18px 0 26px;visibility:visible!important;opacity:1!important;';
   sourceChoices.forEach(original=>{const link=document.createElement('a');link.className='religion-choice';link.href=original.getAttribute('href');link.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;min-height:120px;padding:18px;border:1px solid rgba(214,182,109,.45);border-radius:17px;background:linear-gradient(145deg,#102945,#0b1b30);color:#f3f7ff;text-decoration:none;pointer-events:auto;';link.innerHTML=original.innerHTML;choices.append(link)});
   content.append(choices);
- content.querySelectorAll('a[href="#religion-shia"],a[href="#religion-sunni"],a[href="#religion-shared"]').forEach(link=>link.addEventListener('click',e=>{
+ content.querySelectorAll('a[href="#religion-shia"],a[href="#religion-sunni"],a[href="#religion-roadeed"],a[href="#religion-shared"]').forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault();const id=link.getAttribute('href').slice(1);const sub=source.querySelector('#'+id);if(!sub)return;
   const view=sub.cloneNode(true);view.removeAttribute('id');view.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));view.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;';
   page.replaceChildren();page.append(top,view);title.textContent=link.querySelector('h3')?.textContent?.trim()||'القسم الديني';
