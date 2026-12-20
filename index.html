@@ -840,7 +840,7 @@ function aswThreadMarkup(type,key,label){return '<div class="toolbox asw-thread"
 /* دعم النماذج والأزرار بعد نسخ الأقسام إلى نافذة العرض؛ النسخ لا يحتفظ بمستمعات الأحداث. */
 document.addEventListener('submit',async event=>{
  const form=event.target;
- if(!form.matches('#categoryScreen .asw-thread-form,#categoryScreen .asw-suggestion-box form'))return;
+ if(!form.matches('#categoryScreen .asw-thread-form,#categoryScreen .asw-suggestion-box form,#categoryScreen #visitorCommentForm'))return;
  event.preventDefault();event.stopImmediatePropagation();
  const thread=form.closest('.asw-thread'),suggestion=form.closest('.asw-suggestion-box');
  const status=form.querySelector('[role="status"]'),button=form.querySelector('button[type="submit"]');
@@ -850,7 +850,7 @@ document.addEventListener('submit',async event=>{
  try{
   const payload={display_name:name,body,status:'approved'};
   if(thread){payload.subject_type=thread.dataset.threadType;payload.subject_key=thread.dataset.threadKey}
-  else{payload.subject_type='suggestion';payload.subject_key='site-improvements'}
+  else if(suggestion){payload.subject_type='suggestion';payload.subject_key='site-improvements'}else{payload.subject_type='community';payload.subject_key='general'}
   const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify(payload)});
   if(!response.ok){const detail=await response.text();throw new Error(detail||'تعذر الإرسال')}
   form.reset();if(status)status.textContent='تم إرسال تعليقك بنجاح.';
@@ -859,6 +859,8 @@ document.addEventListener('submit',async event=>{
  finally{button.disabled=false}
 },true);
 document.addEventListener('click',async event=>{
+ const oldLike=event.target.closest('#categoryScreen .asw-like');
+ if(oldLike){event.preventDefault();event.stopImmediatePropagation();if(oldLike.dataset.busy==='1')return;oldLike.dataset.busy='1';oldLike.disabled=true;try{const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comment_likes',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({comment_id:oldLike.dataset.commentId,visitor_token:aswVisitorToken()})});if(!response.ok&&response.status!==409)throw new Error('تعذر حفظ الإعجاب');if(response.status===409)oldLike.title='سبق تسجيل إعجابك بهذا التعليق';else{const count=oldLike.querySelector('span');if(count)count.textContent=String(Number(count.textContent||0)+1)}}catch(error){oldLike.title=error.message||'تعذر تسجيل الإعجاب'}finally{oldLike.dataset.busy='0';oldLike.disabled=false}return}
  const button=event.target.closest('#categoryScreen .asw-subject-like');if(!button)return;
  event.preventDefault();event.stopImmediatePropagation();if(button.dataset.busy==='1')return;
  button.dataset.busy='1';button.disabled=true;
