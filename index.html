@@ -485,7 +485,7 @@ body.category-screen-open{overflow:hidden}
   <strong id="tvSelectedName">قناة الجزيرة</strong>
   <p id="tvSelectedDescription">البث المباشر يظهر هنا. اختر قناة من الخانات بالأسفل للتبديل.</p>
   <div class="tv-player-wrap">
-   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
  </div>
  <div class="tv-channel-list" role="group" aria-label="اختيار قناة تلفزيونية">
@@ -493,6 +493,8 @@ body.category-screen-open{overflow:hidden}
   <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>بث مباشر</small></span></button>
   <button type="button" class="tv-channel" data-tv="alhadath"><span>🔴</span><span>الحدث<small>القناة الرسمية</small></span></button>
   <button type="button" class="tv-channel" data-tv="skynews"><span>🌍</span><span>سكاي نيوز عربية<small>القناة الرسمية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="bbcArabic"><span>🇬🇧</span><span>بي بي سي نيوز عربي<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="dwArabic"><span>🇩🇪</span><span>DW عربية<small>قناة عربية</small></span></button>
   <button type="button" class="tv-channel" data-tv="iraqia"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
   <button type="button" class="tv-channel" data-tv="sharqiya"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
   <button type="button" class="tv-channel" data-tv="sharqiyaNews"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
@@ -1527,10 +1529,12 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
  aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
- alarabiya:{name:'قناة العربية',description:'البث المباشر الرسمي للعربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
+ alarabiya:{name:'قناة العربية',description:'البث المباشر الرسمي للعربية.',embed:'https://www.youtube.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
  alhadath:{name:'قناة الحدث',description:'البث المباشر الرسمي لقناة الحدث.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
- skynews:{name:'سكاي نيوز عربية',description:'البث المباشر الرسمي لسكاي نيوز عربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
- iraqia:{name:'قناة العراقية الإخبارية',description:'البث المباشر من قناة العراقية الإخبارية الرسمية التابعة لشبكة الإعلام العراقي.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC5h9SokuzgNiebEOzU2BHoA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
+ skynews:{name:'سكاي نيوز عربية',description:'البث المباشر الرسمي لسكاي نيوز عربية.',embed:'https://www.youtube.com/embed/ztuZVTe4xzc&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
+ bbcArabic:{name:'بي بي سي نيوز عربي',description:'البث الحي من القناة الرسمية لبي بي سي نيوز عربي.',embed:'https://www.youtube.com/embed/live_stream?channel=UCelk6aHijZq-GJBBB9YpReA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
+ dwArabic:{name:'DW عربية',description:'بث قناة دويتشه فيله عربية الرسمي.',embed:'https://www.youtube.com/embed/mVhb_Qnc1ME?autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
+ iraqia:{name:'قناة العراقية العامة',description:'القناة الرسمية لشبكة الإعلام العراقي؛ يتوفر البث عند بدء البث المباشر.',embed:'https://www.youtube.com/embed/live_stream?channel=UC36FeAef1hBngAO9gvXiNLw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
  sharqiya:{name:'قناة الشرقية',description:'البث المباشر من قناة الشرقية العراقية الرسمية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
  sharqiyaNews:{name:'الشرقية نيوز',description:'البث من القناة الرسمية للشرقية على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'}
 };
