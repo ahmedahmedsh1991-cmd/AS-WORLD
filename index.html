@@ -158,6 +158,8 @@ body.category-screen-open{overflow:hidden}
 .roadeed-track{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,38,.72);color:var(--text);text-align:right;font:inherit;cursor:pointer}
 .roadeed-track:before{content:"▶";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:rgba(214,182,109,.14);color:var(--gold);font-size:13px}
 .roadeed-track.active{border-color:var(--gold);background:linear-gradient(110deg,#173d60,#10243b)}
+.roadeed-youtube-fallback{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 12px;padding:10px 14px;border:1px solid rgba(214,182,109,.55);border-radius:11px;background:#173653;color:#f3f7fc;font-size:13px;font-weight:700}
+.roadeed-youtube-fallback:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .roadeed-track small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 
 .roadeed-artist[hidden],[data-roadeed-empty][hidden]{display:none!important}
@@ -607,7 +609,8 @@ body.category-screen-open{overflow:hidden}
   <div class="card roadeed-player-card" style="margin:0 0 16px">
    <div class="section-head"><div><h3 data-roadeed-title>قصائد باسم الكربلائي</h3><p data-roadeed-description>قائمة إصدارات القناة الرسمية. اختر الفيديو من القائمة داخل المشغّل.</p></div></div>
    <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد باسم الكربلائي" src="https://www.youtube-nocookie.com/embed/GDsdpmzeLqw?playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
-   <p class="sports-center-note" data-roadeed-note aria-live="polite">اختَر عنوان القصيدة من القائمة أدناه لتشغيلها مباشرة داخل AS WORLD.</p>
+   <p class="sports-center-note" data-roadeed-note aria-live="polite">اختَر قصيدة من القائمة. إذا لم يعمل المشغّل، استخدم رابط YouTube البديل.</p>
+   <a class="roadeed-youtube-fallback" data-roadeed-youtube-fallback href="https://www.youtube.com/watch?v=GDsdpmzeLqw" target="_blank" rel="noopener noreferrer">↗ فتح القصيدة على YouTube</a>
    <input class="roadeed-search roadeed-track-search" type="search" placeholder="ابحث داخل قصائد الرادود الحالي…" aria-label="ابحث عن قصيدة" aria-controls="roadeed-track-list">
    <p class="sports-center-note" data-roadeed-track-count aria-live="polite">عدد القصائد: 0</p>
    <div class="roadeed-track-list" id="roadeed-track-list" data-roadeed-tracks aria-label="قائمة القصائد" aria-live="polite"></div>
@@ -1682,16 +1685,19 @@ roadeedTrackSearch?.addEventListener('input',()=>{
 function playRoadeedTrack(library,source,index){
  const track=source.tracks?.[index];if(!track)return;
  const player=library.querySelector('[data-roadeed-player]');
+ const start=Number.isFinite(track.start)?Math.max(0,Math.floor(track.start)):0;
+ const youtubeUrl='https://www.youtube.com/watch?v='+encodeURIComponent(track.videoId)+(start?'&t='+start+'s':'');
  if(player){
-  const start=Number.isFinite(track.start)?'&start='+track.start:'';
   player.title=track.title;
-  player.src='https://www.youtube-nocookie.com/embed/'+track.videoId+'?autoplay=1&playsinline=1&rel=0'+start;
+  player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(track.videoId)+'?autoplay=1&playsinline=1&rel=0'+(start?'&start='+start:'');
  }
+ const fallback=library.querySelector('[data-roadeed-youtube-fallback]');
+ if(fallback){fallback.href=youtubeUrl;fallback.textContent='↗ فتح «'+track.title+'» على YouTube';}
  library.querySelectorAll('[data-roadeed-track]').forEach((item,i)=>{
   const active=i===index;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');
  });
  const note=library.querySelector('[data-roadeed-note]');
- if(note)note.textContent='يتم تشغيل: '+track.title+' — داخل AS WORLD.';
+ if(note)note.textContent='تم اختيار: '+track.title+'. إذا لم يعمل التشغيل داخل الموقع، اضغط رابط YouTube البديل.';
 }
 function renderRoadeedTracks(library,source){
  const list=library.querySelector('[data-roadeed-tracks]');if(!list)return;
