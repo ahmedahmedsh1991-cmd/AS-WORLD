@@ -471,7 +471,7 @@ body.category-screen-open{overflow:hidden}
   <strong id="tvSelectedName">قناة الجزيرة</strong>
   <p id="tvSelectedDescription">اختر القناة من الخانات لتبديل البث داخل الشاشة.</p>
   <div class="tv-player-wrap">
-   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <iframe id="tvPlayer" title="مشغل البث المباشر للقنوات" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
   <a class="tv-open" id="tvSelectedLink" href="https://www.aljazeera.net/video/live/" target="_blank" rel="noopener noreferrer">إذا لم يعمل البث، افتح الموقع الرسمي ←</a>
  </div>
@@ -1332,13 +1332,13 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
- aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw'},
- alarabiya:{name:'قناة العربية',description:'البث المباشر الرسمي للعربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg'},
- alhadath:{name:'قناة الحدث',description:'البث المباشر الرسمي لقناة الحدث.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA'},
- skynews:{name:'سكاي نيوز عربية',description:'البث المباشر الرسمي لسكاي نيوز عربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA'},
- iraqia:{name:'قناة العراقية الإخبارية',description:'البث المباشر من قناة العراقية الإخبارية الرسمية التابعة لشبكة الإعلام العراقي.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC5h9SokuzgNiebEOzU2BHoA'},
- sharqiya:{name:'قناة الشرقية',description:'البث المباشر من قناة الشرقية العراقية الرسمية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ'},
- sharqiyaNews:{name:'الشرقية نيوز',description:'البث من القناة الرسمية للشرقية على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ'}
+ aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=1&playsinline=1&rel=0'},
+ alarabiya:{name:'قناة العربية',description:'البث المباشر الرسمي للعربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&autoplay=1&mute=1&playsinline=1&rel=0'},
+ alhadath:{name:'قناة الحدث',description:'البث المباشر الرسمي لقناة الحدث.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA&autoplay=1&mute=1&playsinline=1&rel=0'},
+ skynews:{name:'سكاي نيوز عربية',description:'البث المباشر الرسمي لسكاي نيوز عربية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA&autoplay=1&mute=1&playsinline=1&rel=0'},
+ iraqia:{name:'قناة العراقية الإخبارية',description:'البث المباشر من قناة العراقية الإخبارية الرسمية التابعة لشبكة الإعلام العراقي.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC5h9SokuzgNiebEOzU2BHoA&autoplay=1&mute=1&playsinline=1&rel=0'},
+ sharqiya:{name:'قناة الشرقية',description:'البث المباشر من قناة الشرقية العراقية الرسمية.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=1&playsinline=1&rel=0'},
+ sharqiyaNews:{name:'الشرقية نيوز',description:'البث من القناة الرسمية للشرقية على يوتيوب.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=1&playsinline=1&rel=0'}
 };
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
