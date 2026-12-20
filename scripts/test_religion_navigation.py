@@ -32,12 +32,13 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         card.locator("a").click()
         panel = page.locator("#religionDirectScreen")
         panel.wait_for(state="visible", timeout=5000)
-        for title in ("القسم الشيعي", "القسم السني", "المصادر الإسلامية المشتركة"):
+        for title in ("القسم الشيعي", "القسم السني", "الرواديد والقصائد الحسينية", "المصادر الإسلامية المشتركة"):
             if panel.get_by_text(title, exact=True).count() == 0:
                 raise AssertionError(f"Missing choice card: {title}")
         checks = [
             ("القسم الشيعي", "مكتب السيد علي السيستاني"),
             ("القسم السني", "ديوان الوقف السني"),
+            ("الرواديد والقصائد الحسينية", "قصائد الشيخ حسين الأكرف"),
             ("المصادر الإسلامية المشتركة", "قراءة واستماع وتفسير"),
         ]
         for choice, expected in checks:
