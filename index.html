@@ -1568,25 +1568,39 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
 }));
 
 
-/* مكتبة الرواديد: تشغيل مباشر مع قائمة عناوين مستقلة أسفل المشغّل */
+/* مكتبة الرواديد: قوائم عناوين مستقلة وتشغيل مباشر داخل الموقع */
 const roadeedSources={
- basim:{name:'قصائد باسم الكربلائي',description:'اختَر القصيدة من القائمة لتشغيلها مباشرة.',tracks:[
-  {title:'قصة حزن',videoId:'YiK3BulNaWQ',start:0}
- ],defaultTrack:0},
- jalil:{name:'قصائد ملا جليل الكربلائي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUfOLagcfaUHoIXoGN0_rj1Q'},
- akraf:{name:'قصائد الشيخ حسين الأكرف',description:'اختَر القصيدة من القائمة لتشغيلها مباشرة.',tracks:[
-  {title:'تعال',videoId:'JAYrJ8ZBWdM',start:0},
-  {title:'ما يستوعب قلبي اجروحك',videoId:'JAYrJ8ZBWdM',start:46},
-  {title:'خيل وطفلة وتل وخيمة',videoId:'JAYrJ8ZBWdM',start:160},
-  {title:'من طف عاشر بس ننتظرك',videoId:'JAYrJ8ZBWdM',start:274},
-  {title:'نيابة عنكم',videoId:'xDIANWcGlQ8',start:0},
-  {title:'ويلي يا راحة حنيني',videoId:'xDIANWcGlQ8',start:82},
-  {title:'لست وحدي ماشياً في كربلاء',videoId:'xDIANWcGlQ8',start:785},
-  {title:'بالأصالة عن حنيني',videoId:'xDIANWcGlQ8',start:1325}
- ],defaultTrack:0},
- mustafa:{name:'قصائد ملا مصطفى السوداني',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUsIjGY8AApvnm_SwxRUuD_g'},
- muslim:{name:'قصائد مسلم الوائلي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UU3B0rKVU3XWMjug0yROw6GQ'},
- jannami:{name:'قصائد محمد الجنامي',description:'قائمة فيديوهات القناة الرسمية.',playlist:'UUDyoBTio1MI9fOrApobaRKg'}
+ basim:{name:'قصائد باسم الكربلائي',tracks:[
+  {title:'إن شاء الله',videoId:'GDsdpmzeLqw'},
+  {title:'إن شاء الله (مجلس حسيني)',videoId:'7mZ9k2D8fo4'},
+  {title:'قصة حزن',videoId:'YiK3BulNaWQ'}
+ ]},
+ jalil:{name:'قصائد ملا جليل الكربلائي',tracks:[
+  {title:'هذه أرض كربلا',videoId:'je26HFc2BbU'}
+ ]},
+ akraf:{name:'قصائد الشيخ حسين الأكرف',tracks:[
+  {title:'مو شهر',videoId:'drEK6s_V5kE'},
+  {title:'لِمْصابه بالغياره',videoId:'drEK6s_V5kE',start:63},
+  {title:'أسود لبسته ثوبي',videoId:'drEK6s_V5kE',start:145},
+  {title:'لو قامت القيامه',videoId:'drEK6s_V5kE',start:230}
+ ]},
+ mustafa:{name:'قصائد ملا مصطفى السوداني',tracks:[
+  {title:'عفتي علي',videoId:'ouh0jwxJPNQ'},
+  {title:'دكينة بابج فاطمة',videoId:'DTHj3q4Kp2M'},
+  {title:'سر حرف الباء',videoId:'igSkU-SG3QQ'},
+  {title:'أسد هاشم',videoId:'VgXJI693c5k'},
+  {title:'غرامي علي',videoId:'_6_Ut6xrMsI'},
+  {title:'قبس رباني',videoId:'1nqj0eWtqFs'},
+  {title:'ركضة حسين',videoId:'yKjSdW48-kE'},
+  {title:'ابن العم',videoId:'0aHajzdCxj0'},
+  {title:'المذبوح الأجمل',videoId:'RwsIuMzx-hg'}
+ ]},
+ muslim:{name:'قصائد مسلم الوائلي',tracks:[
+  {title:'هذا لطمنه كل سنة',videoId:'iHc08B2BuIk'}
+ ]},
+ jannami:{name:'قصائد محمد الجنامي',tracks:[
+  {title:'مجانينه',videoId:'IjRyYuj7FzE'}
+ ]}
 };
 const roadeedLibrary=document.querySelector('.roadeed-library');
 const roadeedSearch=roadeedLibrary?.querySelector('.roadeed-search');
@@ -1604,12 +1618,29 @@ roadeedSearch?.addEventListener('input',()=>{
 function playRoadeedTrack(library,source,index){
  const track=source.tracks?.[index];if(!track)return;
  const player=library.querySelector('[data-roadeed-player]');
- if(player){player.title=track.title;player.src='https://www.youtube-nocookie.com/embed/'+track.videoId+'?autoplay=1&playsinline=1&start='+track.start+'&rel=0';}
+ if(player){
+  const start=Number.isFinite(track.start)?'&start='+track.start:'';
+  player.title=track.title;
+  player.src='https://www.youtube-nocookie.com/embed/'+track.videoId+'?autoplay=1&playsinline=1&rel=0'+start;
+ }
  library.querySelectorAll('[data-roadeed-track]').forEach((item,i)=>{
   const active=i===index;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');
  });
  const note=library.querySelector('[data-roadeed-note]');
  if(note)note.textContent='يتم تشغيل: '+track.title+' — داخل AS WORLD.';
+}
+function renderRoadeedTracks(library,source){
+ const list=library.querySelector('[data-roadeed-tracks]');if(!list)return;
+ list.replaceChildren();
+ source.tracks.forEach((track,index)=>{
+  const item=document.createElement('button');
+  item.type='button';item.className='roadeed-track';
+  item.dataset.roadeedTrack='';item.dataset.trackIndex=String(index);
+  item.setAttribute('aria-pressed','false');
+  const label=document.createElement('span');label.textContent=track.title;
+  const meta=document.createElement('small');meta.textContent='اضغط للتشغيل المباشر';
+  label.append(meta);item.append(label);list.append(item);
+ });
 }
 document.addEventListener('click',event=>{
  const trackButton=event.target.closest('[data-roadeed-track]');
@@ -1617,37 +1648,29 @@ document.addEventListener('click',event=>{
   const library=trackButton.closest('.roadeed-library');
   const artist=library?.querySelector('[data-roadeed-artist].active');
   const source=artist&&roadeedSources[artist.dataset.roadeedArtist];
-  if(source?.tracks){playRoadeedTrack(library,source,Number(trackButton.dataset.trackIndex));}
+  if(source)playRoadeedTrack(library,source,Number(trackButton.dataset.trackIndex));
   return;
  }
  const button=event.target.closest('[data-roadeed-artist]');if(!button)return;
  const library=button.closest('.roadeed-library');if(!library)return;
  const source=roadeedSources[button.dataset.roadeedArtist];if(!source)return;
- library.querySelectorAll('[data-roadeed-artist]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false')});
+ library.querySelectorAll('[data-roadeed-artist]').forEach(item=>{
+  const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');
+ });
  const title=library.querySelector('[data-roadeed-title]');
  const description=library.querySelector('[data-roadeed-description]');
- const player=library.querySelector('[data-roadeed-player]');
- const note=library.querySelector('[data-roadeed-note]');
- const list=library.querySelector('[data-roadeed-tracks]');
  if(title)title.textContent=source.name;
- if(description)description.textContent=source.description;
- if(list){
-  list.replaceChildren();
-  if(source.tracks?.length){
-   source.tracks.forEach((track,index)=>{
-    const item=document.createElement('button');item.type='button';item.className='roadeed-track';item.dataset.roadeedTrack='';item.dataset.trackIndex=String(index);item.setAttribute('aria-pressed','false');
-    const label=document.createElement('span');label.textContent=track.title;
-    const meta=document.createElement('small');meta.textContent='تشغيل داخل الموقع';
-    label.append(meta);item.append(label);list.append(item);
-   });
-  }else{
-   const info=document.createElement('p');info.className='sports-center-note';info.textContent='قائمة القناة مضمّنة حالياً. فهرسة عناوين كل القصائد بشكل مستقل قيد الإكمال.';list.append(info);
-  }
- }
- if(source.tracks?.length){playRoadeedTrack(library,source,source.defaultTrack||0);}
- else if(player&&source.playlist){player.title=source.name;player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+source.playlist+'&autoplay=1';if(note)note.textContent='قائمة فيديوهات القناة الرسمية مضمّنة داخل AS WORLD.';}
+ if(description)description.textContent='اختَر أي قصيدة من القائمة أدناه، وسيبدأ تشغيلها في المشغّل أعلاه.';
+ renderRoadeedTracks(library,source);
+ playRoadeedTrack(library,source,0);
  library.querySelector('.roadeed-player-card')?.scrollIntoView({behavior:'smooth',block:'start'});
 });
+/* جهّز قائمة الرادود المحدد عند فتح القسم من دون تشغيل تلقائي */
+if(roadeedLibrary){
+ const initial=roadeedLibrary.querySelector('[data-roadeed-artist].active');
+ const source=initial&&roadeedSources[initial.dataset.roadeedArtist];
+ if(source)renderRoadeedTracks(roadeedLibrary,source);
+}
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
  aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0'},
