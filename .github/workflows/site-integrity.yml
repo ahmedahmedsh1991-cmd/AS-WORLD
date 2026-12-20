@@ -31,6 +31,8 @@ jobs:
         run: python3 scripts/test_category_navigation.py
       - name: Test global search in mobile browser
         run: python3 scripts/test_global_search.py
+      - name: Test per-item comments and likes wiring
+        run: python3 scripts/test_interaction_controls.py
       - name: Test sports data freshness warnings in mobile browser
         run: python3 scripts/test_sports_freshness.py
       - name: Test live TV player and channel switching in mobile browser
