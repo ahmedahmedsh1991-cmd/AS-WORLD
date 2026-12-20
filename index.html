@@ -752,9 +752,9 @@ body.category-screen-open{overflow:hidden}
 <h3>أضف تعليقاً</h3>
 <form id="visitorCommentForm">
 <label for="visitorDisplayName">الاسم الظاهر</label>
-<input id="visitorDisplayName" name="display_name" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="اكتب اسماً مختصراً">
+<input id="visitorDisplayName" name="display_name" maxlength="40" minlength="2" required autocomplete="nickname" aria-label="الاسم الظاهر" placeholder="اكتب اسماً مختصراً">
 <label for="visitorCommentBody" style="display:block;margin-top:10px">تعليقك</label>
-<textarea id="visitorCommentBody" name="body" rows="4" maxlength="800" minlength="3" required placeholder="اكتب تعليقك باحترام (حتى 800 حرف)"></textarea>
+<textarea id="visitorCommentBody" name="body" rows="4" maxlength="800" minlength="3" required aria-label="نص التعليق" placeholder="اكتب تعليقك باحترام (حتى 800 حرف)"></textarea>
 <button class="primary" type="submit" style="margin-top:10px">إرسال للمراجعة</button>
 <p id="visitorCommentStatus" class="search-feedback" role="status" aria-live="polite">التعليقات الجديدة تظهر بعد مراجعتها والموافقة عليها.</p>
 </form>
