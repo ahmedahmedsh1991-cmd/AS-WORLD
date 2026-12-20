@@ -837,6 +837,46 @@ const aswItemObserver=new MutationObserver(records=>{for(const record of records
 aswItemObserver.observe(document.body,{childList:true,subtree:true});
 aswAttachItemDiscussions();
 function aswThreadMarkup(type,key,label){return '<div class="toolbox asw-thread" data-thread-type="'+type+'" data-thread-key="'+key+'" style="margin-top:16px"><h3>💬 نقاش الزوار — '+label+'</h3><p class="search-feedback">شارك رأيك أو اقترح موضوعاً لهذا القسم.</p><div class="asw-thread-list"><p>جارٍ تحميل التعليقات…</p></div><form class="asw-thread-form"><input name="display_name" required minlength="2" maxlength="40" autocomplete="nickname" placeholder="اسمك الظاهر" aria-label="اسمك الظاهر"><textarea name="body" required minlength="3" maxlength="800" rows="3" placeholder="اكتب تعليقك أو اقتراحك…" aria-label="التعليق أو الاقتراح"></textarea><button class="primary" type="submit">نشر التعليق</button><p class="search-feedback" role="status" aria-live="polite"></p></form></div>'}
+/* دعم النماذج والأزرار بعد نسخ الأقسام إلى نافذة العرض؛ النسخ لا يحتفظ بمستمعات الأحداث. */
+document.addEventListener('submit',async event=>{
+ const form=event.target;
+ if(!form.matches('#categoryScreen .asw-thread-form,#categoryScreen .asw-suggestion-box form'))return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const thread=form.closest('.asw-thread'),suggestion=form.closest('.asw-suggestion-box');
+ const status=form.querySelector('[role="status"]'),button=form.querySelector('button[type="submit"]');
+ const fd=new FormData(form),name=String(fd.get('display_name')||'').trim(),body=String(fd.get('body')||'').trim();
+ if(name.length<2||name.length>40||body.length<3||body.length>800){if(status)status.textContent='تحقق من الاسم والتعليق قبل الإرسال.';return}
+ button.disabled=true;if(status)status.textContent='جارٍ الإرسال…';
+ try{
+  const payload={display_name:name,body,status:'approved'};
+  if(thread){payload.subject_type=thread.dataset.threadType;payload.subject_key=thread.dataset.threadKey}
+  else{payload.subject_type='suggestion';payload.subject_key='site-improvements'}
+  const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify(payload)});
+  if(!response.ok){const detail=await response.text();throw new Error(detail||'تعذر الإرسال')}
+  form.reset();if(status)status.textContent='تم إرسال تعليقك بنجاح.';
+  if(thread){const list=thread.querySelector('.asw-thread-list');if(list)list.textContent='تم النشر. جارٍ تحديث التعليقات…';const q=new URLSearchParams({select:'id,display_name,body,created_at',status:'eq.approved',subject_type:'eq.'+payload.subject_type,subject_key:'eq.'+payload.subject_key,order:'created_at.desc',limit:'30'});const rr=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments?'+q,{headers:aswHeaders()});if(rr.ok){const rows=await rr.json();list.innerHTML=rows.length?rows.map(x=>'<article class="card" style="min-height:0;margin:8px 0;padding:12px"><strong>'+aswEscape(x.display_name)+'</strong><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+aswEscape(x.body)+'</p><small>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</small></article>').join(''):'<p>لا توجد تعليقات بعد.</p>'}}
+ }catch(error){if(status)status.textContent='تعذر الإرسال: '+(error.message||'تحقق من الاتصال وحاول مجدداً')}
+ finally{button.disabled=false}
+},true);
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('#categoryScreen .asw-subject-like');if(!button)return;
+ event.preventDefault();event.stopImmediatePropagation();if(button.dataset.busy==='1')return;
+ button.dataset.busy='1';button.disabled=true;
+ const card=button.closest('.sports-match,.breaking-item,.news-item'),thread=card?.querySelector('.asw-thread'),type=thread?.dataset.threadType,key=thread?.dataset.threadKey;
+ const note=button.parentElement.querySelector('.asw-like-status'),count=button.querySelector('.asw-like-count');
+ try{
+  if(!type||!key)throw new Error('تعذر تحديد المحتوى');
+  const token=aswVisitorToken(),base=ASW_SUPABASE_URL+'/rest/v1/site_subject_likes';
+  const q=new URLSearchParams({select:'id,visitor_token',subject_type:'eq.'+type,subject_key:'eq.'+key});
+  const before=await fetch(base+'?'+q,{headers:aswHeaders()});if(!before.ok)throw new Error('تعذر قراءة الإعجابات');
+  const rows=await before.json();
+  if(rows.some(x=>x.visitor_token===token)){if(note)note.textContent='سبق أن أعجبت بهذا المحتوى.';if(count)count.textContent=String(rows.length);button.disabled=true;return}
+  const added=await fetch(base,{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({subject_type:type,subject_key:key,visitor_token:token})});
+  if(!added.ok&&added.status!==409)throw new Error('تعذر حفظ الإعجاب');
+  if(count)count.textContent=String(rows.length+(added.ok?1:0));button.textContent='♥ أعجبك '+(rows.length+(added.ok?1:0));if(note)note.textContent='شكراً لتفاعلك';
+ }catch(error){if(note)note.textContent=error.message||'تعذر تسجيل الإعجاب';button.disabled=false}
+ finally{button.dataset.busy='0'}
+},true);
 function aswInitThread(box){
  const type=box.dataset.threadType,key=box.dataset.threadKey,list=box.querySelector('.asw-thread-list'),form=box.querySelector('form'),status=form.querySelector('[role="status"]');
  async function refresh(){try{const q=new URLSearchParams({select:'id,display_name,body,created_at',status:'eq.approved',subject_type:'eq.'+type,subject_key:'eq.'+key,order:'created_at.desc',limit:'30'});const r=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments?'+q,{headers:aswHeaders()});if(!r.ok)throw Error();const rows=await r.json();list.innerHTML=rows.length?rows.map(x=>'<article class="card" style="min-height:0;margin:8px 0;padding:12px"><strong>'+aswEscape(x.display_name)+'</strong><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+aswEscape(x.body)+'</p><small>'+new Date(x.created_at).toLocaleString('ar-IQ')+'</small></article>').join(''):'<p>لا توجد تعليقات بعد. كن أول من يشارك.</p>'}catch(e){list.textContent='تعذر تحميل النقاش حالياً.'}}
