@@ -35,3 +35,5 @@ jobs:
         run: python3 scripts/test_sports_freshness.py
       - name: Test live TV player and channel switching in mobile browser
         run: python3 scripts/test_tv_player.py
+      - name: Test Baghdad and UTC clocks in mobile browser
+        run: python3 scripts/test_hero_clock.py
