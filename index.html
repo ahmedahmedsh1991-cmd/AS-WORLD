@@ -430,8 +430,6 @@ body.category-screen-open{overflow:hidden}
 /* AS WORLD home polish — responsive hero, clearer hierarchy and accessible focus */
 .hero{position:relative;isolation:isolate;gap:clamp(20px,4vw,42px);padding-top:clamp(38px,6vw,70px);padding-bottom:clamp(30px,5vw,52px)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:10% -3% 0 28%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(77,163,255,.12),transparent 68%);filter:blur(12px)}
-.hero-heading-row{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.hero-heading-copy{min-width:0}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border:1px solid rgba(214,182,109,.32);border-radius:999px;background:rgba(214,182,109,.07)}
 .hero h1{letter-spacing:-1.1px;text-wrap:balance}
 .hero>div:first-child>p{font-size:clamp(14px,1.5vw,16px);line-height:1.95}
@@ -440,9 +438,6 @@ body.category-screen-open{overflow:hidden}
 .hero .search button{min-height:42px;font-weight:700}
 .hero-box{position:relative;overflow:hidden;border-color:rgba(214,182,109,.34);box-shadow:0 24px 65px rgba(0,0,0,.25)}
 .hero-box:after{content:"AS WORLD";display:block;margin-top:24px;padding-top:13px;border-top:1px solid rgba(200,212,226,.15);color:rgba(214,182,109,.7);font-size:11px;letter-spacing:3px}
-.mini-clock{flex:0 0 auto;min-width:156px;padding:12px 15px;border:1px solid rgba(214,182,109,.38);border-radius:15px;background:linear-gradient(145deg,rgba(19,48,76,.96),rgba(8,24,42,.96));box-shadow:0 12px 30px rgba(0,0,0,.18);text-align:center}
-.mini-clock-time{color:var(--gold);font-size:clamp(13px,1.7vw,17px);font-weight:800;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mini-clock-date{margin-top:3px;color:var(--muted);font-size:11px}
 #sections{padding-top:34px}
 #sections>.section-head{margin-bottom:20px}
 #sections>.section-head h2{position:relative;padding-bottom:9px}
@@ -454,17 +449,10 @@ body.category-screen-open{overflow:hidden}
 #cards.grid>.card a{font-weight:700}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:760px){
- .hero{gap:18px;padding-top:30px}
- .hero-heading-row{align-items:flex-start;flex-wrap:wrap}
- .mini-clock{min-width:0;padding:9px 12px}
- .hero h1{font-size:clamp(32px,9vw,46px)}
+ .hero{gap:18px;padding-top:30px} .hero h1{font-size:clamp(32px,9vw,46px)}
  .hero .search{min-height:54px}
 }
-@media(max-width:430px){
- .hero-heading-row{gap:12px}
- .mini-clock{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right}
- .mini-clock-date{margin:0}
- #cards.grid>.card{column-gap:11px}
+@media(max-width:430px){ #cards.grid>.card{column-gap:11px}
 }
 @media(prefers-reduced-motion:reduce){
  .hero .search,#cards.grid>.card,.world-portal{transition:none}
