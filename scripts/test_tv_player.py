@@ -38,7 +38,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             button.click()
             src=player.get_attribute("src") or ""
             if expected not in src: raise AssertionError(key+" player did not switch: "+src)
-            for param in ("autoplay=1","mute=1","playsinline=1"):
+            for param in ("autoplay=1","mute=0","controls=1","playsinline=1"):
                 if param not in src: raise AssertionError(key+" missing "+param)
             if "active" not in (button.get_attribute("class") or ""):
                 raise AssertionError(key+" was not marked active")
