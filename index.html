@@ -358,6 +358,33 @@ body.category-screen-open{overflow:hidden}
 @media(max-width:560px){.global-search-results{padding:10px}.global-search-result{padding:11px}}
 
 .asw-thread{width:100%;box-sizing:border-box}.asw-thread input,.asw-thread textarea,.asw-suggestion-box input,.asw-suggestion-box textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:9px 0;padding:12px 14px;border:1px solid rgba(140,180,215,.38);border-radius:10px;background:#091b2e;color:#fff;font:inherit;font-size:15px;direction:rtl}.asw-thread input::placeholder,.asw-thread textarea::placeholder,.asw-suggestion-box input::placeholder,.asw-suggestion-box textarea::placeholder{color:#aab9c9}.asw-thread textarea,.asw-suggestion-box textarea{min-height:100px;resize:vertical}.asw-thread-form button{max-width:100%}.asw-item-interaction{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.asw-item-interaction .asw-like-status{color:#d8c58f}
+/* لمسات إضافية لمكتبة الرواديد وتجربة الهاتف */
+.roadeed-library{min-width:0}
+.roadeed-player-card{padding:clamp(14px,3vw,22px);border-color:rgba(214,182,109,.38);background:linear-gradient(155deg,#112b46,#091a2d)}
+.roadeed-player-card .section-head{margin-bottom:13px}
+.roadeed-player-card [data-roadeed-title]{color:#f5dfad}
+.roadeed-player-card .tv-player-wrap{overflow:hidden;border:1px solid rgba(214,182,109,.3);border-radius:15px;background:#020811;box-shadow:0 12px 28px rgba(0,0,0,.24)}
+.roadeed-player-card [data-roadeed-player]{display:block;width:100%;aspect-ratio:16/9;border:0}
+.roadeed-player-card .roadeed-search{display:block;width:100%;min-width:0;min-height:47px;margin:12px 0 8px;padding:11px 14px;border:1px solid #355675;border-radius:12px;background:#07182a;color:#f3f7fc;font:inherit;font-size:15px;outline:none}
+.roadeed-player-card .roadeed-search:focus,.roadeed-library>.roadeed-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,182,109,.13)}
+.roadeed-player-card [data-roadeed-track-count]{display:inline-flex;align-items:center;min-height:28px;margin:3px 0 0;padding:4px 10px;border:1px solid rgba(214,182,109,.25);border-radius:999px;background:rgba(214,182,109,.08);color:#e8d39f;font-size:12px}
+.roadeed-track{min-height:62px;transition:border-color .18s,background .18s,transform .18s}
+.roadeed-track:hover{border-color:#6e9fc9;background:#112d49}
+.roadeed-track:focus-visible,.roadeed-artist:focus-visible,.roadeed-youtube-fallback:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.roadeed-track.active:before{content:"✓";background:rgba(214,182,109,.22);color:#f3d58d}
+.roadeed-track[hidden]{display:none!important}
+.roadeed-library>.roadeed-search{display:block;width:100%;min-height:47px;margin:10px 0 14px;padding:11px 14px;border:1px solid #355675;border-radius:12px;background:#07182a;color:#f3f7fc;font:inherit;font-size:15px}
+.roadeed-artist{min-width:0;min-height:125px}
+.roadeed-artist .ico{flex:0 0 auto}
+@media(max-width:560px){
+ .roadeed-player-card{padding:13px;border-radius:15px}
+ .roadeed-player-card .section-head h3{font-size:18px}
+ .roadeed-track{padding:11px 10px;gap:9px}
+ .roadeed-track:before{flex-basis:32px;width:32px;height:32px}
+ .roadeed-youtube-fallback{display:flex;width:100%;min-height:45px;margin:8px 0 12px}
+ .roadeed-artist{min-height:104px}
+}
+@media(prefers-reduced-motion:reduce){.roadeed-track{transition:none}}
 </style>
 </head>
 <body>
