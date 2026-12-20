@@ -89,6 +89,12 @@ footer{border-top:1px solid #ffffff18;margin-top:35px;padding:25px 0;color:var(-
 .category-screen-title{margin:0;font-size:23px;font-weight:800;text-align:right}
 .category-screen-count{grid-column:1/-1;margin:0;color:#b9c8d8;font-size:12px}
 .category-screen-content{max-width:760px;margin:0 auto}
+.category-top-button{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:5;display:none;border:1px solid rgba(214,182,109,.7);border-radius:999px;background:#173653;color:#fff;padding:11px 15px;font:inherit;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+.category-top-button.visible{display:block}
+.category-screen-content .category-search input{width:100%;min-height:48px;box-sizing:border-box;font:inherit;font-size:16px}
+.category-screen-content .category-search{position:sticky;top:76px;z-index:1;padding:10px 0;background:linear-gradient(180deg,#0a1b2e 75%,rgba(10,27,46,.92));}
+@media(max-width:560px){.category-screen{padding-left:12px;padding-right:12px}.category-screen-title{font-size:20px}.category-screen-count{font-size:12px}.category-top-button{right:12px}}
+
 .category-screen-content .grid{display:grid;grid-template-columns:1fr;gap:13px}
 .category-screen-content .card{width:100%}
 body.category-screen-open{overflow:hidden}
@@ -1112,7 +1118,11 @@ function openCategory(targetId,customTitle,portalMode=false){
  }
  setupClonedTools(copy);
  aswBindClonedInteractions(copy);
- screen.append(bar,body);screen.classList.add('visible');document.body.classList.add('category-screen-open');document.querySelectorAll('header,main,footer').forEach(el=>{el.inert=true});back.focus({preventScroll:true});loadDailyBrief(screen);
+ screen.append(bar,body);
+ const topButton=document.createElement('button');topButton.type='button';topButton.className='category-top-button';topButton.textContent='↑ إلى الأعلى';topButton.setAttribute('aria-label','العودة إلى أعلى القسم');topButton.addEventListener('click',()=>screen.scrollTo({top:0,behavior:'smooth'}));screen.append(topButton);
+ screen.onscroll=()=>topButton.classList.toggle('visible',screen.scrollTop>420);
+ screen.scrollTop=0;
+ screen.classList.add('visible');document.body.classList.add('category-screen-open');document.querySelectorAll('header,main,footer').forEach(el=>{el.inert=true});back.focus({preventScroll:true});loadDailyBrief(screen);
  history.pushState({asWorldCategory:targetId},'', '#section-'+targetId);
 }
 function setupClonedTools(root){
