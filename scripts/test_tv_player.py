@@ -30,7 +30,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             ("skynews","UCIJXOvggjKtCagMfxvcCzAA"),
             ("iraqia","UC5h9SokuzgNiebEOzU2BHoA"),
             ("sharqiya","UC4wI0bNpRBauwbKgRaQyTVQ"),
-            ("sharqiyaNews","UC4wI0bNpRBauwbKgRaQyTVQ"),
+            ("sharqiyaNews","nbEfhchCKdU"),
         ]
         player=directory.locator('[data-clone-id="tvPlayer"]')
         for key, expected in cases:
