@@ -861,7 +861,7 @@ document.addEventListener('submit',async event=>{
 document.addEventListener('click',async event=>{
  const oldLike=event.target.closest('#categoryScreen .asw-like');
  if(oldLike){event.preventDefault();event.stopImmediatePropagation();if(oldLike.dataset.busy==='1')return;oldLike.dataset.busy='1';oldLike.disabled=true;try{const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comment_likes',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({comment_id:oldLike.dataset.commentId,visitor_token:aswVisitorToken()})});if(!response.ok&&response.status!==409)throw new Error('تعذر حفظ الإعجاب');if(response.status===409)oldLike.title='سبق تسجيل إعجابك بهذا التعليق';else{const count=oldLike.querySelector('span');if(count)count.textContent=String(Number(count.textContent||0)+1)}}catch(error){oldLike.title=error.message||'تعذر تسجيل الإعجاب'}finally{oldLike.dataset.busy='0';oldLike.disabled=false}return}
- const button=event.target.closest('#categoryScreen .asw-subject-like');if(!button)return;
+ const button=event.target.closest('.asw-subject-like');if(!button)return;
  event.preventDefault();event.stopImmediatePropagation();if(button.dataset.busy==='1')return;
  button.dataset.busy='1';button.disabled=true;
  const card=button.closest('.sports-match,.breaking-item,.news-item'),thread=card?.querySelector('.asw-thread'),type=thread?.dataset.threadType,key=thread?.dataset.threadKey;
