@@ -44,6 +44,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
                 raise AssertionError(key+" was not marked active")
             if button.get_attribute("aria-pressed") != "true":
                 raise AssertionError(key+" was not announced as selected")
+        columns=directory.locator(".tv-channel-list").evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length")
+        if columns < 2: raise AssertionError("TV remote should show two channel columns on mobile")
         if player.evaluate("el => el.getBoundingClientRect().top") >= directory.locator('[data-tv="aljazeera"]').evaluate("el => el.getBoundingClientRect().top"):
             raise AssertionError("TV player must appear above the channel buttons")
         if directory.locator(".tv-open, .tv-channel-list a").count():
