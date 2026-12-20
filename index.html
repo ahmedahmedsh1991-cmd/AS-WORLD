@@ -345,7 +345,6 @@ body.category-screen-open{overflow:hidden}
  <div class="hero-heading-copy"><div class="eyebrow">بوابتك الرقمية العربية</div><h1>اكتشف العالم،<br><span>من مكان واحد.</span></h1></div>
  <div class="mini-clock" id="heroClock" role="group" aria-label="الوقت والتاريخ">
   <div class="mini-clock-time" id="heroClockTime">Baghdad --:-- --</div>
-  <div class="mini-clock-time" id="worldClockTime">UTC --:-- --</div>
   <div class="mini-clock-date" id="heroClockDate">Loading date…</div>
  </div>
 </div>
@@ -749,8 +748,9 @@ body.category-screen-open{overflow:hidden}
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else closeMenu()}})}
 
-function updateHeroClock(){const baghdad=document.getElementById('heroClockTime'),world=document.getElementById('worldClockTime'),date=document.getElementById('heroClockDate');if(!baghdad||!world||!date)return;const now=new Date(),format={hour:'2-digit',minute:'2-digit',hour12:true};baghdad.textContent='Baghdad '+new Intl.DateTimeFormat('en-US',{...format,timeZone:'Asia/Baghdad'}).format(now);world.textContent='UTC '+new Intl.DateTimeFormat('en-US',{...format,timeZone:'UTC'}).format(now);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(now)}
-updateHeroClock();setInterval(updateHeroClock,15000);
+let heroClockZone='local';
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'Baghdad ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(now)}
+updateHeroClock();setInterval(()=>{heroClockZone=heroClockZone==='local'?'world':'local';updateHeroClock()},5000);
 
 /* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
 function updateNewYearCountdown(){
