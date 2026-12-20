@@ -333,6 +333,7 @@ body.category-screen-open{overflow:hidden}
 .global-search-empty{margin:8px 0;color:var(--muted);font-size:13px}
 @media(max-width:560px){.global-search-results{padding:10px}.global-search-result{padding:11px}}
 
+.asw-thread{width:100%;box-sizing:border-box}.asw-thread input,.asw-thread textarea,.asw-suggestion-box input,.asw-suggestion-box textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:9px 0;padding:12px 14px;border:1px solid rgba(140,180,215,.38);border-radius:10px;background:#091b2e;color:#fff;font:inherit;font-size:15px;direction:rtl}.asw-thread input::placeholder,.asw-thread textarea::placeholder,.asw-suggestion-box input::placeholder,.asw-suggestion-box textarea::placeholder{color:#aab9c9}.asw-thread textarea,.asw-suggestion-box textarea{min-height:100px;resize:vertical}.asw-thread-form button{max-width:100%}.asw-item-interaction{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.asw-item-interaction .asw-like-status{color:#d8c58f}
 </style>
 </head>
 <body>
@@ -1301,7 +1302,8 @@ async function loadBreakingNews(panel){
   const categorizedItems=items.map(item=>({...item,category:inferNewsCategory(item)}));
   const isIraqBreaking=item=>item.region==='iraq'||(!item.region&&(/وكالة الأنباء العراقية|السومرية|شفق نيوز|روداو/.test(item.source||'')||/العراق|بغداد|البصرة|أربيل|اربيل|كردستان|النجف|كربلاء|الموصل|الأنبار|نينوى|كركوك|ذي قار|واسط|السليمانية|دهوك|الرمادي|الحلة|الناصرية|الديوانية/.test(item.title||'')));
   const regionalItems=selectedDailyBriefPortal==='iraq'?categorizedItems.filter(isIraqBreaking):selectedDailyBriefPortal==='world'?categorizedItems.filter(item=>!isIraqBreaking(item)):categorizedItems;
-  const filteredItems=selectedBreakingCategory==='الكل'?regionalItems:regionalItems.filter(item=>item.category===selectedBreakingCategory);
+  const dedupedRegionalItems=[...new Map(regionalItems.map(item=>{const raw=String(item.url||'').trim();const identity=raw?raw.replace(/[?#].*$/,'').toLowerCase():String(item.title||'').trim().toLocaleLowerCase('ar');return [identity,item]})).values()];
+  const filteredItems=selectedBreakingCategory==='الكل'?dedupedRegionalItems:dedupedRegionalItems.filter(item=>item.category===selectedBreakingCategory);
   const urgent=filteredItems.filter(item=>item.urgent).slice(0,6);
   const regular=filteredItems.filter(item=>!item.urgent).slice(0,12);
   function addHeading(label){
