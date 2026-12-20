@@ -608,7 +608,9 @@ body.category-screen-open{overflow:hidden}
    <div class="section-head"><div><h3 data-roadeed-title>قصائد باسم الكربلائي</h3><p data-roadeed-description>قائمة إصدارات القناة الرسمية. اختر الفيديو من القائمة داخل المشغّل.</p></div></div>
    <div class="tv-player-wrap"><iframe data-roadeed-player title="قصائد باسم الكربلائي" src="https://www.youtube-nocookie.com/embed/GDsdpmzeLqw?playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
    <p class="sports-center-note" data-roadeed-note aria-live="polite">اختَر عنوان القصيدة من القائمة أدناه لتشغيلها مباشرة داخل AS WORLD.</p>
-   <div class="roadeed-track-list" data-roadeed-tracks aria-label="قائمة القصائد" aria-live="polite"></div>
+   <input class="roadeed-search roadeed-track-search" type="search" placeholder="ابحث داخل قصائد الرادود الحالي…" aria-label="ابحث عن قصيدة" aria-controls="roadeed-track-list">
+   <p class="sports-center-note" data-roadeed-track-count aria-live="polite">عدد القصائد: 0</p>
+   <div class="roadeed-track-list" id="roadeed-track-list" data-roadeed-tracks aria-label="قائمة القصائد" aria-live="polite"></div>
   </div>
   <h3 class="roadeed-choose-heading">اختَر الرادود لتصفح قصائده</h3>
   <input class="roadeed-search" type="search" placeholder="ابحث عن اسم الرادود…" aria-label="ابحث عن اسم الرادود" aria-controls="roadeed-artists-list">
@@ -1654,6 +1656,18 @@ roadeedSearch?.addEventListener('input',()=>{
  const empty=roadeedLibrary.querySelector('[data-roadeed-empty]');
  if(empty)empty.hidden=visible!==0;
 });
+const roadeedTrackSearch=roadeedLibrary?.querySelector('.roadeed-track-search');
+roadeedTrackSearch?.addEventListener('input',()=>{
+ const q=roadeedTrackSearch.value.trim().toLocaleLowerCase('ar');
+ const items=[...roadeedLibrary.querySelectorAll('[data-roadeed-track]')];
+ let visible=0;
+ items.forEach(item=>{
+  const match=item.textContent.toLocaleLowerCase('ar').includes(q);
+  item.hidden=!match;if(match)visible++;
+ });
+ const count=roadeedLibrary.querySelector('[data-roadeed-track-count]');
+ if(count)count.textContent='النتائج: '+visible+' من '+items.length+' قصيدة';
+});
 function playRoadeedTrack(library,source,index){
  const track=source.tracks?.[index];if(!track)return;
  const player=library.querySelector('[data-roadeed-player]');
@@ -1671,6 +1685,10 @@ function playRoadeedTrack(library,source,index){
 function renderRoadeedTracks(library,source){
  const list=library.querySelector('[data-roadeed-tracks]');if(!list)return;
  list.replaceChildren();
+ const search=library.querySelector('.roadeed-track-search');
+ if(search)search.value='';
+ const count=library.querySelector('[data-roadeed-track-count]');
+ if(count)count.textContent='عدد القصائد: '+source.tracks.length;
  source.tracks.forEach((track,index)=>{
   const item=document.createElement('button');
   item.type='button';item.className='roadeed-track';
