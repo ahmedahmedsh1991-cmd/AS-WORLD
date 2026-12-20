@@ -29,6 +29,9 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             screen=page.locator("#categoryScreen")
             screen.wait_for(state="visible", timeout=4000)
             title=screen.locator(".category-screen-title")
+            top_button=screen.get_by_role("button", name="العودة إلى أعلى القسم")
+            if top_button.count() != 1:
+                raise AssertionError(f"Category {key} is missing the mobile back-to-top control")
             if not title.inner_text().strip():
                 raise AssertionError(f"Category {key} opened without a title")
             screen.get_by_role("button", name="← رجوع إلى الأقسام").click()
