@@ -822,7 +822,7 @@ async function aswAttachItemDiscussions(root=document){
   const title=card.querySelector('h3')?.textContent||card.querySelector('.sports-match-top span')?.textContent||'هذا المحتوى';
   const box=document.createElement('div');box.className='asw-item-interaction';box.style.cssText='margin-top:12px;padding-top:10px;border-top:1px solid rgba(160,190,220,.2)';
   box.innerHTML='<button type="button" class="asw-subject-like" style="border:1px solid #b99a5a;border-radius:20px;padding:7px 13px;background:#142b43;color:#fff;cursor:pointer">♡ إعجاب <span class="asw-like-count">0</span></button><span class="asw-like-status" role="status" style="margin-inline-start:9px;font-size:12px"></span>';
-  const thread=document.createElement('div');thread.innerHTML=aswThreadMarkup(type,key,title.slice(0,90));
+  const thread=document.createElement('div');thread.innerHTML=aswThreadMarkup(type,key,aswEscape(title.slice(0,90)));
   card.append(box,thread.firstElementChild);card.dataset.aswDiscussionReady='1';
   const like=box.querySelector('button'),count=box.querySelector('.asw-like-count'),note=box.querySelector('.asw-like-status'),token=aswVisitorToken();
   const base=ASW_SUPABASE_URL+'/rest/v1/site_subject_likes';
