@@ -38,6 +38,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             status=200, content_type="application/json", body=json.dumps(FIXTURE)
         ))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
+        # AS STORE lives inside a collapsible section; open its ancestor before testing controls.
+        page.locator("#as-store").evaluate("(e) => { const d = e.closest('details'); if (d) d.open = true; }")
         dynamic = page.locator("#asStoreGrid .as-store-download-card")
         dynamic.wait_for(state="attached", timeout=7000)
         if "AS Test Game" not in dynamic.inner_text():
