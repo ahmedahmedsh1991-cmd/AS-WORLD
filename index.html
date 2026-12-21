@@ -943,6 +943,28 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 .as-store-detail-category{color:var(--gold)!important;font-size:12px!important}
 .as-store-detail-link{display:block;margin-top:16px;padding:12px 15px;border-radius:11px;background:linear-gradient(135deg,#318ce5,#1764b1);color:#fff;text-align:center;font-weight:700}
 body.as-store-detail-open{overflow:hidden}
+
+/* Technology hub: clear priority, compact navigation, separated libraries */
+.tech-hub-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0 26px}
+.tech-hub-shortcuts a{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:15px;border:1px solid rgba(214,182,109,.32);border-radius:15px;background:linear-gradient(145deg,#142f4b,#0a1b30);transition:border-color .2s,transform .2s}
+.tech-hub-shortcuts a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tech-hub-shortcuts a>span{font-size:24px}.tech-hub-shortcuts b{font-size:14px;color:var(--text)}.tech-hub-shortcuts small{font-size:11px;color:var(--muted);line-height:1.6}
+#tech-hub .app-library{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(12,31,51,.55)}
+#tech-hub .app-library>.section-head h3{margin:0;font-size:21px}
+#tech-hub .as-store{margin:24px 0}
+.tech-resources-fold{margin:24px 0;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#102640,#091a2d);overflow:hidden}
+.tech-resources-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;cursor:pointer;list-style:none}
+.tech-resources-fold>summary::-webkit-details-marker{display:none}
+.tech-resources-fold>summary b,.tech-resources-fold>summary small{display:block}
+.tech-resources-fold>summary b{font-size:17px;color:var(--text)}
+.tech-resources-fold>summary small{margin-top:4px;color:var(--muted);font-size:12px}
+.tech-resources-plus{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#1b4167;color:var(--gold);font-size:21px}
+.tech-resources-fold[open] .tech-resources-plus{transform:rotate(45deg)}
+.tech-resources-content{padding:0 15px 16px}
+.tech-resources-content .tech-directory-tools{padding:14px;border:1px solid rgba(150,190,225,.16);border-radius:14px;background:#091a2d}
+.tech-resources-content #techDirectoryGrid{margin-top:14px}
+.tech-resources-content #techDirectoryGrid .card{min-height:0}
+@media(max-width:560px){.tech-hub-shortcuts{grid-template-columns:1fr;gap:9px}.tech-hub-shortcuts a{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px}.tech-hub-shortcuts a>span{grid-row:1/3;font-size:25px}.tech-hub-shortcuts b{align-self:end}.tech-hub-shortcuts small{align-self:start}#tech-hub .app-library{padding:13px}.tech-resources-content{padding:0 10px 12px}}
 </style>
 </head>
 <body>
@@ -1362,23 +1384,13 @@ body.as-store-detail-open{overflow:hidden}
 <article class="card"><div class="ico">🚘</div><span class="tag">دليل السيارات</span><h3>معلومات السيارات</h3><p>ابحث عن مواصفات ومراجعات السيارات.</p><a href="https://www.edmunds.com/" target="_blank" rel="noopener noreferrer">استكشف السيارات ←</a></article>
 <article class="card"><div class="ico">🛡️</div><span class="tag">السلامة المرورية</span><h3>سلامة المركبات</h3><p>معلومات سلامة المركبات والاستدعاءات من جهة رسمية.</p><a href="https://www.nhtsa.gov/" target="_blank" rel="noopener noreferrer">مصدر السلامة ←</a></article></div></section>
 <section id="tech-hub"><div class="section-head"><div><h2>التكنولوجيا والإنترنت</h2><p>مركز التطبيقات والألعاب والبرمجة وأدوات المطورين، إلى جانب أخبار التقنية والأمان الرقمي.</p></div></div>
-<div class="tech-directory-tools"><label for="techDirectorySearch">ابحث عن تطبيق أو برنامج أو أداة</label><input id="techDirectorySearch" type="search" inputmode="search" aria-label="ابحث عن تطبيق أو برنامج أو أداة" placeholder="مثال: ألعاب، برمجة، إنترنت…" autocomplete="off"><div class="tech-filter-row" role="group" aria-label="تصنيفات مركز التكنولوجيا"><button type="button" class="tech-filter active" data-tech-filter="all" aria-pressed="true">الكل</button><button type="button" class="tech-filter" data-tech-filter="apps" aria-pressed="false">التطبيقات</button><button type="button" class="tech-filter" data-tech-filter="games" aria-pressed="false">الألعاب</button><button type="button" class="tech-filter" data-tech-filter="coding" aria-pressed="false">البرمجة</button><button type="button" class="tech-filter" data-tech-filter="security" aria-pressed="false">الأمان</button><button type="button" class="tech-filter" data-tech-filter="internet" aria-pressed="false">الإنترنت</button></div><p id="techDirectoryStatus" class="tech-directory-status" aria-live="polite">تصفح المصادر والأدوات المتاحة.</p></div><div class="grid" id="techDirectoryGrid">
 
-
-
-<article class="card" data-tech-group="apps"><div class="ico">📱</div><span class="tag">تطبيقات أندرويد مفتوحة المصدر</span><h3>F-Droid</h3><p>كتالوج تطبيقات أندرويد مفتوحة المصدر، مع معلومات عن المصدر والتحديثات والتراخيص.</p><a href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">استكشف التطبيقات ←</a></article>
-<article class="card" data-tech-group="coding"><div class="ico">🧩</div><span class="tag">برامج ومشاريع المطورين</span><h3>GitHub Releases</h3><p>صفحات الإصدارات الرسمية للمشاريع مفتوحة المصدر؛ تحقق من اسم المطور والتوقيع ومتطلبات النظام قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن المشاريع ←</a></article>
-<article class="card" data-tech-group="games"><div class="ico">🎮</div><span class="tag">ألعاب الكمبيوتر</span><h3>Steam</h3><p>منصة ألعاب للكمبيوتر تعرض الألعاب المجانية والمدفوعة وصفحات المطورين الرسمية.</p><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">زيارة متجر Steam ←</a></article>
-<article class="card" data-tech-group="coding"><div class="ico">🧑‍💻</div><span class="tag">تعلم التقنية</span><h3>Google for Developers</h3><p>وثائق ودروس وأدوات للمطورين للتعرف على تقنيات الويب والتطبيقات.</p><a href="https://developers.google.com/" target="_blank" rel="noopener noreferrer">افتح Google Developers ←</a></article>
-<article class="card" data-tech-group="internet"><div class="ico">🌐</div><span class="tag">معايير الويب</span><h3>W3C</h3><p>تعرف على المعايير والمواصفات المفتوحة التي تساعد على جعل تقنيات الويب متوافقة للجميع.</p><a href="https://www.w3.org/standards/" target="_blank" rel="noopener noreferrer">استكشف معايير الويب ←</a></article>
-<article class="card" data-tech-group="security"><div class="ico">🔐</div><span class="tag">الأمان الرقمي</span><h3>Cybersecurity CISA</h3><p>إرشادات توعوية لحماية الحسابات والأجهزة والتعامل الآمن مع الإنترنت.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">تعرف على الأمان الرقمي ←</a></article>
-<article class="card" data-tech-group="internet"><div class="ico">☁️</div><span class="tag">شبكات الإنترنت</span><h3>Cloudflare Learning</h3><p>شروحات مبسطة عن الإنترنت والشبكات وDNS وأساسيات الحماية.</p><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">استكشف مكتبة التعلم ←</a></article>
-
-<article class="card" data-tech-group="apps"><div class="ico">▶️</div><span class="tag">متجر تطبيقات أندرويد</span><h3>Google Play</h3><p>المتجر الرسمي لتصفح تطبيقات وألعاب أندرويد، مع معلومات المطور والتقييمات والتحديثات.</p><a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">افتح متجر Google Play ←</a></article>
-<article class="card" data-tech-group="coding"><div class="ico">🤖</div><span class="tag">تطوير تطبيقات أندرويد</span><h3>Android Developers</h3><p>الموقع الرسمي لأدوات تطوير أندرويد والوثائق التعليمية وواجهات البرمجة وإرشادات النشر.</p><a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">افتح Android Developers ←</a></article>
-<article class="card" data-tech-group="coding"><div class="ico">🦊</div><span class="tag">تعلم تطوير الويب</span><h3>MDN Web Docs</h3><p>مرجع تعليمي لتعلم HTML وCSS وJavaScript وفهم تقنيات الويب من أساسياتها.</p><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener noreferrer">ابدأ التعلم من MDN ←</a></article>
-</div>ملاحظة: روابط التحميل تفتح المصادر الرسمية أو مستودعات المشاريع المعروفة. تحقق من المطور والصلاحيات والتقييمات قبل تثبيت أي تطبيق، وقد تختلف الخدمات حسب بلدك.</div>
-<section class="app-library" id="app-library">
+<nav class="tech-hub-shortcuts" aria-label="التنقل داخل مركز التكنولوجيا">
+ <a href="#app-library"><span>📱</span><b>التطبيقات الشائعة</b><small>تطبيقات الهاتف الأساسية</small></a>
+ <a href="#as-store"><span>🛍️</span><b>AS STORE</b><small>ألعاب وبرامج ومصادر رسمية</small></a>
+ <a href="#tech-resources"><span>🧭</span><b>مصادر التقنية</b><small>البرمجة والإنترنت والأمان</small></a>
+</nav>
+<div class="app-library" id="app-library">
  <div class="section-head"><div><h3>تطبيقات الهاتف الأكثر استخداماً</h3><p>تصفح التطبيقات حسب النوع، وافتح صفحة التطبيق الرسمية لتنزيله على جهازك.</p></div></div>
  <div class="tech-directory-tools">
   <label for="appLibrarySearch">ابحث عن تطبيق بالاسم</label>
@@ -1474,6 +1486,27 @@ body.as-store-detail-open{overflow:hidden}
   </div>
  </details>
 </div></section>
+
+<details class="tech-resources-fold" id="tech-resources">
+ <summary><span><b>مصادر التقنية والبرمجة</b><small>المراجع، أدوات المطورين، الإنترنت والأمان الرقمي</small></span><span class="tech-resources-plus" aria-hidden="true">＋</span></summary>
+ <div class="tech-resources-content"><div class="tech-directory-tools"><label for="techDirectorySearch">ابحث عن تطبيق أو برنامج أو أداة</label><input id="techDirectorySearch" type="search" inputmode="search" aria-label="ابحث عن تطبيق أو برنامج أو أداة" placeholder="مثال: ألعاب، برمجة، إنترنت…" autocomplete="off"><div class="tech-filter-row" role="group" aria-label="تصنيفات مركز التكنولوجيا"><button type="button" class="tech-filter active" data-tech-filter="all" aria-pressed="true">الكل</button><button type="button" class="tech-filter" data-tech-filter="apps" aria-pressed="false">التطبيقات</button><button type="button" class="tech-filter" data-tech-filter="games" aria-pressed="false">الألعاب</button><button type="button" class="tech-filter" data-tech-filter="coding" aria-pressed="false">البرمجة</button><button type="button" class="tech-filter" data-tech-filter="security" aria-pressed="false">الأمان</button><button type="button" class="tech-filter" data-tech-filter="internet" aria-pressed="false">الإنترنت</button></div><p id="techDirectoryStatus" class="tech-directory-status" aria-live="polite">تصفح المصادر والأدوات المتاحة.</p></div><div class="grid" id="techDirectoryGrid">
+
+
+
+<article class="card" data-tech-group="apps"><div class="ico">📱</div><span class="tag">تطبيقات أندرويد مفتوحة المصدر</span><h3>F-Droid</h3><p>كتالوج تطبيقات أندرويد مفتوحة المصدر، مع معلومات عن المصدر والتحديثات والتراخيص.</p><a href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">استكشف التطبيقات ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🧩</div><span class="tag">برامج ومشاريع المطورين</span><h3>GitHub Releases</h3><p>صفحات الإصدارات الرسمية للمشاريع مفتوحة المصدر؛ تحقق من اسم المطور والتوقيع ومتطلبات النظام قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن المشاريع ←</a></article>
+<article class="card" data-tech-group="games"><div class="ico">🎮</div><span class="tag">ألعاب الكمبيوتر</span><h3>Steam</h3><p>منصة ألعاب للكمبيوتر تعرض الألعاب المجانية والمدفوعة وصفحات المطورين الرسمية.</p><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">زيارة متجر Steam ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🧑‍💻</div><span class="tag">تعلم التقنية</span><h3>Google for Developers</h3><p>وثائق ودروس وأدوات للمطورين للتعرف على تقنيات الويب والتطبيقات.</p><a href="https://developers.google.com/" target="_blank" rel="noopener noreferrer">افتح Google Developers ←</a></article>
+<article class="card" data-tech-group="internet"><div class="ico">🌐</div><span class="tag">معايير الويب</span><h3>W3C</h3><p>تعرف على المعايير والمواصفات المفتوحة التي تساعد على جعل تقنيات الويب متوافقة للجميع.</p><a href="https://www.w3.org/standards/" target="_blank" rel="noopener noreferrer">استكشف معايير الويب ←</a></article>
+<article class="card" data-tech-group="security"><div class="ico">🔐</div><span class="tag">الأمان الرقمي</span><h3>Cybersecurity CISA</h3><p>إرشادات توعوية لحماية الحسابات والأجهزة والتعامل الآمن مع الإنترنت.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">تعرف على الأمان الرقمي ←</a></article>
+<article class="card" data-tech-group="internet"><div class="ico">☁️</div><span class="tag">شبكات الإنترنت</span><h3>Cloudflare Learning</h3><p>شروحات مبسطة عن الإنترنت والشبكات وDNS وأساسيات الحماية.</p><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">استكشف مكتبة التعلم ←</a></article>
+
+<article class="card" data-tech-group="apps"><div class="ico">▶️</div><span class="tag">متجر تطبيقات أندرويد</span><h3>Google Play</h3><p>المتجر الرسمي لتصفح تطبيقات وألعاب أندرويد، مع معلومات المطور والتقييمات والتحديثات.</p><a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">افتح متجر Google Play ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🤖</div><span class="tag">تطوير تطبيقات أندرويد</span><h3>Android Developers</h3><p>الموقع الرسمي لأدوات تطوير أندرويد والوثائق التعليمية وواجهات البرمجة وإرشادات النشر.</p><a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">افتح Android Developers ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🦊</div><span class="tag">تعلم تطوير الويب</span><h3>MDN Web Docs</h3><p>مرجع تعليمي لتعلم HTML وCSS وJavaScript وفهم تقنيات الويب من أساسياتها.</p><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener noreferrer">ابدأ التعلم من MDN ←</a></article>
+</div>
+<p class="notice">روابط المصادر تفتح المواقع الرسمية. تحقق من الجهة الناشرة ومتطلبات الخدمة قبل استخدام أي أداة.</p></div>
+</details>
 <section id="music-hub"><div class="section-head"><div><h2>الموسيقى والصوتيات</h2><p>منصات صوتية وبودكاست ومحتوى مسموع.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🎧</div><span class="tag">بث موسيقي</span><h3>Spotify</h3><p>استكشف الموسيقى والبودكاست حسب توفر الخدمة.</p><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">افتح Spotify ←</a></article>
 <article class="card"><div class="ico">🎙️</div><span class="tag">بودكاست</span><h3>Apple Podcasts</h3><p>اكتشف البرامج الصوتية والبودكاست.</p><a href="https://podcasts.apple.com/" target="_blank" rel="noopener noreferrer">استكشف البرامج ←</a></article></div></section>
