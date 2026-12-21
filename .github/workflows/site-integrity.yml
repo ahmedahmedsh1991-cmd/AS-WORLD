@@ -39,3 +39,5 @@ jobs:
         run: python3 scripts/test_tv_player.py
       - name: Test Baghdad and UTC clocks in mobile browser
         run: python3 scripts/test_hero_clock.py
+      - name: Test AS STORE search and dynamic catalog on mobile
+        run: python3 scripts/test_as_store.py
