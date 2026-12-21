@@ -27,7 +27,11 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             card.scroll_into_view_if_needed()
             card.click(position={"x": min(40, max(5, card.bounding_box()["width"]-5)), "y": 20})
             screen=page.locator("#categoryScreen")
-            screen.wait_for(state="visible", timeout=4000)
+            try:
+                screen.wait_for(state="visible", timeout=4000)
+            except Exception as error:
+                href = card.locator("a").first.get_attribute("href") if card.locator("a").count() else "no-link"
+                raise AssertionError(f"Category {key} did not open (target={href}): {error}")
             title=screen.locator(".category-screen-title")
             top_button=screen.locator(".category-top-button[aria-label=\"العودة إلى أعلى القسم\"]")
             if top_button.count() != 1:
