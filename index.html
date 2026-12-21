@@ -305,7 +305,7 @@ body.category-screen-open{overflow:hidden}
 .tv-player-wrap{position:relative;width:100%;aspect-ratio:16/9;margin:12px 0;border:1px solid rgba(214,182,109,.45);border-radius:13px;overflow:hidden;background:#000}
 .tv-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tv-selected{margin-top:12px}
-.tv-channel{min-height:66px}
+.tv-channel{min-height:70px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.tv-channel:active{transform:scale(.985)}.tv-channel[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(135deg,#173653,#204667)}
 
 .tv-open,.sports-shortcuts a{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #3d6790;border-radius:10px;background:#173d64;color:white;font-size:13px}
 .sports-center{margin:18px 0;padding:17px;border:1px solid rgba(214,182,109,.4);border-radius:18px;background:linear-gradient(145deg,#122e49,#091b30)}
@@ -612,15 +612,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <a id="tvOfficialLink" class="tv-official-link" href="https://www.aljazeera.net/video/live" target="_blank" rel="noopener noreferrer">إذا لم يعمل المشغّل، افتح البث من الموقع الرسمي ↗</a>
  </div>
  <div class="tv-channel-list" role="group" aria-label="اختيار قناة تلفزيونية">
-  <button type="button" class="tv-channel active" data-tv="aljazeera"><span>📡</span><span>الجزيرة<small>بث مباشر</small></span></button>
-  <button type="button" class="tv-channel" data-tv="alarabiya"><span>📺</span><span>العربية<small>بث مباشر</small></span></button>
-  <button type="button" class="tv-channel" data-tv="alhadath"><span>🔴</span><span>الحدث<small>القناة الرسمية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="skynews"><span>🌍</span><span>سكاي نيوز عربية<small>القناة الرسمية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="bbcArabic"><span>🇬🇧</span><span>بي بي سي نيوز عربي<small>بث مباشر</small></span></button>
-  <button type="button" class="tv-channel" data-tv="dwArabic"><span>🇩🇪</span><span>DW عربية<small>قناة عربية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="iraqia"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="sharqiya"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="sharqiyaNews"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel active" data-tv="aljazeera" aria-pressed="true"><span>📡</span><span>الجزيرة<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alarabiya" aria-pressed="false"><span>📺</span><span>العربية<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="alhadath" aria-pressed="false"><span>🔴</span><span>الحدث<small>القناة الرسمية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="skynews" aria-pressed="false"><span>🌍</span><span>سكاي نيوز عربية<small>القناة الرسمية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="bbcArabic" aria-pressed="false"><span>🇬🇧</span><span>بي بي سي نيوز عربي<small>بث مباشر</small></span></button>
+  <button type="button" class="tv-channel" data-tv="dwArabic" aria-pressed="false"><span>🇩🇪</span><span>DW عربية<small>قناة عربية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="iraqia" aria-pressed="false"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="sharqiya" aria-pressed="false"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="sharqiyaNews" aria-pressed="false"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
  </div>
  <p class="sports-center-note">التبديل يتم داخل هذه الشاشة فقط. الصوت متاح من مشغّل الفيديو. قد يحتاج التشغيل بالصوت إلى ضغطة أولى بسبب قيود المتصفح، ويمكنك رفع الصوت من زر السماعة داخل المشغّل.</p>
 </div>
