@@ -2141,13 +2141,13 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
  const search=document.getElementById('asStoreSearch');
  const status=document.getElementById('asStoreStatus');
  if(!grid||!search||!status)return;
- const cards=[...grid.querySelectorAll('[data-store-category]')];
+ const cards=()=>[...grid.querySelectorAll('[data-store-category]')];
  const buttons=[...document.querySelectorAll('[data-store-filter]')];
  let active='all';
  function apply(){
   const query=search.value.trim().toLocaleLowerCase();
   let shown=0;
-  cards.forEach(card=>{
+  cards().forEach(card=>{
    const categories=card.dataset.storeCategory.split(/\\s+/);
    const matchesCategory=active==='all'||categories.includes(active);
    const matchesText=!query||card.textContent.toLocaleLowerCase().includes(query);
@@ -2158,6 +2158,7 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
   status.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.';
  }
  search.addEventListener('input',apply);
+ grid.addEventListener('asw-store-updated',apply);
  buttons.forEach(button=>button.addEventListener('click',()=>{
   active=button.dataset.storeFilter;
   buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
@@ -2184,6 +2185,7 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
    grid.prepend(card);
   });
   status.textContent=items.length?'ملفات التنزيل المباشر المنشورة: '+items.length:'لا توجد ملفات تنزيل مباشر منشورة حالياً. ستظهر هنا تلقائياً بعد رفع أول ملف واعتماده.';
+  grid.dispatchEvent(new Event('asw-store-updated'));
  }).catch(()=>{status.textContent='تعذر تحميل قائمة التنزيلات حالياً. جرّب تحديث الصفحة لاحقاً.';});
 })();
 
