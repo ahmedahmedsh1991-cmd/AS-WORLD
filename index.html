@@ -771,6 +771,64 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 }
 @media(prefers-reduced-motion:reduce){.card,.world-portal{transition:none!important}.card:hover,.world-portal:hover{transform:none}}
 
+
+/* AS WORLD — New Year midnight celebration decor */
+.new-year-card{
+ position:relative!important;isolation:isolate;display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(250px,.9fr)!important;
+ align-items:center!important;gap:20px 26px!important;
+ min-height:245px!important;padding:30px 34px!important;
+ overflow:hidden!important;border:1px solid #c9a85e!important;border-radius:8px!important;
+ background:
+ radial-gradient(ellipse at 78% 48%,rgba(218,180,98,.17),transparent 33%),
+ radial-gradient(ellipse at 96% 0%,rgba(90,137,181,.17),transparent 36%),
+ linear-gradient(112deg,#071526 0%,#102a43 55%,#071321 100%)!important;
+ box-shadow:0 22px 55px #0005,inset 0 1px #ffffff16!important;
+}
+.new-year-card:before{content:"";position:absolute;inset:9px;border:1px solid #d8bd7a35;border-radius:4px;pointer-events:none;z-index:-1}
+.new-year-card:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+ background-image:radial-gradient(1px 1px at 14% 24%,#f6e5b9 98%,transparent),radial-gradient(1px 1px at 39% 72%,#f6e5b9 98%,transparent),radial-gradient(1px 1px at 59% 17%,#f6e5b9 98%,transparent),radial-gradient(1px 1px at 91% 73%,#f6e5b9 98%,transparent),radial-gradient(1px 1px at 74% 86%,#f6e5b9 98%,transparent)}
+.new-year-copy{grid-column:1;grid-row:1;position:relative;z-index:2;padding:0!important}
+.new-year-kicker{color:#e7ce95!important;letter-spacing:2.5px!important;font-size:10px!important}
+.new-year-copy h2{font-family:Georgia,Tahoma,serif!important;font-size:clamp(24px,3vw,35px)!important;font-weight:500!important;color:#f4e5c4!important;margin:9px 0!important}
+.new-year-copy p{color:#b8c7d6!important;font-size:13px!important}
+.new-year-count{grid-column:1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;width:min(100%,530px)!important}
+.new-year-unit{min-width:0!important;padding:12px 7px!important;border:1px solid #d8bd7a55!important;border-radius:4px!important;background:linear-gradient(150deg,#ffffff10,#ffffff04)!important;box-shadow:inset 0 1px #ffffff12!important}
+.new-year-unit b{font-family:Georgia,serif!important;font-size:clamp(23px,3vw,31px)!important;color:#f1d99e!important}
+.new-year-unit span{color:#c1cbd5!important;font-size:10px!important}
+.new-year-ornament{grid-column:2!important;grid-row:1/3!important;position:relative!important;inset:auto!important;width:min(100%,270px)!important;height:205px!important;justify-self:center!important;transform:none!important;opacity:1!important;display:grid!important;place-items:center!important;overflow:visible!important}
+.new-year-fireworks .firework{position:absolute;width:156px;height:156px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,#e5c47e 8.5deg 9.5deg,transparent 10deg 15deg);mask:radial-gradient(circle,transparent 0 15%,#000 16% 18%,transparent 19% 29%,#000 30% 31%,transparent 32% 100%);filter:drop-shadow(0 0 5px #d9b86c88);animation:year-firework-glow 4s ease-in-out infinite}
+.new-year-fireworks .firework-main{right:16px;top:4px}
+.new-year-fireworks .firework-side{width:95px;height:95px;left:8px;bottom:3px;opacity:.48;transform:rotate(18deg);animation-delay:1.2s}
+.new-year-fireworks .firework-core{position:absolute;right:91px;top:77px;width:9px;height:9px;border-radius:50%;background:#f4dda6;box-shadow:0 0 12px 5px #d8bd7a88,0 0 40px 12px #d8bd7a33}
+.new-year-fireworks .year-mark{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:138px;height:138px;border:1px solid #e0c27c99;border-radius:50%;background:radial-gradient(circle at 40% 30%,#1c3c59ee,#071727f5 72%);box-shadow:0 0 0 7px #d8bd7a0d,0 0 38px #d8bd7a2c,inset 0 0 25px #d8bd7a16}
+.new-year-fireworks .year-mark small{font-size:8px;letter-spacing:2.5px;color:#c7d1dc}
+.new-year-fireworks .year-mark b{font-family:Georgia,serif;font-size:38px;line-height:1.15;letter-spacing:3px;color:#f2d99f;text-shadow:0 0 20px #d8bd7a44}
+.new-year-fireworks .year-mark i{font-style:normal;color:#e5c47e;font-size:14px;line-height:1}
+.new-year-fireworks .year-star{position:absolute;color:#f1d99e;text-shadow:0 0 12px #e1bd6b}
+.new-year-fireworks .star-a{top:8px;left:54px;font-size:22px}
+.new-year-fireworks .star-b{right:0;bottom:21px;font-size:18px}
+.new-year-fireworks .star-c{left:24px;top:58px;font-size:13px}
+@keyframes year-firework-glow{0%,100%{opacity:.65;transform:scale(.96) rotate(-4deg)}50%{opacity:1;transform:scale(1.04) rotate(4deg)}}
+@media(max-width:700px){
+ .new-year-card{grid-template-columns:1fr!important;gap:12px!important;padding:24px 18px!important;min-height:0!important}
+ .new-year-copy{grid-column:1;grid-row:1}
+ .new-year-ornament{grid-column:1!important;grid-row:2!important;width:100%!important;height:130px!important;justify-self:center!important;opacity:.95!important}
+ .new-year-fireworks .firework-main{right:calc(50% - 78px);top:-14px}
+ .new-year-fireworks .firework-side{left:calc(50% - 120px);bottom:-5px}
+ .new-year-fireworks .firework-core{right:calc(50% - 4px);top:55px}
+ .new-year-fireworks .year-mark{width:112px;height:112px}
+ .new-year-fireworks .year-mark b{font-size:31px}
+ .new-year-fireworks .star-a{left:calc(50% - 80px);top:0}
+ .new-year-fireworks .star-b{right:calc(50% - 90px);bottom:0}
+ .new-year-fireworks .star-c{left:calc(50% - 70px);top:45px}
+ .new-year-count{grid-column:1;grid-row:3;width:100%!important;gap:6px!important}
+ .new-year-unit{padding:10px 4px!important}
+ .new-year-unit b{font-size:22px!important}
+}
+@media(max-width:390px){.new-year-count{grid-template-columns:repeat(2,minmax(0,1fr))!important}.new-year-card{padding:20px 14px!important}}
+@media(prefers-reduced-motion:reduce){.new-year-fireworks .firework{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -800,10 +858,11 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
  <div class="new-year-copy"><span class="new-year-kicker">AS WORLD • مناسبة قادمة</span><h2 id="newYearTitle">باقي على رأس السنة الجديدة</h2><p id="newYearMessage">نستقبل عاماً جديداً معكم.</p></div>
  <div class="new-year-count" dir="ltr" aria-live="off"><div class="new-year-unit" aria-label="الأيام المتبقية"><b id="newYearDays">--</b><span>يوم</span></div><div class="new-year-unit" aria-label="الساعات المتبقية"><b id="newYearHours">--</b><span>ساعة</span></div><div class="new-year-unit" aria-label="الدقائق المتبقية"><b id="newYearMinutes">--</b><span>دقيقة</span></div><div class="new-year-unit" aria-label="الثواني المتبقية"><b id="newYearSeconds">--</b><span>ثانية</span></div></div>
 
- <div class="new-year-ornament" aria-hidden="true">
-  <span class="new-year-orbit"></span><span class="new-year-orbit orbit-two"></span>
-  <span class="new-year-emblem"><i>✦</i><b>2027</b><small>NEW BEGINNINGS</small></span>
-  <span class="new-year-spark spark-one">✧</span><span class="new-year-spark spark-two">✦</span>
+ <div class="new-year-ornament new-year-fireworks" aria-hidden="true">
+  <span class="firework firework-main"></span><span class="firework firework-side"></span>
+  <span class="firework-core"></span>
+  <span class="year-mark"><small>WELCOME TO</small><b>2027</b><i>✦</i></span>
+  <span class="year-star star-a">✧</span><span class="year-star star-b">✦</span><span class="year-star star-c">✧</span>
  </div>
 </section>
 <div class="world-portals" aria-label="بوابتا العراق والعالم">
