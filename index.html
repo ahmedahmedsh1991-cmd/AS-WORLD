@@ -593,6 +593,29 @@ footer{border-color:rgba(226,194,123,.2);background:rgba(3,10,19,.25)}
 }
 @media(prefers-reduced-motion:reduce){.world-portal,.menu a,#filters .filter{transition:none}}
 
+
+/* Premium New Year ornament — Santa removed */
+.new-year-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;padding:clamp(24px,4vw,42px);min-height:220px;overflow:hidden;border:1px solid rgba(226,194,123,.42);background:radial-gradient(ellipse at 78% 45%,rgba(226,194,123,.16),transparent 35%),linear-gradient(120deg,#102b47 0%,#08182b 58%,#101f31 100%);box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07)}
+.new-year-card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(226,194,123,.12);border-radius:18px;pointer-events:none}
+.new-year-copy{position:relative;z-index:1}.new-year-kicker{color:#e7cc8f;letter-spacing:2px;font-size:11px;font-weight:700}
+.new-year-copy h2{font-size:clamp(23px,3vw,34px);line-height:1.4;color:#f6e8c8;margin:9px 0}
+.new-year-copy p{color:#bdcadd;margin:0}
+.new-year-count{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(64px,1fr));gap:8px}
+.new-year-unit{min-width:0;text-align:center;padding:13px 9px;border:1px solid rgba(226,194,123,.26);border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.07)}
+.new-year-unit b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.25;color:#f0d99e;font-variant-numeric:tabular-nums}
+.new-year-unit span{display:block;margin-top:5px;color:#b9c6d7;font-size:11px}
+.new-year-ornament{grid-column:1/-1;position:absolute;left:4%;top:50%;width:180px;height:180px;transform:translateY(-50%);display:grid;place-items:center;opacity:.92;pointer-events:none}
+.new-year-emblem{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(226,194,123,.72);background:radial-gradient(circle at 35% 25%,#294663,#0a1b2d 72%);box-shadow:0 0 0 7px rgba(226,194,123,.06),0 0 45px rgba(226,194,123,.16),inset 0 0 25px rgba(226,194,123,.12)}
+.new-year-emblem i{font-style:normal;color:#f1d99f;font-size:18px;line-height:1}
+.new-year-emblem b{font-family:Georgia,serif;font-size:28px;letter-spacing:2px;color:#f4dfae;line-height:1.25}
+.new-year-emblem small{font-size:7px;letter-spacing:1.6px;color:#c4d1df}
+.new-year-orbit{position:absolute;width:160px;height:160px;border:1px solid rgba(226,194,123,.26);border-radius:50%;transform:rotate(-24deg) scaleY(.55)}
+.new-year-orbit.orbit-two{width:174px;height:174px;transform:rotate(55deg) scaleY(.55);border-color:rgba(180,207,232,.22)}
+.new-year-spark{position:absolute;color:#f2d99f;text-shadow:0 0 12px rgba(226,194,123,.8)}
+.spark-one{top:8px;right:32px;font-size:20px}.spark-two{bottom:16px;left:20px;font-size:13px}
+@media(max-width:760px){.new-year-card{grid-template-columns:1fr;padding:23px 18px 25px;gap:16px}.new-year-ornament{left:-42px;top:26px;transform:scale(.72);transform-origin:top left;opacity:.5}.new-year-copy{padding-left:0}.new-year-count{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.new-year-unit{padding:11px 4px}.new-year-unit b{font-size:23px}.new-year-unit span{font-size:10px}}
+@media(max-width:390px){.new-year-count{grid-template-columns:repeat(2,minmax(0,1fr))}.new-year-ornament{left:-58px;opacity:.35}}
+
 </style>
 </head>
 <body>
@@ -622,20 +645,10 @@ footer{border-color:rgba(226,194,123,.2);background:rgba(3,10,19,.25)}
  <div class="new-year-copy"><span class="new-year-kicker">AS WORLD • مناسبة قادمة</span><h2 id="newYearTitle">باقي على رأس السنة الجديدة</h2><p id="newYearMessage">نستقبل عاماً جديداً معكم.</p></div>
  <div class="new-year-count" dir="ltr" aria-live="off"><div class="new-year-unit" aria-label="الأيام المتبقية"><b id="newYearDays">--</b><span>يوم</span></div><div class="new-year-unit" aria-label="الساعات المتبقية"><b id="newYearHours">--</b><span>ساعة</span></div><div class="new-year-unit" aria-label="الدقائق المتبقية"><b id="newYearMinutes">--</b><span>دقيقة</span></div><div class="new-year-unit" aria-label="الثواني المتبقية"><b id="newYearSeconds">--</b><span>ثانية</span></div></div>
 
- <div class="new-year-santa-track" aria-hidden="true">
-  <div class="new-year-santa"><svg viewBox="0 0 100 112">
-   <ellipse cx="50" cy="106" rx="28" ry="5" fill="#000" opacity=".25"/>
-   <path d="M26 54 Q50 42 74 54 L82 98 Q50 108 18 98Z" fill="#b51f2c" stroke="#f5d8b1" stroke-width="3"/>
-   <path d="M24 57 Q50 66 76 57" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-   <circle cx="50" cy="34" r="23" fill="#f0c49b"/>
-   <path d="M28 34 Q29 6 57 10 Q76 12 74 34Z" fill="#b51f2c"/>
-   <path d="M26 31 Q50 39 75 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-   <circle cx="43" cy="35" r="2.5" fill="#26364a"/><circle cx="58" cy="35" r="2.5" fill="#26364a"/>
-   <path d="M39 48 Q50 55 62 47" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-   <g class="santa-wave-arm"><path d="M72 59 Q88 50 86 33" fill="none" stroke="#b51f2c" stroke-width="12" stroke-linecap="round"/><circle cx="86" cy="27" r="8" fill="#f0c49b"/><path d="M80 18 Q87 13 93 19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-   <path d="M31 96 L26 108 M66 96 L72 108" stroke="#f0c49b" stroke-width="9" stroke-linecap="round"/>
-   <path d="M17 108 H35 M64 108 H82" stroke="#202a39" stroke-width="8" stroke-linecap="round"/>
-  </svg></div><span class="santa-track-caption">بابا نويل يقترب… سنة جديدة سعيدة!</span>
+ <div class="new-year-ornament" aria-hidden="true">
+  <span class="new-year-orbit"></span><span class="new-year-orbit orbit-two"></span>
+  <span class="new-year-emblem"><i>✦</i><b>2027</b><small>NEW BEGINNINGS</small></span>
+  <span class="new-year-spark spark-one">✧</span><span class="new-year-spark spark-two">✦</span>
  </div>
 </section>
 <div class="world-portals" aria-label="بوابتا العراق والعالم">
