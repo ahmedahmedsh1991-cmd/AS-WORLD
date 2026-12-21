@@ -1348,7 +1348,7 @@ function openCategory(targetId,customTitle,portalMode=false){
  const target=document.getElementById(targetId);if(!target)return;
  const isReligionPage=target.id==='religion-hub'||target.matches('.religion-subsection');
  const panel=isReligionPage?null:(target.querySelector(':scope > details.fold-section')||target.querySelector('details.fold-section'));
- const content=isReligionPage?target:(panel&&(panel.querySelector(':scope > .fold-content')||panel.querySelector('.fold-content')));if(!content)return;
+ const content=isReligionPage?target:(panel?(panel.querySelector(':scope > .fold-content')||panel.querySelector('.fold-content')):target);if(!content)return;
  let screen=document.getElementById('categoryScreen');
  if(!screen){screen=document.createElement('div');screen.id='categoryScreen';screen.className='category-screen';screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.dataset.focusTrapReady='1';screen.addEventListener('click',event=>{const link=event.target.closest('a[href^="#religion-"]');if(!link)return;const id=decodeURIComponent(link.getAttribute('href').slice(1));if(!['religion-shia','religion-sunni','religion-roadeed','religion-shared'].includes(id))return;event.preventDefault();const title=link.querySelector('h3')?.textContent?.trim()||link.textContent.trim()||'القسم الديني';openCategory(id,title)});screen.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const focusable=[...screen.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.getClientRects().length);if(!focusable.length){event.preventDefault();return}const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&(document.activeElement===first||!screen.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!screen.contains(document.activeElement))){event.preventDefault();first.focus()}});document.body.append(screen)}
  screen.innerHTML='';
@@ -1358,6 +1358,8 @@ function openCategory(targetId,customTitle,portalMode=false){
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
  const copy=content.cloneNode(true);
+ copy.removeAttribute('id');
+ if(!panel&&!isReligionPage)copy.querySelector('.section-head')?.remove();
  if(portalMode){
   [...copy.children].forEach(el=>{if(!el.matches('.news-ticker,.daily-brief,.breaking-panel'))el.remove()});
   const brief=copy.querySelector('.daily-brief');
@@ -1403,6 +1405,20 @@ function openCategory(targetId,customTitle,portalMode=false){
 }
 function setupClonedTools(root){
  const get=id=>root.querySelector('[data-clone-id="'+id+'"]');
+ // Rebind the technology directory controls inside the independent category screen.
+ const techGrid=get('techDirectoryGrid'),techSearch=get('techDirectorySearch'),techStatus=get('techDirectoryStatus');
+ if(techGrid&&techSearch&&techStatus){
+  const techCards=[...techGrid.querySelectorAll('[data-tech-group]')],techButtons=[...root.querySelectorAll('[data-tech-filter]')];let active='all';
+  const applyTech=()=>{const q=techSearch.value.trim().toLocaleLowerCase();let shown=0;techCards.forEach(card=>{const visible=(active==='all'||card.dataset.techGroup===active)&&(!q||card.textContent.toLocaleLowerCase().includes(q));card.hidden=!visible;if(visible)shown++});techStatus.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.'};
+  techSearch.addEventListener('input',applyTech);techButtons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.techFilter;techButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});applyTech()}));applyTech();
+ }
+ // Rebind AS STORE search and category filters in the cloned screen.
+ const storeGrid=get('asStoreGrid'),storeSearch=get('asStoreSearch'),storeStatus=get('asStoreStatus');
+ if(storeGrid&&storeSearch&&storeStatus){
+  const storeCards=[...storeGrid.querySelectorAll('[data-store-category]')],storeButtons=[...root.querySelectorAll('[data-store-filter]')];let active='all';
+  const applyStore=()=>{const q=storeSearch.value.trim().toLocaleLowerCase();let shown=0;storeCards.forEach(card=>{const cats=(card.dataset.storeCategory||'').split(/\\s+/);const visible=(active==='all'||cats.includes(active))&&(!q||card.textContent.toLocaleLowerCase().includes(q));card.hidden=!visible;if(visible)shown++});storeStatus.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.'};
+  storeSearch.addEventListener('input',applyStore);storeButtons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.storeFilter;storeButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});applyStore()}));applyStore();
+ }
  const bind=(id,fn)=>{const el=get(id);if(el)el.addEventListener('click',fn)};
  const value=id=>get(id)?.value??'';
  const result=id=>get(id);
