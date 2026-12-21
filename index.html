@@ -283,6 +283,19 @@ body.category-screen-open{overflow:hidden}
 .mini-clock-time{font-size:15px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
 .mini-clock-date{color:#b9c8d8;font-size:15px;font-weight:850;line-height:1.2;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 
+
+/* ترحيب رئيسي أنيق بإطار ذهبي هادئ */
+.hero-heading-row{display:flex;flex-direction:column;align-items:stretch;gap:15px;direction:rtl}
+.hero-heading-copy{width:100%;text-align:center}
+.hero-heading-copy>.eyebrow{margin:0 0 10px;color:#d9c28d;font-size:12px;letter-spacing:2px}
+.hero-welcome-frame{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:clamp(18px,4vw,30px) 12px;border:1px solid rgba(222,190,119,.82);border-radius:18px;background:linear-gradient(135deg,rgba(214,182,109,.13),rgba(13,32,56,.94) 42%,rgba(214,182,109,.08));box-shadow:inset 0 0 0 4px rgba(214,182,109,.07),0 12px 34px rgba(0,0,0,.2)}
+.hero-welcome-frame:before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,182,109,.22);border-radius:12px;pointer-events:none;z-index:-1}
+.hero-welcome-frame h1{margin:0;font-size:clamp(29px,6.4vw,56px);line-height:1.35;font-weight:900;letter-spacing:-1px;color:#f5f0e5;text-align:center;text-wrap:balance}
+.hero-welcome-frame h1 span{display:inline-block;color:#e4c77f;text-shadow:0 2px 18px rgba(214,182,109,.2);white-space:nowrap}
+.mini-clock{display:flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:0;margin:0 auto;min-height:0}
+.mini-clock-time{font-size:15px}.mini-clock-date{font-size:14px}
+@media(max-width:430px){.hero-welcome-frame{padding:17px 9px;border-radius:15px}.hero-welcome-frame h1{font-size:clamp(27px,7.2vw,34px);letter-spacing:-.6px}.mini-clock{gap:10px}.mini-clock-time,.mini-clock-date{font-size:13px}}
+
 /* عدّاد المناسبة الرئيسية */
 .new-year-santa-track{position:relative;display:flex;align-items:center;gap:12px;min-height:100px;margin-top:8px;padding:7px 12px;border-top:1px solid rgba(230,195,115,.22);overflow:hidden}
 .new-year-santa{width:70px;min-width:70px;animation:santa-walk 14s ease-in-out infinite alternate}
@@ -842,7 +855,10 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 <div class="hero">
 <div>
 <div class="hero-heading-row">
- <div class="hero-heading-copy"><div class="eyebrow">بوابتك الرقمية العربية</div><h1>مرحباً بك في <span>AS WORLD</span></h1></div>
+ <div class="hero-heading-copy">
+  <div class="eyebrow">بوابتك الرقمية العربية</div>
+  <div class="hero-welcome-frame"><h1>مرحباً بك في <span>AS WORLD</span></h1></div>
+ </div>
  <div class="mini-clock" id="heroClock" role="group" aria-label="الوقت والتاريخ">
   <div class="mini-clock-time" id="heroClockTime">Baghdad --:-- --</div>
   <div class="mini-clock-date" id="heroClockDate">Loading date…</div>
