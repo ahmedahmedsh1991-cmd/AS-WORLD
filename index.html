@@ -357,6 +357,20 @@ body.category-screen-open{overflow:hidden}
 .as-store-card a{color:#91c7ff;font-size:12px;font-weight:700}
 .as-store-foot{margin-top:14px;padding:11px 13px;border:1px solid rgba(214,182,109,.25);border-radius:11px;color:#d9c99f;background:#d6b66d0b;font-size:11px;line-height:1.8}
 @media(max-width:430px){.as-store{padding:13px}.as-store-grid{grid-template-columns:1fr}.as-store-card p{min-height:0}.as-store-heading h3{font-size:22px}}
+.as-store-admin{margin-top:14px;border:1px solid rgba(214,182,109,.35);border-radius:13px;background:#091a2d}
+.as-store-admin>summary{padding:12px 14px;color:var(--gold);font-size:13px;font-weight:700;cursor:pointer}
+.as-store-admin-body{padding:0 13px 14px}
+.as-store-admin-note{color:var(--muted);font-size:12px}
+.as-store-admin-form{display:grid;gap:8px;margin-top:12px}
+.as-store-admin-form label{color:var(--text);font-size:12px;font-weight:700}
+.as-store-admin-form input:not([type=checkbox]),.as-store-admin-form textarea,.as-store-admin-form select{width:100%;min-height:43px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#071426;color:#fff;font:inherit;font-size:14px}
+.as-store-admin-form button,.as-store-admin-secondary{min-height:42px;padding:9px 14px;border:1px solid var(--gold);border-radius:9px;background:#173d64;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.as-store-admin-form button:disabled{opacity:.6}
+.as-store-admin-check{display:flex;align-items:flex-start;gap:8px;margin:7px 0;color:var(--muted)!important;font-weight:400!important}
+.as-store-admin-check input{margin-top:5px}
+.as-store-admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--gold);font-size:13px}
+.as-store-admin-secondary{min-height:34px;padding:5px 10px;font-size:11px}
+
 /* لوحة مباريات AS WORLD */
 .sports-board{margin:18px 0 22px;padding:17px;border:1px solid rgba(214,182,109,.45);border-radius:19px;background:linear-gradient(145deg,#132f4d,#081a2d);box-shadow:0 12px 30px #0002}
 .sports-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -953,6 +967,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <article class="as-store-card" data-store-category="computer open"><span class="as-store-type">برامج • مفتوح المصدر</span><div class="as-store-card-icon">💻</div><h4>GitHub Releases</h4><p>إصدارات البرامج المنشورة من أصحاب المشاريع؛ تحقق من المستودع والناشر قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن الإصدارات ↗</a></article>
  </div>
  <div class="as-store-foot">تنبيه أمان: يدعم AS STORE تنزيل الملفات التي تُرفع وتُعتمد داخل مخزن AS WORLD مباشرةً، وتظهر هنا تلقائياً بعد نشر بياناتها. أما بطاقات المصادر الخارجية فتفتح مواقع الجهات الرسمية. لا تنزّل ملفات معدّلة أو مجهولة، ولا تُنشر ملفات إلا بإذن صاحب الحقوق وبعد فحصها.</div>
+ <details class="as-store-admin" id="asStoreAdmin">
+  <summary>إدارة AS STORE</summary>
+  <div class="as-store-admin-body">
+   <p class="as-store-admin-note">لوحة خاصة بحساب المسؤول المعتمد. سجّل الدخول بحساب Supabase الإداري لرفع ملف تملك حق نشره.</p>
+   <form id="asStoreLoginForm" class="as-store-admin-form">
+    <label for="asStoreAdminEmail">البريد الإلكتروني</label>
+    <input id="asStoreAdminEmail" type="email" autocomplete="username" required value="ahmed.ah1991med@gmail.com">
+    <label for="asStoreAdminPassword">كلمة المرور</label>
+    <input id="asStoreAdminPassword" type="password" autocomplete="current-password" required>
+    <button type="submit">دخول الإدارة</button>
+   </form>
+   <div id="asStoreAdminPanel" hidden>
+    <div class="as-store-admin-top"><strong>إضافة تطبيق أو لعبة</strong><button type="button" id="asStoreAdminLogout" class="as-store-admin-secondary">تسجيل خروج</button></div>
+    <form id="asStoreUploadForm" class="as-store-admin-form">
+     <label for="asStoreFile">ملف التطبيق أو اللعبة (APK أو ZIP)</label><input id="asStoreFile" type="file" accept=".apk,.zip,application/vnd.android.package-archive,application/zip" required>
+     <label for="asStoreTitle">اسم التطبيق أو اللعبة</label><input id="asStoreTitle" maxlength="100" required>
+     <label for="asStoreDescription">وصف مختصر</label><textarea id="asStoreDescription" maxlength="500" rows="3"></textarea>
+     <label for="asStoreCategory">التصنيف</label><select id="asStoreCategory"><option value="android">أندرويد</option><option value="games">ألعاب</option><option value="open">مفتوح المصدر</option></select>
+     <label for="asStoreVersion">الإصدار</label><input id="asStoreVersion" maxlength="40" placeholder="مثال: 1.0.0">
+     <label for="asStoreCompatibility">الأجهزة المتوافقة</label><input id="asStoreCompatibility" maxlength="120" placeholder="مثال: Android 10 فأحدث">
+     <label class="as-store-admin-check"><input id="asStoreRights" type="checkbox" required> أؤكد أن لدي الحق في نشر هذا الملف وأنه ليس نسخة معدّلة أو مجهولة المصدر.</label>
+     <button type="submit">رفع الملف ونشره</button>
+    </form>
+    <p id="asStoreAdminStatus" class="as-store-status" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+ </details>
 </div></section>
 <section id="music-hub"><div class="section-head"><div><h2>الموسيقى والصوتيات</h2><p>منصات صوتية وبودكاست ومحتوى مسموع.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🎧</div><span class="tag">بث موسيقي</span><h3>Spotify</h3><p>استكشف الموسيقى والبودكاست حسب توفر الخدمة.</p><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">افتح Spotify ←</a></article>
@@ -2051,6 +2092,62 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
   status.textContent=items.length?'ملفات التنزيل المباشر المنشورة: '+items.length:'لا توجد ملفات تنزيل مباشر منشورة حالياً. ستظهر هنا تلقائياً بعد رفع أول ملف واعتماده.';
  }).catch(()=>{status.textContent='تعذر تحميل قائمة التنزيلات حالياً. جرّب تحديث الصفحة لاحقاً.';});
 })();
+
+ // إدارة AS STORE: تسجيل دخول Supabase ورفع الملفات للمسؤول المعتمد فقط عبر RLS.
+ (function initASStoreAdmin(){
+  const root=document.getElementById('asStoreAdmin'),login=document.getElementById('asStoreLoginForm'),panel=document.getElementById('asStoreAdminPanel'),upload=document.getElementById('asStoreUploadForm'),status=document.getElementById('asStoreAdminStatus');
+  if(!root||!login||!panel||!upload||!status)return;
+  const sessionKey='asw_store_admin_session';
+  let session=null;
+  const endpoint=ASW_SUPABASE_URL+'/auth/v1/token?grant_type=password';
+  const api=(path)=>ASW_SUPABASE_URL+path;
+  const message=t=>{status.textContent=t;};
+  function setSession(s){session=s;try{if(s)sessionStorage.setItem(sessionKey,JSON.stringify(s));else sessionStorage.removeItem(sessionKey);}catch(e){}}
+  function headers(token,extra={}){return {apikey:ASW_SUPABASE_KEY,Authorization:'Bearer '+token,...extra};}
+  async function verifyAdmin(s){
+   const r=await fetch(api('/rest/v1/as_store_admins?select=user_id&user_id=eq.'+encodeURIComponent(s.user.id)),{headers:headers(s.access_token),cache:'no-store'});
+   if(!r.ok)return false;const rows=await r.json();return Array.isArray(rows)&&rows.some(x=>x.user_id===s.user.id);
+  }
+  function showAdmin(){login.hidden=true;panel.hidden=false;}
+  try{const saved=sessionStorage.getItem(sessionKey);if(saved)session=JSON.parse(saved);}catch(e){session=null;}
+  if(session&&session.access_token&&session.user){verifyAdmin(session).then(ok=>{if(ok)showAdmin();else{setSession(null);login.hidden=false;panel.hidden=true;}}).catch(()=>setSession(null));}
+  login.addEventListener('submit',async e=>{
+   e.preventDefault();const button=login.querySelector('button[type=submit]');button.disabled=true;button.textContent='جارٍ التحقق…';
+   try{
+    const r=await fetch(endpoint,{method:'POST',headers:{apikey:ASW_SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('asStoreAdminEmail').value.trim(),password:document.getElementById('asStoreAdminPassword').value})});
+    const s=await r.json();if(!r.ok||!s.access_token||!s.user)throw Error('تعذر تسجيل الدخول. تأكد من البريد وكلمة المرور.');
+    if(!await verifyAdmin(s))throw Error('هذا الحساب غير معتمد لإدارة AS STORE.');
+    setSession(s);document.getElementById('asStoreAdminPassword').value='';showAdmin();message('تم تسجيل الدخول إلى لوحة الإدارة.');
+   }catch(err){message(err.message||'حدث خطأ أثناء تسجيل الدخول.');}
+   finally{button.disabled=false;button.textContent='دخول الإدارة';}
+  });
+  document.getElementById('asStoreAdminLogout').addEventListener('click',()=>{setSession(null);panel.hidden=true;login.hidden=false;message('تم تسجيل الخروج.');});
+  upload.addEventListener('submit',async e=>{
+   e.preventDefault();if(!session||!session.access_token){message('انتهت الجلسة. سجّل الدخول من جديد.');return;}
+   const file=document.getElementById('asStoreFile').files[0],button=upload.querySelector('button[type=submit]');
+   if(!file)return;
+   const ext=(file.name.split('.').pop()||'').toLowerCase();
+   if(!['apk','zip'].includes(ext)){message('المسموح حالياً APK أو ZIP فقط.');return;}
+   if(file.size>500*1024*1024){message('حجم الملف يتجاوز الحد المسموح (500 MB).');return;}
+   button.disabled=true;button.textContent='جارٍ الرفع والفحص…';
+   let objectPath='';
+   try{
+    if(!await verifyAdmin(session))throw Error('لم تعد صلاحية الإدارة متاحة لهذا الحساب.');
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    objectPath='packages/'+crypto.randomUUID()+'/'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const uploadResponse=await fetch(api('/storage/v1/object/as-store-downloads/'+objectPath.split('/').map(encodeURIComponent).join('/')),{method:'POST',headers:headers(session.access_token,{'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}),body:file});
+    if(!uploadResponse.ok)throw Error('فشل رفع الملف إلى المخزن. تأكد من الاتصال وحاول مجدداً.');
+    const item={title:document.getElementById('asStoreTitle').value.trim(),description:document.getElementById('asStoreDescription').value.trim(),category:document.getElementById('asStoreCategory').value,version:document.getElementById('asStoreVersion').value.trim()||null,compatibility:document.getElementById('asStoreCompatibility').value.trim()||null,file_path:objectPath,file_size_bytes:file.size,sha256:hash,is_active:true};
+    const insert=await fetch(api('/rest/v1/as_store_downloads'),{method:'POST',headers:headers(session.access_token,{'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(item)});
+    if(!insert.ok){await fetch(api('/storage/v1/object/as-store-downloads/'+objectPath.split('/').map(encodeURIComponent).join('/')),{method:'DELETE',headers:headers(session.access_token)});throw Error('تم إلغاء نشر الملف لأن حفظ بياناته لم ينجح.');}
+    message('تم رفع الملف ونشره بنجاح. بصمة SHA-256 حُسبت تلقائياً.');
+    upload.reset();document.getElementById('asStoreRights').checked=false;
+    const grid=document.getElementById('asStoreGrid');if(grid){const card=document.createElement('article');card.className='as-store-card as-store-download-card';card.dataset.storeCategory=item.category;const url=ASW_SUPABASE_URL+'/storage/v1/object/public/as-store-downloads/'+objectPath.split('/').map(encodeURIComponent).join('/');card.innerHTML='<span class="as-store-type">تنزيل مباشر من AS STORE</span><div class="as-store-card-icon" aria-hidden="true">⬇️</div><h4></h4><p></p><p class="as-store-download-hash"></p><a rel="noopener" download>تنزيل الآن ↓</a>';card.querySelector('h4').textContent=item.title;card.querySelector('p').textContent=item.description||'ملف متاح للتنزيل من متجر AS STORE.';card.querySelector('.as-store-download-hash').textContent='SHA-256: '+hash;card.querySelector('a').href=url;grid.prepend(card);}
+   }catch(err){message(err.message||'حدث خطأ أثناء رفع الملف.');}
+   finally{button.disabled=false;button.textContent='رفع الملف ونشره';}
+  });
+ })();
 // بحث وتصنيف دليل التكنولوجيا محلياً دون إرسال بيانات البحث لخدمة خارجية.
 (function initTechDirectory(){
  const grid=document.getElementById('techDirectoryGrid');
