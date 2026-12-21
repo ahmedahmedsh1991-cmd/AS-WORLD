@@ -34,7 +34,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.route("**/rest/v1/as_store_downloads?*", lambda route: route.fulfill(
+        page.route("**/rest/v1/as_store_downloads**", lambda route: route.fulfill(
             status=200, content_type="application/json", body=json.dumps(FIXTURE)
         ))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
