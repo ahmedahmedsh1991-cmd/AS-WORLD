@@ -284,6 +284,14 @@ body.category-screen-open{overflow:hidden}
 .mini-clock-date{color:#b9c8d8;font-size:15px;font-weight:850;line-height:1.2;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* عدّاد المناسبة الرئيسية */
+.new-year-santa-track{position:relative;display:flex;align-items:center;gap:12px;min-height:100px;margin-top:8px;padding:7px 12px;border-top:1px solid rgba(230,195,115,.22);overflow:hidden}
+.new-year-santa{width:70px;min-width:70px;animation:santa-walk 14s ease-in-out infinite alternate}
+.new-year-santa svg{display:block;width:100%;height:auto;overflow:visible}
+.santa-wave-arm{transform-box:fill-box;transform-origin:75% 15%;animation:santa-wave .8s ease-in-out infinite alternate}
+.santa-track-caption{color:#e9d7ad;font-size:12px}
+@keyframes santa-walk{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(24px) translateY(-3px)}50%{transform:translateX(48px) translateY(0)}75%{transform:translateX(72px) translateY(-3px)}100%{transform:translateX(96px) translateY(0)}}
+@keyframes santa-wave{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.new-year-santa,.santa-wave-arm{animation:none}}
 .new-year-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px;padding:16px 18px;border:1px solid rgba(214,182,109,.48);border-radius:17px;background:linear-gradient(110deg,rgba(20,47,75,.96),rgba(9,26,44,.96));box-shadow:0 12px 30px #0002}
 .new-year-copy{min-width:0}.new-year-kicker{display:block;color:var(--gold);font-size:12px;font-weight:800}.new-year-copy h2{margin:3px 0;font-size:19px}.new-year-copy p{margin:0;color:var(--muted);font-size:12px}
 .new-year-count{display:flex;gap:7px;direction:ltr;flex:0 0 auto}.new-year-unit{min-width:48px;padding:8px 6px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff09;text-align:center}.new-year-unit b{display:block;color:#f5e6bf;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}.new-year-unit span{display:block;color:var(--muted);font-size:10px}
@@ -547,6 +555,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="new-year-card" id="newYearCountdown" aria-label="العد التنازلي لرأس السنة الميلادية">
  <div class="new-year-copy"><span class="new-year-kicker">AS WORLD • مناسبة قادمة</span><h2 id="newYearTitle">باقي على رأس السنة الجديدة</h2><p id="newYearMessage">نستقبل عاماً جديداً معكم.</p></div>
  <div class="new-year-count" dir="ltr" aria-live="off"><div class="new-year-unit" aria-label="الأيام المتبقية"><b id="newYearDays">--</b><span>يوم</span></div><div class="new-year-unit" aria-label="الساعات المتبقية"><b id="newYearHours">--</b><span>ساعة</span></div><div class="new-year-unit" aria-label="الدقائق المتبقية"><b id="newYearMinutes">--</b><span>دقيقة</span></div><div class="new-year-unit" aria-label="الثواني المتبقية"><b id="newYearSeconds">--</b><span>ثانية</span></div></div>
+
+ <div class="new-year-santa-track" aria-hidden="true">
+  <div class="new-year-santa"><svg viewBox="0 0 100 112">
+   <ellipse cx="50" cy="106" rx="28" ry="5" fill="#000" opacity=".25"/>
+   <path d="M26 54 Q50 42 74 54 L82 98 Q50 108 18 98Z" fill="#b51f2c" stroke="#f5d8b1" stroke-width="3"/>
+   <path d="M24 57 Q50 66 76 57" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="50" cy="34" r="23" fill="#f0c49b"/>
+   <path d="M28 34 Q29 6 57 10 Q76 12 74 34Z" fill="#b51f2c"/>
+   <path d="M26 31 Q50 39 75 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="43" cy="35" r="2.5" fill="#26364a"/><circle cx="58" cy="35" r="2.5" fill="#26364a"/>
+   <path d="M39 48 Q50 55 62 47" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+   <g class="santa-wave-arm"><path d="M72 59 Q88 50 86 33" fill="none" stroke="#b51f2c" stroke-width="12" stroke-linecap="round"/><circle cx="86" cy="27" r="8" fill="#f0c49b"/><path d="M80 18 Q87 13 93 19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+   <path d="M31 96 L26 108 M66 96 L72 108" stroke="#f0c49b" stroke-width="9" stroke-linecap="round"/>
+   <path d="M17 108 H35 M64 108 H82" stroke="#202a39" stroke-width="8" stroke-linecap="round"/>
+  </svg></div><span class="santa-track-caption">بابا نويل يقترب… سنة جديدة سعيدة!</span>
+ </div>
 </section>
 <div class="world-portals" aria-label="بوابتا العراق والعالم">
 <a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
