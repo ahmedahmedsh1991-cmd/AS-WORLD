@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mobile regression test for AS STORE search, filters, and dynamically loaded catalog items."""
+"""Mobile regression test for AS STORE inside the real technology category screen."""
 import http.server
 import json
 import socketserver
@@ -38,32 +38,46 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             status=200, content_type="application/json", body=json.dumps(FIXTURE)
         ))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
-        # AS STORE lives inside a collapsible section; open its ancestor before testing controls.
-        page.locator("#as-store").evaluate("(e) => { for (let p = e; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; }")
-        dynamic = page.locator("#asStoreGrid .as-store-download-card")
-        dynamic.wait_for(state="attached", timeout=7000)
-        if "AS Test Game" not in dynamic.inner_text():
+
+        # Wait for the catalog item before opening the category so the screen clone includes it.
+        original_dynamic = page.locator("#asStoreGrid .as-store-download-card")
+        original_dynamic.wait_for(state="attached", timeout=7000)
+        if "AS Test Game" not in original_dynamic.inner_text():
             raise AssertionError("Published catalog item was not rendered")
 
-        page.locator('[data-store-filter="games"]').click()
+        # Open the technology category as a visitor would; its contents are cloned into #categoryScreen.
+        page.locator('#cards [data-cat="tech"] a[href="#tech-hub"]').click()
+        screen = page.locator("#categoryScreen")
+        screen.wait_for(state="visible", timeout=4000)
+
+        store_grid = screen.locator('[data-clone-id="asStoreGrid"]')
+        dynamic = store_grid.locator(".as-store-download-card")
+        dynamic.wait_for(state="attached", timeout=4000)
+        if "AS Test Game" not in dynamic.inner_text():
+            raise AssertionError("The cloned AS STORE screen did not include the loaded catalog item")
+
+        games_filter = screen.locator('[data-store-filter="games"]')
+        if not games_filter.is_visible():
+            raise AssertionError("Games filter is not visible inside the mobile category screen")
+        games_filter.click()
         if dynamic.evaluate("(e) => e.hidden"):
             raise AssertionError("Dynamic game disappeared after selecting games filter")
-        hidden_android = page.locator('#asStoreGrid [data-store-category="android"]')
+        hidden_android = store_grid.locator('[data-store-category~="android"]')
         if hidden_android.count() and not hidden_android.first.evaluate("(e) => e.hidden"):
             raise AssertionError("Android-only item remained visible under games filter")
 
-        search = page.locator("#asStoreSearch")
+        search = screen.locator('[data-clone-id="asStoreSearch"]')
         search.fill("AS Test Game")
         if dynamic.evaluate("(e) => e.hidden"):
             raise AssertionError("Search hid the matching dynamic catalog item")
-        visible = page.locator("#asStoreGrid [data-store-category]:not([hidden])")
+        visible = store_grid.locator('[data-store-category]:not([hidden])')
         if visible.count() != 1:
             raise AssertionError(f"Expected exactly one matching store card, found {visible.count()}")
 
         search.fill("no-such-store-item")
         if visible.count() != 0:
             raise AssertionError("Non-matching search should hide all store cards")
-        if "ما لقينا نتائج" not in page.locator("#asStoreStatus").inner_text():
+        if "ما لقينا نتائج" not in screen.locator('[data-clone-id="asStoreStatus"]').inner_text():
             raise AssertionError("Empty-search feedback is missing")
 
         if errors:
@@ -71,4 +85,4 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         browser.close()
     server.shutdown()
 
-print("AS STORE mobile test passed: mocked catalog rendering, dynamic category filtering, search, and empty state.")
+print("AS STORE mobile test passed: real category navigation, cloned catalog, visible filters, search, and empty state.")
