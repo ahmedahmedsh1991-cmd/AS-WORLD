@@ -1341,7 +1341,7 @@ function loadSectionNewsTicker(copy,targetId){
  const track=document.createElement('div');track.className='news-ticker-track';
  const loading=document.createElement('span');loading.className='news-ticker-item';loading.textContent='جارٍ تحميل العناوين…';track.append(loading);
  windowEl.append(track);ticker.append(heading,windowEl);
- const firstHead=copy.querySelector('.section-head');copy.insertBefore(ticker,firstHead||copy.firstChild);
+ copy.prepend(ticker);
  fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('feed unavailable');return response.json()}).then(data=>{
   const items=(Array.isArray(data.items)?data.items:[]).filter(item=>item&&item.title&&item.url&&/^https:\/\//i.test(item.url));
   const rule=rules[targetId];
@@ -1431,7 +1431,7 @@ function openCategory(targetId,customTitle,portalMode=false){
    const intro=document.createElement('p');intro.className='portal-page-intro';intro.textContent=selectedDailyBriefPortal==='iraq'?'أخبار العراق فقط: السياسة والمحافظات والرياضة والاقتصاد والتكنولوجيا وسائر الشؤون العراقية.':'أخبار العالم فقط: السياسة الدولية والاقتصاد والرياضة والتكنولوجيا والعلوم وسائر الأخبار الدولية.';
    const filters=brief.querySelector('.daily-brief-filters');
    if(filters){filters.replaceChildren();const topics=selectedDailyBriefPortal==='iraq'?['الكل','السياسة','المحافظات','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم']:['الكل','السياسة','الرياضة','الاقتصاد','التكنولوجيا','العلوم','العالم'];topics.forEach((topic,index)=>{const button=document.createElement('button');button.type='button';button.className='daily-brief-filter'+(index===0?' active':'');button.dataset.briefCategory=topic;button.textContent=topic;filters.append(button)})}
-   brief.insertBefore(intro,brief.querySelector('.daily-brief-note'));
+   const note=brief.querySelector('.daily-brief-note');if(note&&note.parentElement===brief)brief.insertBefore(intro,note);else brief.prepend(intro);
   }
  }
  copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);
