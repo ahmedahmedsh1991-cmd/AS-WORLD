@@ -37,7 +37,7 @@ ALLOWED_LEAGUES = {
     "spanish la liga", "la liga", "laliga",
     "italian serie a", "serie a",
     "iraq stars league", "iraqi stars league", "iraq premier league",
-    "iraqi premier league", "iraq division one", "iraqi league",
+    "iraqi premier league", "iraqi league",
 }
 
 
