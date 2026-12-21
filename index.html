@@ -403,6 +403,11 @@ body.category-screen-open{overflow:hidden}
 .as-store-foot{margin-top:14px;padding:11px 13px;border:1px solid rgba(214,182,109,.25);border-radius:11px;color:#d9c99f;background:#d6b66d0b;font-size:11px;line-height:1.8}
 @media(max-width:430px){.as-store{padding:13px}.as-store-grid{grid-template-columns:1fr}.as-store-card p{min-height:0}.as-store-heading h3{font-size:22px}}
 
+/* AS STORE brand marks: consistent image tiles with resilient text fallback */
+.as-store-card-icon{position:relative;display:grid;place-items:center;overflow:hidden;width:52px;height:52px;padding:7px;border:1px solid rgba(214,182,109,.34);border-radius:14px;background:linear-gradient(145deg,#1b3d5d,#0b1d31)}
+.as-store-card-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.as-store-card-icon .as-store-icon-fallback{display:grid;place-items:center;width:100%;height:100%;color:#f1d99d;font-size:19px;font-weight:900;letter-spacing:-.5px}
+.as-store-card-icon img[hidden],.as-store-card-icon .as-store-icon-fallback[hidden]{display:none}
 /* AS STORE polish: clearer app tiles, touch targets, and responsive catalog */
 .as-store-card{position:relative;display:flex;flex-direction:column;min-height:100%;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .as-store-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65}
@@ -2554,6 +2559,35 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
   apply();
  }));
  apply();
+})();
+// إظهار علامات تعريف بصرية للمصادر المعروفة مع بديل نصي إذا تعذر تحميل الصورة.
+(function decorateASStoreBrandMarks(){
+ const root=document.getElementById('asStoreGrid');
+ if(!root)return;
+ const brands={
+  'F-Droid':['f-droid.org','FD'],'Google Play':['play.google.com','▶'],'Firefox':['mozilla.org','Fx'],
+  'VLC':['videolan.org','VLC'],'Steam':['store.steampowered.com','S'],'itch.io':['itch.io','itch'],
+  'GitHub Releases':['github.com','GH'],'Signal':['signal.org','S'],'Telegram':['telegram.org','✈'],
+  'Mindustry':['mindustrygame.github.io','M'],'Luanti':['luanti.org','L'],
+  'SuperTuxKart':['supertuxkart.net','ST'],'Krita':['krita.org','K'],'Blender':['blender.org','B'],
+  'LibreOffice':['libreoffice.org','LO'],'0 A.D.':['play0ad.com','0A'],'The Battle for Wesnoth':['wesnoth.org','W']
+ };
+ function apply(scope){
+  (scope||root).querySelectorAll('.as-store-card').forEach(card=>{
+   const title=card.querySelector('h4')?.textContent?.trim();
+   const brand=brands[title];if(!brand)return;
+   const tile=card.querySelector('.as-store-card-icon');if(!tile||tile.dataset.brandReady==='1')return;
+   tile.dataset.brandReady='1';tile.textContent='';
+   const fallback=document.createElement('span');fallback.className='as-store-icon-fallback';fallback.textContent=brand[1];fallback.setAttribute('aria-hidden','true');
+   const img=document.createElement('img');img.alt=title+' logo';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.hidden=true;
+   img.addEventListener('load',()=>{img.hidden=false;fallback.hidden=true});
+   img.addEventListener('error',()=>{img.remove()});
+   img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(brand[0])+'&sz=128';
+   tile.append(img,fallback);
+  });
+ }
+ apply(root);
+ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1){if(node.matches?.('.as-store-card'))apply(node);apply(node)}}))).observe(root,{childList:true,subtree:true});
 })();
 // تحميل الملفات المنشورة في AS STORE من قاعدة البيانات وروابط التخزين المباشر.
 (function loadASStoreDownloads(){
