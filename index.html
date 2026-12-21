@@ -20,7 +20,33 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AS WORLD | العالم بين يديك">
 <meta name="twitter:description" content="بوابتك العربية لاكتشاف الأخبار والخدمات والأدوات الرقمية.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AS WORLD","url":"https://ahmedahmedsh1991-cmd.github.io/AS-WORLD/","inLanguage":"ar","description":"بوابة عربية تجمع مصادر المعرفة والخدمات والأدوات الرقمية."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AS WORLD","url":"https://ahmedahmedsh1991-cmd.github.io/AS-WORLD/","inLanguage":"ar","description":"بوابة عربية تجمع مصادر المعرفة والخدمات والأدوات الرقمية."}
+// صفحات تفاصيل عناصر AS STORE، تعمل أيضاً داخل نسخة القسم على الهاتف.
+(function initASStoreDetails(){
+ const modal=document.getElementById('asStoreDetail');if(!modal)return;
+ const title=modal.querySelector('#asStoreDetailTitle'),category=modal.querySelector('#asStoreDetailCategory'),description=modal.querySelector('#asStoreDetailDescription'),link=modal.querySelector('#asStoreDetailLink');
+ let lastFocus=null;
+ function decorate(scope){
+  const cards=[...(scope.matches?.('.as-store-card')?[scope]:[]),...scope.querySelectorAll('.as-store-card')];
+  cards.forEach(card=>{if(card.querySelector('.as-store-detail-button'))return;const button=document.createElement('button');button.type='button';button.className='as-store-detail-button';button.textContent='عرض التفاصيل';button.setAttribute('aria-label','عرض تفاصيل '+(card.querySelector('h4')?.textContent?.trim()||'العنصر'));card.append(button);});
+ }
+ decorate(document);
+ const grid=document.getElementById('asStoreGrid');if(grid)new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)decorate(node)}))).observe(grid,{childList:true,subtree:true});
+ function close(){modal.hidden=true;document.body.classList.remove('as-store-detail-open');if(lastFocus?.isConnected)lastFocus.focus();}
+ document.addEventListener('click',event=>{
+  const closeButton=event.target.closest('[data-store-detail-close]');if(closeButton){close();return;}
+  if(event.target===modal){close();return;}
+  const button=event.target.closest('.as-store-detail-button');if(!button)return;
+  const card=button.closest('.as-store-card');if(!card)return;
+  const anchor=card.querySelector('a[href]');const name=card.querySelector('h4')?.textContent?.trim()||'عنصر من AS STORE';
+  title.textContent=name;category.textContent=card.querySelector('.as-store-type')?.textContent?.trim()||'من متجر AS STORE';
+  const paragraphs=[...card.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);description.textContent=paragraphs.join(' • ')||'معلومات هذا العنصر متاحة عبر الرابط المرفق.';
+  if(anchor){link.href=anchor.href;link.textContent=anchor.textContent.trim()||'فتح الرابط ↗';link.hidden=false;}else{link.hidden=true;}
+  lastFocus=button;modal.hidden=false;document.body.classList.add('as-store-detail-open');modal.querySelector('[data-store-detail-close]').focus();
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)close();});
+})();
+</script>
 <title>AS WORLD | العالم بين يديك</title>
 <style>
 :root{--bg:#071426;--panel:#0d2038;--panel2:#102945;--line:#24415f;--text:#f3f7fc;--muted:#a9bad0;--blue:#4da3ff;--gold:#d6b66d;--silver:#c8d4e2}
@@ -903,6 +929,20 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 #as-store .as-store-tools{display:block!important;visibility:visible!important;opacity:1!important}
 #as-store .as-store-filters{display:flex!important;visibility:visible!important;opacity:1!important;overflow-x:auto!important;min-height:46px}
 #as-store .as-store-filter{display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;min-height:40px;position:relative}
+
+/* AS STORE detail view */
+.as-store-detail-button{display:block;width:100%;margin-top:12px;padding:9px 12px;border:1px solid rgba(214,182,109,.48);border-radius:10px;background:#173653;color:#f3f7fc;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.as-store-detail-button:hover,.as-store-detail-button:focus-visible{background:#20496f;border-color:var(--gold);outline:2px solid transparent}
+.as-store-detail[hidden]{display:none!important}
+.as-store-detail{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:rgba(1,8,16,.78);backdrop-filter:blur(7px)}
+.as-store-detail-panel{width:min(100%,520px);max-height:min(82vh,720px);overflow:auto;border:1px solid rgba(214,182,109,.5);border-radius:20px;padding:20px;background:linear-gradient(145deg,#142f4b,#07182b);box-shadow:0 24px 80px #0009}
+.as-store-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.as-store-detail-head h3{margin:0;font-size:21px}
+.as-store-detail-close{border:1px solid var(--line);border-radius:10px;background:#0a2036;color:#fff;padding:8px 12px;font:inherit;cursor:pointer}
+.as-store-detail-panel p{color:var(--muted);line-height:1.9;font-size:14px}
+.as-store-detail-category{color:var(--gold)!important;font-size:12px!important}
+.as-store-detail-link{display:block;margin-top:16px;padding:12px 15px;border-radius:11px;background:linear-gradient(135deg,#318ce5,#1764b1);color:#fff;text-align:center;font-weight:700}
+body.as-store-detail-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -2699,5 +2739,14 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
 
 
 </script>
+
+<div class="as-store-detail" id="asStoreDetail" hidden role="dialog" aria-modal="true" aria-labelledby="asStoreDetailTitle">
+ <div class="as-store-detail-panel">
+  <div class="as-store-detail-head"><h3 id="asStoreDetailTitle">تفاصيل العنصر</h3><button class="as-store-detail-close" type="button" data-store-detail-close aria-label="إغلاق">إغلاق ✕</button></div>
+  <p class="as-store-detail-category" id="asStoreDetailCategory"></p>
+  <p id="asStoreDetailDescription"></p>
+  <a class="as-store-detail-link" id="asStoreDetailLink" href="#" target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي ↗</a>
+ </div>
+</div>
 </body>
 </html>
