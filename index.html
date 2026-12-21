@@ -2030,6 +2030,27 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
  }));
  apply();
 })();
+// تحميل الملفات المنشورة في AS STORE من قاعدة البيانات وروابط التخزين المباشر.
+(function loadASStoreDownloads(){
+ const grid=document.getElementById('asStoreGrid'),status=document.getElementById('asStoreStatus');
+ if(!grid||!status)return;
+ const endpoint=ASW_SUPABASE_URL+'/rest/v1/as_store_downloads?select=id,title,description,category,version,compatibility,file_path,file_size_bytes,sha256&is_active=eq.true&order=created_at.desc&limit=100';
+ const storageBase=ASW_SUPABASE_URL+'/storage/v1/object/public/as-store-downloads/';
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const size=v=>{let n=Number(v);if(!Number.isFinite(n)||n<=0)return '';const u=['بايت','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++;}return (i?n.toFixed(1):Math.round(n))+' '+u[i];};
+ fetch(endpoint,{headers:aswHeaders(),cache:'no-store'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(items=>{
+  if(!Array.isArray(items))throw Error('invalid');
+  items.forEach(item=>{
+   if(!item.file_path||!item.title)return;
+   const url=storageBase+String(item.file_path).split('/').map(encodeURIComponent).join('/');
+   const details=[item.version?'الإصدار: '+item.version:'',item.compatibility?'التوافق: '+item.compatibility:'',size(item.file_size_bytes)?'الحجم: '+size(item.file_size_bytes):''].filter(Boolean).join(' • ');
+   const card=document.createElement('article');card.className='as-store-card as-store-download-card';card.dataset.storeCategory=String(item.category||'android');
+   card.innerHTML='<span class="as-store-type">تنزيل مباشر من AS STORE</span><div class="as-store-card-icon" aria-hidden="true">⬇️</div><h4>'+esc(item.title)+'</h4><p>'+esc(item.description||'ملف متاح للتنزيل من متجر AS STORE.')+'</p>'+(details?'<p class="as-store-download-meta">'+esc(details)+'</p>':'')+(item.sha256?'<p class="as-store-download-hash">SHA-256: '+esc(item.sha256)+'</p>':'')+'<a href="'+url+'" download rel="noopener">تنزيل الآن ↓</a>';
+   grid.prepend(card);
+  });
+  status.textContent=items.length?'ملفات التنزيل المباشر المنشورة: '+items.length:'لا توجد ملفات تنزيل مباشر منشورة حالياً. ستظهر هنا تلقائياً بعد رفع أول ملف واعتماده.';
+ }).catch(()=>{status.textContent='تعذر تحميل قائمة التنزيلات حالياً. جرّب تحديث الصفحة لاحقاً.';});
+})();
 // بحث وتصنيف دليل التكنولوجيا محلياً دون إرسال بيانات البحث لخدمة خارجية.
 (function initTechDirectory(){
  const grid=document.getElementById('techDirectoryGrid');
