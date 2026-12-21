@@ -870,6 +870,13 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 /* توحيد حجم خط الساعة والتاريخ على الهاتف */
 #heroClock .mini-clock-time,#heroClock .mini-clock-date{font-size:12px!important}
 @media(min-width:521px){#heroClock .mini-clock-time,#heroClock .mini-clock-date{font-size:13px!important}}
+
+/* Integrated Iraq and world news scope */
+.news-scope-note{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px auto 20px;padding:12px 16px;border:1px solid #d8bd7a55;border-radius:4px;background:linear-gradient(100deg,#0a1929,#112b45,#0a1929);color:#e7d39f;text-align:center}
+.news-scope-note span{font-weight:700;font-size:14px;letter-spacing:.2px}
+.news-scope-note i{width:1px;height:19px;background:#d8bd7a77}
+.news-scope-note small{flex-basis:100%;color:#aebdcd;font-size:11px}
+#sections{scroll-margin-top:100px}
 </style>
 </head>
 <body>
@@ -877,7 +884,7 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
 <button type="button" class="menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-expanded="false">☰</button>
-<nav class="menu" id="siteMenu"><a href="#my-business">أعمالنا</a><a href="#daily-tools">الخدمات اليومية</a><a href="#finance-tools">المال والأعمال</a><a href="#career-hub">العمل</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#entertainment-hub">الترفيه</a><a href="#learning-hub">التعلم</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#sports-hub">الرياضة</a><a href="#latest-news">آخر الأخبار</a><a href="#visitor-community">آراء الزوار</a><a href="#news-live">البث المباشر</a><a href="#news-sources">المصادر</a><a href="#sections">الأقسام</a><a href="#tools">أدوات مفيدة</a><a href="#about">عن الموقع</a></nav>
+<nav class="menu" id="siteMenu"><a href="#latest-news">الأخبار العراقية والعالمية</a><a href="#sports-hub">الرياضة</a><a href="#career-hub">الوظائف</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#tech-hub">التكنولوجيا وAS STORE</a><a href="#learning-hub">التعلم</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#finance-tools">المال والأعمال</a><a href="#daily-tools">الخدمات اليومية</a><a href="#health-hub">الصحة</a><a href="#entertainment-hub">الترفيه</a><a href="#travel-hub">السفر</a><a href="#shopping-hub">التسوق</a><a href="#cars-hub">السيارات</a><a href="#food-hub">الطبخ</a><a href="#my-business">أعمالنا</a><a href="#visitor-community">آراء الزوار</a><a href="#sections">دليل الأقسام</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="hero">
@@ -909,10 +916,7 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
   <span class="year-star star-a">✧</span><span class="year-star star-b">✦</span><span class="year-star star-c">✧</span>
  </div>
 </section>
-<div class="world-portals" aria-label="بوابتا العراق والعالم">
-<a class="world-portal iraq-portal" href="#latest-news" data-brief-portal="iraq"><span class="world-portal-icon">🇮🇶</span><span><strong>بوابة العراق</strong><small>أخبار المحافظات والاقتصاد والرياضة والخدمات</small></span><b>←</b></a>
-<a class="world-portal global-portal" href="#latest-news" data-brief-portal="world"><span class="world-portal-icon">🌍</span><span><strong>بوابة العالم</strong><small>أخبار دولية وتقنية واقتصاد وعلوم ورياضة</small></span><b>←</b></a>
-</div>
+<div class="news-scope-note" aria-label="نطاق الأخبار"><span>🇮🇶 العراق</span><i></i><span>🌍 العالم</span><small>اختر نطاق التغطية من موجز اليوم داخل قسم الأخبار.</small></div>
 
 <section id="sections">
 <div class="section-head"><div><h2>استكشف الأقسام</h2><p>اختر المجال الذي تريد الوصول إليه.</p></div></div>
@@ -941,25 +945,24 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 </div>
 <div class="grid" id="cards">
 <article class="card" data-cat="news"><div class="ico">📰</div><span class="tag">الأخبار والسياسة</span><h3>الأخبار والسياسة</h3><p>آخر أخبار العراق والعالم والاقتصاد من مصادر معروفة.</p><a href="#latest-news">استكشف الأخبار ←</a></article>
-<article class="card" data-cat="sports"><div class="ico">🏆</div><span class="tag">الرياضة والنتائج</span><h3>الرياضة والنتائج</h3><p>مواعيد المباريات والنتائج والبطولات والأخبار الرياضية.</p><a href="#sports-hub">افتح عالم الرياضة ←</a></article>
-<article class="card" data-cat="religion"><div class="ico">📖</div><span class="tag">الدين والثقافة الإسلامية</span><h3>الدين الإسلامي ومصادره المتنوعة</h3><p>القرآن الكريم والتفسير والحديث والفقه ومواقيت الصلاة ومصادر متنوعة من المدارس الإسلامية السنية والشيعية، مع توضيح مصدر كل مادة.</p><a href="#religion-hub" >افتح القسم ←</a></article>
-<article class="card" data-cat="ai"><div class="ico">✧</div><span class="tag">الذكاء الاصطناعي</span><h3>الذكاء الاصطناعي</h3><p>أدوات تساعدك في الكتابة والتعلم والبحث والإبداع.</p><a href="#ai-tools">اكتشف أدوات الذكاء الاصطناعي ←</a></article>
-<article class="card" data-cat="learn"><div class="ico">🎓</div><span class="tag">التعليم والدراسة</span><h3>التعليم والدراسة</h3><p>مصادر التعلم والدورات والمهارات والدراسة.</p><a href="#learning-hub">ابدأ التعلم ←</a></article>
 <article class="card" data-cat="jobs"><div class="ico">💼</div><span class="tag">الوظائف والعمل</span><h3>الوظائف والعمل</h3><p>منصات البحث عن الوظائف والفرص المهنية.</p><a href="#career-hub" >استكشف الوظائف ←</a></article>
+<article class="card" data-cat="ai"><div class="ico">✧</div><span class="tag">الذكاء الاصطناعي</span><h3>الذكاء الاصطناعي</h3><p>أدوات تساعدك في الكتابة والتعلم والبحث والإبداع.</p><a href="#ai-tools">اكتشف أدوات الذكاء الاصطناعي ←</a></article>
+<article class="card" data-cat="tech"><div class="ico">💻</div><span class="tag">التكنولوجيا والإنترنت</span><h3>التكنولوجيا والإنترنت</h3><p>تطبيقات وألعاب وبث رياضي وبرمجة وأدوات مطورين وأخبار التقنية.</p><a href="#tech-hub">استكشف مركز التقنية ←</a></article>
+<article class="card" data-cat="learn"><div class="ico">🎓</div><span class="tag">التعليم والدراسة</span><h3>التعليم والدراسة</h3><p>مصادر التعلم والدورات والمهارات والدراسة.</p><a href="#learning-hub">ابدأ التعلم ←</a></article>
+<article class="card" data-cat="sports"><div class="ico">🏆</div><span class="tag">الرياضة والنتائج</span><h3>الرياضة والنتائج</h3><p>مواعيد المباريات والنتائج والبطولات والأخبار الرياضية.</p><a href="#sports-hub">افتح عالم الرياضة ←</a></article>
 <article class="card" data-cat="business"><div class="ico">💰</div><span class="tag">المال والأعمال</span><h3>المال والأعمال</h3><p>مصادر تثقيف مالي وأدوات لتنظيم الأعمال والأفكار.</p><a href="#finance-tools">مصادر المال والأعمال ←</a></article>
 <article class="card" data-cat="tools"><div class="ico">🧮</div><span class="tag">الحاسبات والتحويلات</span><h3>الحاسبات والتحويلات</h3><p>حاسبات النسب والربح والخصم وتحويل الوحدات.</p><a href="#daily-tools" >افتح الحاسبات ←</a></article>
 <article class="card" data-cat="health"><div class="ico">♥</div><span class="tag">الصحة والمعلومات</span><h3>الصحة والمعلومات</h3><p>معلومات توعوية عامة من جهات صحية موثوقة.</p><a href="#health-hub">مصادر صحية ←</a></article>
+<article class="card" data-cat="religion"><div class="ico">📖</div><span class="tag">الدين والثقافة الإسلامية</span><h3>الدين الإسلامي ومصادره المتنوعة</h3><p>القرآن الكريم والتفسير والحديث والفقه ومواقيت الصلاة ومصادر متنوعة من المدارس الإسلامية السنية والشيعية، مع توضيح مصدر كل مادة.</p><a href="#religion-hub" >افتح القسم ←</a></article>
+<article class="card" data-cat="fun"><div class="ico">🎮</div><span class="tag">الألعاب والترفيه</span><h3>الألعاب والترفيه</h3><p>منصات الألعاب والفيديو والثقافة والترفيه.</p><a href="#entertainment-hub" >افتح الترفيه ←</a></article>
 <article class="card" data-cat="travel"><div class="ico">✈</div><span class="tag">السفر والسياحة</span><h3>السفر والسياحة</h3><p>استكشف الوجهات ومعلومات السفر وخيارات الإقامة.</p><a href="#travel-hub">استكشف السفر ←</a></article>
-<article class="card" data-cat="food"><div class="ico">🍽</div><span class="tag">الطبخ والوصفات</span><h3>الطبخ والوصفات</h3><p>وصفات وأفكار للطعام وطرق التحضير.</p><a href="#food-hub">اكتشف الوصفات ←</a></article>
 <article class="card" data-cat="shopping"><div class="ico">🛍</div><span class="tag">التسوق والمنتجات</span><h3>التسوق والمنتجات</h3><p>ابحث عن المنتجات وقارن المعلومات قبل الشراء.</p><a href="#shopping-hub">ابحث عن المنتجات ←</a></article>
 <article class="card" data-cat="cars"><div class="ico">🚗</div><span class="tag">السيارات والنقل</span><h3>السيارات والنقل</h3><p>معلومات عن السيارات والمواصفات والسلامة والصيانة.</p><a href="#cars-hub">عالم السيارات ←</a></article>
-<article class="card" data-cat="tech"><div class="ico">💻</div><span class="tag">التكنولوجيا والإنترنت</span><h3>التكنولوجيا والإنترنت</h3><p>تطبيقات وألعاب وبث رياضي وبرمجة وأدوات مطورين وأخبار التقنية.</p><a href="#tech-hub">استكشف مركز التقنية ←</a></article>
-<article class="card" data-cat="fun"><div class="ico">🎮</div><span class="tag">الألعاب والترفيه</span><h3>الألعاب والترفيه</h3><p>منصات الألعاب والفيديو والثقافة والترفيه.</p><a href="#entertainment-hub" >افتح الترفيه ←</a></article>
+<article class="card" data-cat="food"><div class="ico">🍽</div><span class="tag">الطبخ والوصفات</span><h3>الطبخ والوصفات</h3><p>وصفات وأفكار للطعام وطرق التحضير.</p><a href="#food-hub">اكتشف الوصفات ←</a></article>
 <article class="card" data-cat="music"><div class="ico">♫</div><span class="tag">الموسيقى والصوتيات</span><h3>الموسيقى والصوتيات</h3><p>منصات الصوتيات والبودكاست والمحتوى الصوتي.</p><a href="#music-hub">استكشف الصوتيات ←</a></article>
 <article class="card" data-cat="design"><div class="ico">🎨</div><span class="tag">التصميم والإبداع</span><h3>التصميم والإبداع</h3><p>أدوات التصميم وصناعة المحتوى والعروض.</p><a href="#design-hub">ابدأ التصميم ←</a></article>
 <article class="card" data-cat="language"><div class="ico">文</div><span class="tag">الترجمة واللغات</span><h3>الترجمة واللغات</h3><p>الترجمة والقواميس ومصادر تعلم اللغات.</p><a href="#language-hub">افتح الترجمة ←</a></article>
 <article class="card" data-cat="places"><div class="ico">📍</div><span class="tag">الأماكن والخدمات</span><h3>الأماكن والخدمات</h3><p>اكتشف الأماكن والخدمات عبر الخرائط.</p><a href="#places-hub">افتح الخرائط ←</a></article>
-
 </div><div class="empty" id="empty">ما لقينا نتائج مطابقة في دليل الموقع.</div>
 <div id="webSearchFallback" class="notice" style="display:none">
 لم نجد نتيجة مطابقة داخل دليل AS WORLD. يمكنك البحث عن العبارة نفسها في الويب:
@@ -1087,7 +1090,7 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 </section>
 
 <section id="news-sources">
-<div class="section-head"><div><h2>مصادر الأخبار</h2><p>تابع آخر الأخبار من مؤسسات إعلامية معروفة، وافتح المصدر لقراءة التفاصيل.</p></div></div>
+<div class="section-head"><div><h2>مصادر الأخبار العراقية والعالمية</h2><p>مصادر متنوعة لمتابعة أخبار العراق والعالم، وافتح المصدر لقراءة التفاصيل.</p></div></div>
 <div class="grid">
 <article class="card"><div class="ico">🇮🇶</div><span class="tag">مصدر عراقي رسمي</span><h3>وكالة الأنباء العراقية</h3><p>الأخبار الرسمية والمحلية والاقتصادية من وكالة الأنباء العراقية.</p><a href="https://ina.iq/" target="_blank" rel="noopener noreferrer">زيارة وكالة الأنباء العراقية ←</a></article>
 <article class="card"><div class="ico">◉</div><span class="tag">تغطية عراقية وإقليمية</span><h3>شفق نيوز</h3><p>متابعة الأخبار والتقارير المتعلقة بالعراق والمنطقة.</p><a href="https://www.shafaq.com/ar/" target="_blank" rel="noopener noreferrer">زيارة شفق نيوز ←</a></article>
@@ -1445,6 +1448,24 @@ section:not(#sections) .section-head h2{font-family:Georgia,Tahoma,serif;font-we
 <div class="notice">تُنشر التعليقات مباشرة دون انتظار موافقة. لا تكتب معلومات شخصية أو أرقام هواتف أو كلمات مرور. الإعجاب الواحد يُسجّل مرة واحدة لكل متصفح.</div>
 </section>
 <section id="privacy-hub"><div class="section-head"><div><h2>الخصوصية والاستخدام</h2><p>معلومات واضحة حول طريقة استخدام الموقع.</p></div></div><div class="grid"><article class="card"><div class="ico">🔒</div><h3>البحث داخل الموقع</h3><p>عبارات البحث في دليل الأقسام تتم معالجتها داخل صفحة الموقع لعرض النتائج، ولا يتطلب استخدامها إنشاء حساب.</p></article><article class="card"><div class="ico">↗</div><h3>الروابط والمحتوى الخارجي</h3><p>الأخبار تفتح مصادرها الأصلية، ومشغل القنوات يعرض محتوى YouTube المضمّن عند استخدامه. قد تتلقى هذه الجهات بيانات تقنية وفق سياساتها؛ راجع سياسة كل جهة عند فتح محتواها.</p></article><article class="card"><div class="ico">ℹ️</div><h3>دقة المعلومات</h3><p>نبذل جهداً لتنظيم الروابط والعناوين، لكن لا نضمن استمرار الخدمات أو دقة محتوى الجهات الخارجية؛ تحقق دائماً من المصدر الأصلي.</p></article></div><div class="notice">لا تدخل كلمات المرور أو بيانات البطاقات أو المعلومات الشخصية الحساسة في أي نموذج أو رابط ما لم تتحقق من هوية الجهة الخارجية وأمان موقعها.</div></section>
+
+<script>
+/* AS WORLD editorial order: preserve section nodes, IDs, and their existing behaviors. */
+(function(){
+ const main=document.getElementById('main-content');
+ const directory=document.getElementById('sections');
+ if(!main||!directory)return;
+ const order=['latest-news','news-sources','sports-hub','career-hub','ai-tools','tech-hub','learning-hub','religion-hub','finance-tools','daily-tools','tools','health-hub','entertainment-hub','travel-hub','shopping-hub','cars-hub','food-hub','my-business','about','visitor-community','privacy-hub'];
+ let anchor=directory;
+ order.forEach(id=>{
+  const node=document.getElementById(id);
+  if(node&&node.parentElement===main){
+   main.insertBefore(node,anchor.nextSibling);
+   anchor=node;
+  }
+ });
+})();
+</script>
 </main>
 <footer><div class="wrap foot"><span>© <span id="copyrightYear">2026</span> AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
 <script>
