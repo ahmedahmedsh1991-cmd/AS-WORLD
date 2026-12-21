@@ -314,6 +314,16 @@ body.category-screen-open{overflow:hidden}
 @media(max-width:430px){.tv-channel-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tv-channel{min-width:0;padding:10px 8px;gap:7px;font-size:13px}.tv-channel span:last-child{min-width:0}.tv-channel small{font-size:10px}.sports-shortcuts{grid-template-columns:1fr}}
 
 
+/* دليل التكنولوجيا: بحث وتصنيفات متوافقة مع الهاتف */
+.tech-directory-tools{margin:14px 0 18px;padding:15px;border:1px solid rgba(214,182,109,.32);border-radius:16px;background:rgba(13,35,57,.72)}
+.tech-directory-tools label{display:block;margin-bottom:8px;color:var(--text);font-weight:700;font-size:14px}
+.tech-directory-tools input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#071426;color:var(--text);font:inherit;outline-offset:3px}
+.tech-filter-row{display:flex;gap:8px;overflow-x:auto;padding:12px 1px 5px;scrollbar-width:thin}
+.tech-filter{flex:0 0 auto;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#0a2036;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.tech-filter.active{background:linear-gradient(135deg,#173d64,#244b70);border-color:var(--gold);color:#fff;font-weight:700}
+.tech-directory-status{margin:8px 0 0;color:var(--muted);font-size:12px}
+#techDirectoryGrid .card[hidden]{display:none!important}
+@media(max-width:430px){.tech-directory-tools{padding:12px}.tech-filter{padding:8px 11px}}
 /* لوحة مباريات AS WORLD */
 .sports-board{margin:18px 0 22px;padding:17px;border:1px solid rgba(214,182,109,.45);border-radius:19px;background:linear-gradient(145deg,#132f4d,#081a2d);box-shadow:0 12px 30px #0002}
 .sports-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -873,18 +883,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section id="cars-hub"><div class="section-head"><div><h2>السيارات والنقل</h2><p>مصادر مواصفات السيارات والسلامة والصيانة.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🚘</div><span class="tag">دليل السيارات</span><h3>معلومات السيارات</h3><p>ابحث عن مواصفات ومراجعات السيارات.</p><a href="https://www.edmunds.com/" target="_blank" rel="noopener noreferrer">استكشف السيارات ←</a></article>
 <article class="card"><div class="ico">🛡️</div><span class="tag">السلامة المرورية</span><h3>سلامة المركبات</h3><p>معلومات سلامة المركبات والاستدعاءات من جهة رسمية.</p><a href="https://www.nhtsa.gov/" target="_blank" rel="noopener noreferrer">مصدر السلامة ←</a></article></div></section>
-<section id="tech-hub"><div class="section-head"><div><h2>التكنولوجيا والإنترنت</h2><p>مركز التطبيقات والألعاب والبث الرياضي والبرمجة وأدوات المطورين، إلى جانب أخبار التقنية والأمان الرقمي.</p></div></div><div class="grid">
-<article class="card"><div class="ico">📺</div><span class="tag">البث الرياضي والمشاهدة</span><h3>منصات البث الرياضي الرسمية</h3><p>تابع المباريات والبطولات عبر خدمات البث والناقلين الرسميين. يختلف توفر المحتوى حسب البلد والاشتراك وحقوق النقل.</p><a href="https://www.tod.tv/" target="_blank" rel="noopener noreferrer">زيارة TOD ←</a></article>
-<article class="card"><div class="ico">⚽</div><span class="tag">رياضة مجانية ومحتوى رسمي</span><h3>FIFA+</h3><p>منصة FIFA لمتابعة محتوى كرة القدم ومباريات وأفلام ووثائقيات مختارة حسب التوفر الجغرافي.</p><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener noreferrer">افتح FIFA+ ←</a></article>
-<article class="card"><div class="ico">🏟️</div><span class="tag">بطولات كرة القدم</span><h3>UEFA.tv</h3><p>محتوى فيديو وأخبار وملخصات من مسابقات الاتحاد الأوروبي، مع اختلاف المحتوى المباشر حسب الحقوق والمنطقة.</p><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer">افتح UEFA.tv ←</a></article>
-<article class="card"><div class="ico">📱</div><span class="tag">تطبيقات أندرويد مفتوحة المصدر</span><h3>F-Droid</h3><p>كتالوج تطبيقات أندرويد مفتوحة المصدر، مع معلومات عن المصدر والتحديثات والتراخيص.</p><a href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">استكشف التطبيقات ←</a></article>
-<article class="card"><div class="ico">🧩</div><span class="tag">برامج ومشاريع المطورين</span><h3>GitHub Releases</h3><p>صفحات الإصدارات الرسمية للمشاريع مفتوحة المصدر؛ تحقق من اسم المطور والتوقيع ومتطلبات النظام قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن المشاريع ←</a></article>
-<article class="card"><div class="ico">🎮</div><span class="tag">ألعاب الكمبيوتر</span><h3>Steam</h3><p>منصة ألعاب للكمبيوتر تعرض الألعاب المجانية والمدفوعة وصفحات المطورين الرسمية.</p><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">زيارة متجر Steam ←</a></article>
-<article class="card"><div class="ico">🧑‍💻</div><span class="tag">تعلم التقنية</span><span class="tag">تعلم التقنية</span><h3>Google for Developers</h3><p>وثائق ودروس وأدوات للمطورين للتعرف على تقنيات الويب والتطبيقات.</p><a href="https://developers.google.com/" target="_blank" rel="noopener noreferrer">افتح Google Developers ←</a></article>
-<article class="card"><div class="ico">🌐</div><span class="tag">معايير الويب</span><h3>W3C</h3><p>تعرف على المعايير والمواصفات المفتوحة التي تساعد على جعل تقنيات الويب متوافقة للجميع.</p><a href="https://www.w3.org/standards/" target="_blank" rel="noopener noreferrer">استكشف معايير الويب ←</a></article>
-<article class="card"><div class="ico">🔐</div><span class="tag">الأمان الرقمي</span><h3>Cybersecurity CISA</h3><p>إرشادات توعوية لحماية الحسابات والأجهزة والتعامل الآمن مع الإنترنت.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">تعرف على الأمان الرقمي ←</a></article>
-<article class="card"><div class="ico">☁️</div><span class="tag">شبكات الإنترنت</span><h3>Cloudflare Learning</h3><p>شروحات مبسطة عن الإنترنت والشبكات وDNS وأساسيات الحماية.</p><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">استكشف مكتبة التعلم ←</a></article>
-</div></section>
+<section id="tech-hub"><div class="section-head"><div><h2>التكنولوجيا والإنترنت</h2><p>مركز التطبيقات والألعاب والبث الرياضي والبرمجة وأدوات المطورين، إلى جانب أخبار التقنية والأمان الرقمي.</p></div></div>
+<div class="tech-directory-tools"><label for="techDirectorySearch">ابحث عن تطبيق أو برنامج أو أداة</label><input id="techDirectorySearch" type="search" inputmode="search" placeholder="مثال: بث رياضي، ألعاب، برمجة…" autocomplete="off"><div class="tech-filter-row" role="group" aria-label="تصنيفات مركز التكنولوجيا"><button type="button" class="tech-filter active" data-tech-filter="all" aria-pressed="true">الكل</button><button type="button" class="tech-filter" data-tech-filter="stream" aria-pressed="false">البث الرياضي</button><button type="button" class="tech-filter" data-tech-filter="apps" aria-pressed="false">التطبيقات</button><button type="button" class="tech-filter" data-tech-filter="games" aria-pressed="false">الألعاب</button><button type="button" class="tech-filter" data-tech-filter="coding" aria-pressed="false">البرمجة</button><button type="button" class="tech-filter" data-tech-filter="security" aria-pressed="false">الأمان</button><button type="button" class="tech-filter" data-tech-filter="internet" aria-pressed="false">الإنترنت</button></div><p id="techDirectoryStatus" class="tech-directory-status" aria-live="polite">تصفح المصادر والأدوات المتاحة.</p></div><div class="grid" id="techDirectoryGrid">
+<article class="card" data-tech-group="stream"><div class="ico">📺</div><span class="tag">البث الرياضي والمشاهدة</span><h3>منصات البث الرياضي الرسمية</h3><p>تابع المباريات والبطولات عبر خدمات البث والناقلين الرسميين. يختلف توفر المحتوى حسب البلد والاشتراك وحقوق النقل.</p><a href="https://www.tod.tv/" target="_blank" rel="noopener noreferrer">زيارة TOD ←</a></article>
+<article class="card" data-tech-group="stream"><div class="ico">⚽</div><span class="tag">رياضة مجانية ومحتوى رسمي</span><h3>FIFA+</h3><p>منصة FIFA لمتابعة محتوى كرة القدم ومباريات وأفلام ووثائقيات مختارة حسب التوفر الجغرافي.</p><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener noreferrer">افتح FIFA+ ←</a></article>
+<article class="card" data-tech-group="stream"><div class="ico">🏟️</div><span class="tag">بطولات كرة القدم</span><h3>UEFA.tv</h3><p>محتوى فيديو وأخبار وملخصات من مسابقات الاتحاد الأوروبي، مع اختلاف المحتوى المباشر حسب الحقوق والمنطقة.</p><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer">افتح UEFA.tv ←</a></article>
+<article class="card" data-tech-group="apps"><div class="ico">📱</div><span class="tag">تطبيقات أندرويد مفتوحة المصدر</span><h3>F-Droid</h3><p>كتالوج تطبيقات أندرويد مفتوحة المصدر، مع معلومات عن المصدر والتحديثات والتراخيص.</p><a href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">استكشف التطبيقات ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🧩</div><span class="tag">برامج ومشاريع المطورين</span><h3>GitHub Releases</h3><p>صفحات الإصدارات الرسمية للمشاريع مفتوحة المصدر؛ تحقق من اسم المطور والتوقيع ومتطلبات النظام قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن المشاريع ←</a></article>
+<article class="card" data-tech-group="games"><div class="ico">🎮</div><span class="tag">ألعاب الكمبيوتر</span><h3>Steam</h3><p>منصة ألعاب للكمبيوتر تعرض الألعاب المجانية والمدفوعة وصفحات المطورين الرسمية.</p><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">زيارة متجر Steam ←</a></article>
+<article class="card" data-tech-group="coding"><div class="ico">🧑‍💻</div><span class="tag">تعلم التقنية</span><h3>Google for Developers</h3><p>وثائق ودروس وأدوات للمطورين للتعرف على تقنيات الويب والتطبيقات.</p><a href="https://developers.google.com/" target="_blank" rel="noopener noreferrer">افتح Google Developers ←</a></article>
+<article class="card" data-tech-group="internet"><div class="ico">🌐</div><span class="tag">معايير الويب</span><h3>W3C</h3><p>تعرف على المعايير والمواصفات المفتوحة التي تساعد على جعل تقنيات الويب متوافقة للجميع.</p><a href="https://www.w3.org/standards/" target="_blank" rel="noopener noreferrer">استكشف معايير الويب ←</a></article>
+<article class="card" data-tech-group="security"><div class="ico">🔐</div><span class="tag">الأمان الرقمي</span><h3>Cybersecurity CISA</h3><p>إرشادات توعوية لحماية الحسابات والأجهزة والتعامل الآمن مع الإنترنت.</p><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">تعرف على الأمان الرقمي ←</a></article>
+<article class="card" data-tech-group="internet"><div class="ico">☁️</div><span class="tag">شبكات الإنترنت</span><h3>Cloudflare Learning</h3><p>شروحات مبسطة عن الإنترنت والشبكات وDNS وأساسيات الحماية.</p><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">استكشف مكتبة التعلم ←</a></article>
+</div><div class="notice">ملاحظة: روابط التحميل تفتح المصادر الرسمية أو مستودعات المشاريع المعروفة. تحقق من المطور والصلاحيات والتقييمات قبل تثبيت أي تطبيق، وقد تختلف الخدمات حسب بلدك.</div></section>
 <section id="music-hub"><div class="section-head"><div><h2>الموسيقى والصوتيات</h2><p>منصات صوتية وبودكاست ومحتوى مسموع.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🎧</div><span class="tag">بث موسيقي</span><h3>Spotify</h3><p>استكشف الموسيقى والبودكاست حسب توفر الخدمة.</p><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">افتح Spotify ←</a></article>
 <article class="card"><div class="ico">🎙️</div><span class="tag">بودكاست</span><h3>Apple Podcasts</h3><p>اكتشف البرامج الصوتية والبودكاست.</p><a href="https://podcasts.apple.com/" target="_blank" rel="noopener noreferrer">استكشف البرامج ←</a></article></div></section>
@@ -1931,6 +1942,36 @@ function asSportsRender(board){if(!asSportsData)return;const dates=Object.keys(a
 let asSportsLoading=false;let asSportsLastRefresh=0;let asSportsRefreshTimer=null;async function loadAsSportsData(){if(asSportsLoading)return;asSportsLoading=true;document.querySelectorAll('[data-sports-refresh]').forEach(button=>{button.disabled=true;button.textContent='جارٍ التحديث…';});try{const response=await fetch('./data/sports.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('feed unavailable');const data=await response.json();if(!data||!data.days||typeof data.days!=='object'||Array.isArray(data.days))throw new Error('invalid sports feed');for(const [day,matches] of Object.entries(data.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(matches))throw new Error('invalid sports day');}asSportsData=data;asSportsLastRefresh=Date.now();const updated=data.updated_at?new Date(data.updated_at):null;const validUpdated=updated&&!Number.isNaN(updated.getTime());const ageMinutes=validUpdated?Math.max(0,(Date.now()-updated.getTime())/60000):Infinity;const intervalMinutes=Number(data.refresh_interval_minutes);const stale=!!data.last_error||ageMinutes>Math.max(45,Number.isFinite(intervalMinutes)?intervalMinutes*3:45);document.querySelectorAll('[data-sports-board]').forEach(board=>{const stamp=board.querySelector('[data-sports-updated]');if(stamp){stamp.classList.toggle('stale',stale);const formatted=validUpdated?new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short',timeZone:asSportsTZ}).format(updated):'';stamp.textContent=!validUpdated?'وقت تحديث المصدر غير متاح':stale?'تنبيه: قد تكون البيانات متأخرة — آخر تحديث: '+formatted:'آخر تحديث من المصدر: '+formatted;stamp.title=stale?'قد لا تعكس البيانات الحالة الحالية للمباريات.':'';}asSportsRender(board);});if(asSportsRefreshTimer)clearInterval(asSportsRefreshTimer);const refreshMs=Math.max(60000,Number.isFinite(intervalMinutes)&&intervalMinutes>0?intervalMinutes*60000:900000);asSportsRefreshTimer=setInterval(loadAsSportsData,refreshMs);}catch(error){document.querySelectorAll('[data-sports-board]').forEach(board=>{const stamp=board.querySelector('[data-sports-updated]');if(stamp){stamp.classList.add('stale');stamp.textContent=asSportsData?'تعذر التحديث — نعرض آخر بيانات محمّلة':'تعذر تحميل بيانات المباريات';}const host=board.querySelector('[data-sports-matches]');if(host&&!asSportsData)host.innerHTML='<div class="sports-error">تعذر تحميل جدول المباريات حالياً. تحقق من الاتصال وحاول التحديث مرة أخرى.</div>';});}finally{asSportsLoading=false;document.querySelectorAll('[data-sports-refresh]').forEach(button=>{button.disabled=false;button.textContent='↻ تحديث النتائج';});}}
 document.addEventListener('click',event=>{const refreshButton=event.target.closest('[data-sports-refresh]');if(refreshButton){loadAsSportsData();return;}const leagueButton=event.target.closest('[data-sports-league]');if(leagueButton){asSportsSelectedLeague=leagueButton.dataset.sportsLeague;const board=leagueButton.closest('[data-sports-board]');if(board)asSportsRender(board);return;}const dateButton=event.target.closest('[data-sports-date]');if(dateButton){asSportsSelectedDate=dateButton.dataset.sportsDate;document.querySelectorAll('[data-sports-board]').forEach(asSportsRender);}const statusButton=event.target.closest('[data-sports-status]');if(statusButton){asSportsSelectedStatus=statusButton.dataset.sportsStatus;const board=statusButton.closest('[data-sports-board]');if(board){board.querySelectorAll('[data-sports-status]').forEach(b=>b.classList.toggle('active',b===statusButton));asSportsRender(board);}}});
 loadAsSportsData();setInterval(loadAsSportsData,60000);
+// بحث وتصنيف دليل التكنولوجيا محلياً دون إرسال بيانات البحث لخدمة خارجية.
+(function initTechDirectory(){
+ const grid=document.getElementById('techDirectoryGrid');
+ const search=document.getElementById('techDirectorySearch');
+ const status=document.getElementById('techDirectoryStatus');
+ if(!grid||!search||!status)return;
+ const cards=[...grid.querySelectorAll('[data-tech-group]')];
+ const buttons=[...document.querySelectorAll('[data-tech-filter]')];
+ let active='all';
+ function apply(){
+  const query=search.value.trim().toLocaleLowerCase();
+  let shown=0;
+  cards.forEach(card=>{
+   const matchesGroup=active==='all'||card.dataset.techGroup===active;
+   const matchesText=!query||card.textContent.toLocaleLowerCase().includes(query);
+   const visible=matchesGroup&&matchesText;
+   card.hidden=!visible;
+   if(visible)shown++;
+  });
+  status.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر تصنيف الكل.';
+ }
+ search.addEventListener('input',apply);
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  active=button.dataset.techFilter;
+  buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
+  apply();
+ }));
+ apply();
+})();
+
 
 </script>
 </body>
