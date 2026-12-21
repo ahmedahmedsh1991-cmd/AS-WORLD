@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the hero clock alternates between Baghdad and UTC and formats date DD / MM / YYYY."""
+"""Verify the hero clock alternates between Baghdad and UTC and formats date DD / MM."""
 import http.server, socketserver, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -34,4 +34,4 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             raise AssertionError("Date and time must use the same font size")
         browser.close()
     server.shutdown()
-print("Hero clock test passed: Baghdad and UTC alternate; date is DD / MM / YYYY at matching size.")
+print("Hero clock test passed: Baghdad and UTC alternate; date is DD / MM at matching size.")
