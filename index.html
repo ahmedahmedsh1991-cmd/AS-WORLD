@@ -1517,7 +1517,13 @@ document.addEventListener('click',event=>{
  }));
  page.append(top,content);document.body.style.overflow='hidden';
 },true);
-cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault();const key=card.dataset.cat,target=categoryTargets[key];if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم')}})});
+document.addEventListener('click',event=>{
+ const card=event.target.closest('#cards article.card[data-cat]');
+ if(!card||card.dataset.cat==='religion')return;
+ event.preventDefault();event.stopPropagation();
+ const target=categoryTargets[card.dataset.cat];
+ if(target){selectedDailyBriefPortal='all';openCategory(target,card.querySelector('h3')?.textContent||'القسم');}
+},true);
 document.querySelectorAll('[data-brief-portal]').forEach(portal=>portal.addEventListener('click',event=>{event.preventDefault();selectedDailyBriefPortal=portal.dataset.briefPortal||'all';selectedDailyBriefCategory='الكل';selectedBreakingCategory='الكل';openCategory('latest-news',selectedDailyBriefPortal==='iraq'?'بوابة العراق':'بوابة العالم',true)}));
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;apply();if(category!=='all')openCategory(categoryTargets[category]);else closeCategory();}));
 document.getElementById('searchBtn').addEventListener('click',()=>{category='all';filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));apply();if(search.value.trim())globalSearchPanel.scrollIntoView({behavior:'smooth',block:'start'});else document.getElementById('sections').scrollIntoView({behavior:'smooth'})});
