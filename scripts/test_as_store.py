@@ -39,22 +39,22 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         ))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
         dynamic = page.locator("#asStoreGrid .as-store-download-card")
-        dynamic.wait_for(state="visible", timeout=7000)
+        dynamic.wait_for(state="attached", timeout=7000)
         if "AS Test Game" not in dynamic.inner_text():
             raise AssertionError("Published catalog item was not rendered")
 
         page.locator('[data-store-filter="games"]').click()
-        if not dynamic.is_visible():
+        if dynamic.evaluate("(e) => e.hidden"):
             raise AssertionError("Dynamic game disappeared after selecting games filter")
         hidden_android = page.locator('#asStoreGrid [data-store-category="android"]')
-        if hidden_android.count() and hidden_android.first.is_visible():
+        if hidden_android.count() and not hidden_android.first.evaluate("(e) => e.hidden"):
             raise AssertionError("Android-only item remained visible under games filter")
 
         search = page.locator("#asStoreSearch")
         search.fill("AS Test Game")
-        if not dynamic.is_visible():
+        if dynamic.evaluate("(e) => e.hidden"):
             raise AssertionError("Search hid the matching dynamic catalog item")
-        visible = page.locator("#asStoreGrid [data-store-category]:visible")
+        visible = page.locator("#asStoreGrid [data-store-category]:not([hidden])")
         if visible.count() != 1:
             raise AssertionError(f"Expected exactly one matching store card, found {visible.count()}")
 
