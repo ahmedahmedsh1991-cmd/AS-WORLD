@@ -28,8 +28,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         date_text = date.inner_text()
         if not date_text.strip(): raise AssertionError("Date missing")
         import re
-        if not re.fullmatch(r"\d{2} / \d{2} / \d{4}", date_text.strip()):
-            raise AssertionError(f"Date must use DD / MM / YYYY, got: {date_text!r}")
+        if not re.fullmatch(r"\d{2} / \d{2}", date_text.strip()):
+            raise AssertionError(f"Date must use DD / MM without year, got: {date_text!r}")
         if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
             raise AssertionError("Date and time must use the same font size")
         browser.close()
