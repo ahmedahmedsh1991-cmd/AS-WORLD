@@ -982,12 +982,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <div class="as-store-admin-top"><strong>إضافة تطبيق أو لعبة</strong><button type="button" id="asStoreAdminLogout" class="as-store-admin-secondary">تسجيل خروج</button></div>
     <form id="asStoreUploadForm" class="as-store-admin-form">
      <label for="asStoreFile">ملف التطبيق أو اللعبة (APK أو ZIP)</label><input id="asStoreFile" type="file" aria-label="ملف التطبيق أو اللعبة بصيغة APK أو ZIP" accept=".apk,.zip,application/vnd.android.package-archive,application/zip" required>
-     <label for="asStoreTitle">اسم التطبيق أو اللعبة</label><input id="asStoreTitle" maxlength="100" required>
+     <label for="asStoreTitle">اسم التطبيق أو اللعبة</label><input id="asStoreTitle" aria-label="اسم التطبيق أو اللعبة" maxlength="100" required>
      <label for="asStoreDescription">وصف مختصر</label><textarea id="asStoreDescription" maxlength="500" rows="3"></textarea>
      <label for="asStoreCategory">التصنيف</label><select id="asStoreCategory"><option value="android">أندرويد</option><option value="games">ألعاب</option><option value="open">مفتوح المصدر</option></select>
-     <label for="asStoreVersion">الإصدار</label><input id="asStoreVersion" maxlength="40" placeholder="مثال: 1.0.0">
-     <label for="asStoreCompatibility">الأجهزة المتوافقة</label><input id="asStoreCompatibility" maxlength="120" placeholder="مثال: Android 10 فأحدث">
-     <label class="as-store-admin-check"><input id="asStoreRights" type="checkbox" required> أؤكد أن لدي الحق في نشر هذا الملف وأنه ليس نسخة معدّلة أو مجهولة المصدر.</label>
+     <label for="asStoreVersion">الإصدار</label><input id="asStoreVersion" aria-label="إصدار التطبيق أو اللعبة" maxlength="40" placeholder="مثال: 1.0.0">
+     <label for="asStoreCompatibility">الأجهزة المتوافقة</label><input id="asStoreCompatibility" aria-label="الأجهزة المتوافقة" maxlength="120" placeholder="مثال: Android 10 فأحدث">
+     <label class="as-store-admin-check"><input id="asStoreRights" type="checkbox" aria-label="تأكيد حق نشر الملف وسلامة مصدره" required> أؤكد أن لدي الحق في نشر هذا الملف وأنه ليس نسخة معدّلة أو مجهولة المصدر.</label>
      <button type="submit">رفع الملف ونشره</button>
     </form>
     <p id="asStoreAdminStatus" class="as-store-status" role="status" aria-live="polite"></p>
