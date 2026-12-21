@@ -332,6 +332,31 @@ body.category-screen-open{overflow:hidden}
 .tech-directory-status{margin:8px 0 0;color:var(--muted);font-size:12px}
 #techDirectoryGrid .card[hidden]{display:none!important}
 @media(max-width:430px){.tech-directory-tools{padding:12px}.tech-filter{padding:8px 11px}}
+/* AS STORE — مساحة داخل مركز التكنولوجيا */
+.as-store{margin:26px 0 8px;padding:18px;border:1px solid rgba(214,182,109,.58);border-radius:21px;background:radial-gradient(ellipse at 90% 0%,rgba(214,182,109,.12),transparent 38%),linear-gradient(145deg,#102945,#071629);box-shadow:0 16px 38px #0003}
+.as-store-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(214,182,109,.2)}
+.as-store-kicker{color:var(--gold);font-size:10px;letter-spacing:1.5px}
+.as-store-heading h3{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:25px;letter-spacing:.5px}
+.as-store-heading p{margin:0;color:var(--muted);font-size:12px}
+.as-store-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;background:#1a3550;font-size:23px;box-shadow:0 0 20px #d6b66d22}
+.as-store-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--gold);border-radius:15px;color:var(--gold);font-weight:900;background:#091a2d}
+.as-store-tools{margin:15px 0}
+.as-store-tools label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
+.as-store-tools input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#071426;color:#fff;font:inherit;font-size:16px}
+.as-store-filters{display:flex;gap:7px;overflow-x:auto;padding:11px 1px 5px;scrollbar-width:thin}
+.as-store-filter{flex:0 0 auto;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#0a2036;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.as-store-filter.active{background:#173d64;border-color:var(--gold);color:#fff}
+.as-store-status{margin:7px 0;color:var(--muted);font-size:12px}
+.as-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.as-store-card{min-width:0;padding:14px;border:1px solid rgba(150,190,225,.2);border-radius:15px;background:linear-gradient(145deg,#102640,#0a1b30)}
+.as-store-card[hidden]{display:none!important}
+.as-store-type{color:var(--gold);font-size:10px}
+.as-store-card-icon{display:grid;place-items:center;width:39px;height:39px;margin:8px 0;border-radius:11px;background:#1a3b5b;font-size:21px}
+.as-store-card h4{margin:0 0 5px;font-size:16px}
+.as-store-card p{min-height:58px;margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.8}
+.as-store-card a{color:#91c7ff;font-size:12px;font-weight:700}
+.as-store-foot{margin-top:14px;padding:11px 13px;border:1px solid rgba(214,182,109,.25);border-radius:11px;color:#d9c99f;background:#d6b66d0b;font-size:11px;line-height:1.8}
+@media(max-width:430px){.as-store{padding:13px}.as-store-grid{grid-template-columns:1fr}.as-store-card p{min-height:0}.as-store-heading h3{font-size:22px}}
 /* لوحة مباريات AS WORLD */
 .sports-board{margin:18px 0 22px;padding:17px;border:1px solid rgba(214,182,109,.45);border-radius:19px;background:linear-gradient(145deg,#132f4d,#081a2d);box-shadow:0 12px 30px #0002}
 .sports-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -908,7 +933,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <article class="card" data-tech-group="apps"><div class="ico">▶️</div><span class="tag">متجر تطبيقات أندرويد</span><h3>Google Play</h3><p>المتجر الرسمي لتصفح تطبيقات وألعاب أندرويد، مع معلومات المطور والتقييمات والتحديثات.</p><a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">افتح متجر Google Play ←</a></article>
 <article class="card" data-tech-group="coding"><div class="ico">🤖</div><span class="tag">تطوير تطبيقات أندرويد</span><h3>Android Developers</h3><p>الموقع الرسمي لأدوات تطوير أندرويد والوثائق التعليمية وواجهات البرمجة وإرشادات النشر.</p><a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">افتح Android Developers ←</a></article>
 <article class="card" data-tech-group="coding"><div class="ico">🦊</div><span class="tag">تعلم تطوير الويب</span><h3>MDN Web Docs</h3><p>مرجع تعليمي لتعلم HTML وCSS وJavaScript وفهم تقنيات الويب من أساسياتها.</p><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener noreferrer">ابدأ التعلم من MDN ←</a></article>
-</div><div class="notice">ملاحظة: روابط التحميل تفتح المصادر الرسمية أو مستودعات المشاريع المعروفة. تحقق من المطور والصلاحيات والتقييمات قبل تثبيت أي تطبيق، وقد تختلف الخدمات حسب بلدك.</div></section>
+</div><div class="notice">ملاحظة: روابط التحميل تفتح المصادر الرسمية أو مستودعات المشاريع المعروفة. تحقق من المطور والصلاحيات والتقييمات قبل تثبيت أي تطبيق، وقد تختلف الخدمات حسب بلدك.</div>
+<div class="as-store" id="as-store">
+ <div class="as-store-heading"><div><span class="as-store-kicker">AS WORLD • DIGITAL HUB</span><h3><span class="as-store-icon" aria-hidden="true">🎮</span> AS STORE</h3><p>متجر مصغّر لاكتشاف التطبيقات والبرامج والألعاب من مصادرها الرسمية.</p></div><span class="as-store-mark" aria-hidden="true">AS</span></div>
+ <div class="as-store-tools"><label for="asStoreSearch">ابحث داخل AS STORE</label><input id="asStoreSearch" type="search" inputmode="search" placeholder="اسم تطبيق، لعبة، برنامج…" autocomplete="off"><div class="as-store-filters" role="group" aria-label="تصنيفات AS STORE">
+  <button type="button" class="as-store-filter active" data-store-filter="all" aria-pressed="true">الكل</button>
+  <button type="button" class="as-store-filter" data-store-filter="android" aria-pressed="false">أندرويد</button>
+  <button type="button" class="as-store-filter" data-store-filter="games" aria-pressed="false">ألعاب</button>
+  <button type="button" class="as-store-filter" data-store-filter="computer" aria-pressed="false">كمبيوتر</button>
+  <button type="button" class="as-store-filter" data-store-filter="open" aria-pressed="false">مفتوح المصدر</button>
+ </div><p id="asStoreStatus" class="as-store-status" aria-live="polite">تصفح المصادر المختارة أو ابحث عن ما تحتاجه.</p></div>
+ <div class="as-store-grid" id="asStoreGrid">
+  <article class="as-store-card" data-store-category="android open"><span class="as-store-type">أندرويد • مفتوح المصدر</span><div class="as-store-card-icon">📦</div><h4>F-Droid</h4><p>كتالوج تطبيقات أندرويد مفتوحة المصدر، مع معلومات الإصدارات والتراخيص.</p><a href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">استكشف التطبيقات الرسمية ↗</a></article>
+  <article class="as-store-card" data-store-category="android"><span class="as-store-type">أندرويد</span><div class="as-store-card-icon">▶️</div><h4>Google Play</h4><p>اكتشف التطبيقات والألعاب وصفحات المطورين والتقييمات.</p><a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">افتح المتجر الرسمي ↗</a></article>
+  <article class="as-store-card" data-store-category="android open"><span class="as-store-type">أندرويد • مفتوح المصدر</span><div class="as-store-card-icon">🦊</div><h4>Firefox</h4><p>متصفح ويب من Mozilla، تتوفر معلومات التطبيق والتنزيل عبر الموقع الرسمي.</p><a href="https://www.mozilla.org/firefox/browsers/mobile/android/" target="_blank" rel="noopener noreferrer">صفحة Firefox الرسمية ↗</a></article>
+  <article class="as-store-card" data-store-category="android open"><span class="as-store-type">أندرويد • مفتوح المصدر</span><div class="as-store-card-icon">🎬</div><h4>VLC</h4><p>مشغل وسائط مفتوح المصدر، تعرّف على النسخ والروابط الرسمية.</p><a href="https://www.videolan.org/vlc/download-android.html" target="_blank" rel="noopener noreferrer">تنزيل VLC الرسمي ↗</a></article>
+  <article class="as-store-card" data-store-category="games computer"><span class="as-store-type">ألعاب • كمبيوتر</span><div class="as-store-card-icon">🎮</div><h4>Steam</h4><p>تصفح ألعاب الكمبيوتر وصفحاتها الرسمية، المجانية والمدفوعة.</p><a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">استكشف ألعاب Steam ↗</a></article>
+  <article class="as-store-card" data-store-category="games computer"><span class="as-store-type">ألعاب مستقلة • كمبيوتر</span><div class="as-store-card-icon">🕹️</div><h4>itch.io</h4><p>منصة لاكتشاف الألعاب المستقلة ومشاريع المطورين.</p><a href="https://itch.io/games" target="_blank" rel="noopener noreferrer">اكتشف الألعاب ↗</a></article>
+  <article class="as-store-card" data-store-category="computer open"><span class="as-store-type">برامج • مفتوح المصدر</span><div class="as-store-card-icon">💻</div><h4>GitHub Releases</h4><p>إصدارات البرامج المنشورة من أصحاب المشاريع؛ تحقق من المستودع والناشر قبل التنزيل.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">ابحث عن الإصدارات ↗</a></article>
+ </div>
+ <div class="as-store-foot">تنبيه أمان: AS STORE دليل وروابط للمصادر الرسمية، وليس مستضيفاً لملفات التطبيقات. بعض الروابط تفتح متجر الجهة أو صفحة التنزيل خارج AS WORLD. تجنب الملفات المعدّلة والمجهولة.</div>
+</div></section>
 <section id="music-hub"><div class="section-head"><div><h2>الموسيقى والصوتيات</h2><p>منصات صوتية وبودكاست ومحتوى مسموع.</p></div></div><div class="grid">
 <article class="card"><div class="ico">🎧</div><span class="tag">بث موسيقي</span><h3>Spotify</h3><p>استكشف الموسيقى والبودكاست حسب توفر الخدمة.</p><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">افتح Spotify ←</a></article>
 <article class="card"><div class="ico">🎙️</div><span class="tag">بودكاست</span><h3>Apple Podcasts</h3><p>اكتشف البرامج الصوتية والبودكاست.</p><a href="https://podcasts.apple.com/" target="_blank" rel="noopener noreferrer">استكشف البرامج ←</a></article></div></section>
@@ -1955,6 +2000,36 @@ function asSportsRender(board){if(!asSportsData)return;const dates=Object.keys(a
 let asSportsLoading=false;let asSportsLastRefresh=0;let asSportsRefreshTimer=null;async function loadAsSportsData(){if(asSportsLoading)return;asSportsLoading=true;document.querySelectorAll('[data-sports-refresh]').forEach(button=>{button.disabled=true;button.textContent='جارٍ التحديث…';});try{const response=await fetch('./data/sports.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('feed unavailable');const data=await response.json();if(!data||!data.days||typeof data.days!=='object'||Array.isArray(data.days))throw new Error('invalid sports feed');for(const [day,matches] of Object.entries(data.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(matches))throw new Error('invalid sports day');}asSportsData=data;asSportsLastRefresh=Date.now();const updated=data.updated_at?new Date(data.updated_at):null;const validUpdated=updated&&!Number.isNaN(updated.getTime());const ageMinutes=validUpdated?Math.max(0,(Date.now()-updated.getTime())/60000):Infinity;const intervalMinutes=Number(data.refresh_interval_minutes);const stale=!!data.last_error||ageMinutes>Math.max(45,Number.isFinite(intervalMinutes)?intervalMinutes*3:45);document.querySelectorAll('[data-sports-board]').forEach(board=>{const stamp=board.querySelector('[data-sports-updated]');if(stamp){stamp.classList.toggle('stale',stale);const formatted=validUpdated?new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short',timeZone:asSportsTZ}).format(updated):'';stamp.textContent=!validUpdated?'وقت تحديث المصدر غير متاح':stale?'تنبيه: قد تكون البيانات متأخرة — آخر تحديث: '+formatted:'آخر تحديث من المصدر: '+formatted;stamp.title=stale?'قد لا تعكس البيانات الحالة الحالية للمباريات.':'';}asSportsRender(board);});if(asSportsRefreshTimer)clearInterval(asSportsRefreshTimer);const refreshMs=Math.max(60000,Number.isFinite(intervalMinutes)&&intervalMinutes>0?intervalMinutes*60000:900000);asSportsRefreshTimer=setInterval(loadAsSportsData,refreshMs);}catch(error){document.querySelectorAll('[data-sports-board]').forEach(board=>{const stamp=board.querySelector('[data-sports-updated]');if(stamp){stamp.classList.add('stale');stamp.textContent=asSportsData?'تعذر التحديث — نعرض آخر بيانات محمّلة':'تعذر تحميل بيانات المباريات';}const host=board.querySelector('[data-sports-matches]');if(host&&!asSportsData)host.innerHTML='<div class="sports-error">تعذر تحميل جدول المباريات حالياً. تحقق من الاتصال وحاول التحديث مرة أخرى.</div>';});}finally{asSportsLoading=false;document.querySelectorAll('[data-sports-refresh]').forEach(button=>{button.disabled=false;button.textContent='↻ تحديث النتائج';});}}
 document.addEventListener('click',event=>{const refreshButton=event.target.closest('[data-sports-refresh]');if(refreshButton){loadAsSportsData();return;}const leagueButton=event.target.closest('[data-sports-league]');if(leagueButton){asSportsSelectedLeague=leagueButton.dataset.sportsLeague;const board=leagueButton.closest('[data-sports-board]');if(board)asSportsRender(board);return;}const dateButton=event.target.closest('[data-sports-date]');if(dateButton){asSportsSelectedDate=dateButton.dataset.sportsDate;document.querySelectorAll('[data-sports-board]').forEach(asSportsRender);}const statusButton=event.target.closest('[data-sports-status]');if(statusButton){asSportsSelectedStatus=statusButton.dataset.sportsStatus;const board=statusButton.closest('[data-sports-board]');if(board){board.querySelectorAll('[data-sports-status]').forEach(b=>b.classList.toggle('active',b===statusButton));asSportsRender(board);}}});
 loadAsSportsData();setInterval(loadAsSportsData,60000);
+// بحث وتصنيف AS STORE داخل قسم التكنولوجيا.
+(function initASStore(){
+ const grid=document.getElementById('asStoreGrid');
+ const search=document.getElementById('asStoreSearch');
+ const status=document.getElementById('asStoreStatus');
+ if(!grid||!search||!status)return;
+ const cards=[...grid.querySelectorAll('[data-store-category]')];
+ const buttons=[...document.querySelectorAll('[data-store-filter]')];
+ let active='all';
+ function apply(){
+  const query=search.value.trim().toLocaleLowerCase();
+  let shown=0;
+  cards.forEach(card=>{
+   const categories=card.dataset.storeCategory.split(/\\s+/);
+   const matchesCategory=active==='all'||categories.includes(active);
+   const matchesText=!query||card.textContent.toLocaleLowerCase().includes(query);
+   const visible=matchesCategory&&matchesText;
+   card.hidden=!visible;
+   if(visible)shown++;
+  });
+  status.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.';
+ }
+ search.addEventListener('input',apply);
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  active=button.dataset.storeFilter;
+  buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
+  apply();
+ }));
+ apply();
+})();
 // بحث وتصنيف دليل التكنولوجيا محلياً دون إرسال بيانات البحث لخدمة خارجية.
 (function initTechDirectory(){
  const grid=document.getElementById('techDirectoryGrid');
