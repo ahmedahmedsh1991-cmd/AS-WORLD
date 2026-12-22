@@ -1633,9 +1633,9 @@ body.as-store-detail-open{overflow:hidden}
 })();
 </script>
 </main>
-<footer><div class="wrap foot"><span>© <span id="copyrightYear">2026</span> AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="./privacy.html">سياسة الخصوصية</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
+<footer><div class="wrap foot"><span>© <span id="copyrightYear">2026</span> AS WORLD — دليل عربي مستقل.</span><span><a href="#my-business">أعمالنا</a> · <a href="#about">عن الموقع</a> · <a href="#visitor-community">تواصل معنا</a> · <a href="./privacy.html">سياسة الخصوصية</a> · <a href="#privacy-hub">الخصوصية والاستخدام</a></span></div></footer>
 <script>
-/* AS WORLD visitor community: public key only; comments require manual approval. */
+/* AS WORLD visitor community: public key only; visitor comments are published immediately. */
 const ASW_SUPABASE_URL='https://grweknpfuvahkklmbdhg.supabase.co';
 const ASW_SUPABASE_KEY='sb_publishable_o5tptZx2-U3nytKP54XkMQ_Y6QbWlm9';
 const visitorCommentForm=document.getElementById('visitorCommentForm');
@@ -1659,7 +1659,7 @@ async function loadVisitorComments(){
   visitorCommentsList.querySelectorAll('.asw-like').forEach(button=>button.addEventListener('click',async()=>{button.disabled=true;try{const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comment_likes',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({comment_id:button.dataset.commentId,visitor_token:aswVisitorToken()})});if(!response.ok&&response.status!==409)throw new Error();if(response.status===409){button.title='سبق أن أعجبت بهذا التعليق من هذا المتصفح'}else{const count=button.querySelector('span');count.textContent=String(Number(count.textContent)+1)}}catch(e){button.title='تعذر تسجيل الإعجاب؛ حاول لاحقاً'}finally{button.disabled=false}}));
  }catch(error){visitorCommentsList.textContent='تعذر تحميل التعليقات حالياً. حاول التحديث بعد قليل.'}
 }
-if(visitorCommentForm){visitorCommentForm.addEventListener('submit',async event=>{event.preventDefault();const name=document.getElementById('visitorDisplayName').value.trim(),body=document.getElementById('visitorCommentBody').value.trim();if(name.length<2||name.length>40||body.length<3||body.length>800){visitorCommentStatus.textContent='تحقق من الاسم والتعليق؛ الحدود موضحة في الحقول.';return}const submit=visitorCommentForm.querySelector('button[type="submit"]');submit.disabled=true;visitorCommentStatus.textContent='جارٍ إرسال التعليق للمراجعة…';try{const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({display_name:name,body,status:'approved'})});if(!response.ok)throw new Error();visitorCommentForm.reset();visitorCommentStatus.textContent='تم نشر تعليقك بنجاح، شكراً لمشاركتك!'}catch(error){visitorCommentStatus.textContent='لم نتمكن من إرسال التعليق. تحقق من الاتصال وحاول مجدداً.'}finally{submit.disabled=false}})}
+if(visitorCommentForm){visitorCommentForm.addEventListener('submit',async event=>{event.preventDefault();const name=document.getElementById('visitorDisplayName').value.trim(),body=document.getElementById('visitorCommentBody').value.trim();if(name.length<2||name.length>40||body.length<3||body.length>800){visitorCommentStatus.textContent='تحقق من الاسم والتعليق؛ الحدود موضحة في الحقول.';return}const submit=visitorCommentForm.querySelector('button[type="submit"]');submit.disabled=true;visitorCommentStatus.textContent='جارٍ نشر التعليق…';try{const response=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({display_name:name,body,status:'approved'})});if(!response.ok)throw new Error();visitorCommentForm.reset();visitorCommentStatus.textContent='تم نشر تعليقك بنجاح، شكراً لمشاركتك!'}catch(error){visitorCommentStatus.textContent='لم نتمكن من إرسال التعليق. تحقق من الاتصال وحاول مجدداً.'}finally{submit.disabled=false}})}
 document.getElementById('refreshVisitorComments')?.addEventListener('click',loadVisitorComments);
 loadVisitorComments();
 
