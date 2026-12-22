@@ -26,6 +26,15 @@ NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=18)
 items, seen = [], set()
 
+def contains_term(text, term):
+    """Match a complete Arabic/Latin word or phrase, not a misleading substring."""
+    phrase = str(term or "").strip()
+    if not phrase:
+        return False
+    pattern = r"(?<!\\w)" + re.escape(phrase) + r"(?!\\w)"
+    return re.search(pattern, str(text or ""), flags=re.IGNORECASE) is not None
+
+
 def classify(title, source):
     t = title.lower()
     s = source.lower()
@@ -36,9 +45,9 @@ def classify(title, source):
         ("العراق", ["العراق", "بغداد", "البصرة", "أربيل", "كردستان", "النجف", "كربلاء", "الموصل", "الأنبار", "السوداني", "الحكومة العراقية", "نينوى", "كركوك", "ذي قار", "واسط", "السليمانية", "دهوك", "الرمادي", "الحلة", "الناصرية", "الديوانية"]),
     ]
     for category, keywords in groups:
-        if any(word in t for word in keywords):
+        if any(contains_term(t, word) for word in keywords):
             return category
-    if any(name in s for name in ["وكالة الأنباء العراقية", "السومرية", "شفق نيوز", "روداو"]):
+    if any(contains_term(s, name) for name in ["وكالة الأنباء العراقية", "السومرية", "شفق نيوز", "روداو"]):
         return "العراق"
     return "العالم"
 
@@ -47,7 +56,7 @@ def classify_region(title, source):
     s = source.lower()
     iraqi_sources = ["وكالة الأنباء العراقية", "السومرية", "شفق نيوز", "روداو"]
     iraq_terms = ["العراق", "بغداد", "البصرة", "أربيل", "اربيل", "كردستان", "النجف", "كربلاء", "الموصل", "الأنبار", "نينوى", "كركوك", "ذي قار", "واسط", "السليمانية", "دهوك", "الرمادي", "الحلة", "الناصرية", "الديوانية", "الحكومة العراقية", "البرلمان العراقي", "الدوري العراقي", "المنتخب العراقي"]
-    if any(name in s for name in iraqi_sources) or any(term in t for term in iraq_terms):
+    if any(contains_term(s, name) for name in iraqi_sources) or any(contains_term(t, term) for term in iraq_terms):
         return "iraq"
     return "world"
 
@@ -62,7 +71,7 @@ def classify_topic(title):
         ("العلوم", ["علوم", "علمي", "فضاء", "ناسا", "اكتشاف", "بحث علمي", "مناخ", "بيئة", "طب", "صحة", "دراسة", "scientific", "science"]),
     ]
     for topic, keywords in groups:
-        if any(word in t for word in keywords):
+        if any(contains_term(t, word) for word in keywords):
             return topic
     return "المحافظات" if classify_region(title, "") == "iraq" else "العالم"
 
