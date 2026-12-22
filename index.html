@@ -2015,7 +2015,12 @@ function openCategory(targetId,customTitle,portalMode=false){
  bar.append(back,heading);
  const body=document.createElement('div');body.className='category-screen-content';
  const copy=content.cloneNode(true);
- if(copy.id==='places-hub')copy.classList.add('places-hub-copy');
+ if(target.id==='places-hub'){
+  copy.classList.add('places-hub-copy');
+  copy.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;width:100%;';
+  copy.querySelector('.places-search-panel')?.style.setProperty('display','block','important');
+  copy.querySelector('.places-search-form')?.style.setProperty('display','grid','important');
+ }
  if(isReligionPage&&target.id==='religion-hub'){
   copy.classList.add('religion-hub-copy');
   copy.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:relative;';
