@@ -20,7 +20,11 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    page.goto(base+"/pages/category-religion.html",wait_until="domcontentloaded")
    panel=page.locator("#categoryScreen.visible")
    panel.wait_for(timeout=20000)
-   panel.locator("a.religion-choice").filter(has_text=choice).click()
+   choice_link=panel.locator("a.religion-choice").filter(has_text=choice)
+   if not choice_link.is_visible():
+    details=choice_link.evaluate("(el)=>{const a=[];for(let n=el;n&&a.length<6;n=n.parentElement){const c=getComputedStyle(n);a.push({tag:n.tagName,id:n.id,cls:n.className,display:c.display,visibility:c.visibility,opacity:c.opacity,rect:n.getBoundingClientRect().toJSON()})}return a}")
+    raise AssertionError(f"Islamic path not visible: {details}")
+   choice_link.click()
    if choice=="الرواديد والقصائد الحسينية":
     panel.locator('[data-roadeed-artist="akraf"]').click()
    panel.get_by_role("heading",name=expected).wait_for(state="visible",timeout=7000)
