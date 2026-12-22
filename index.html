@@ -2064,6 +2064,7 @@ function openCategory(targetId,customTitle,portalMode=false){
 }
 function setupClonedTools(root){
  const get=id=>root.querySelector('[data-clone-id="'+id+'"]');
+ aswInitPlacesFinder(root);
  const appGrid=get('appLibraryGrid'),appSearch=get('appLibrarySearch'),appStatus=get('appLibraryStatus');
  if(appGrid&&appSearch&&appStatus){
   const appCards=[...appGrid.querySelectorAll('[data-app-category]')],appButtons=[...root.querySelectorAll('[data-app-filter]')];let activeApp='all';
@@ -2896,15 +2897,16 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
 
 
 
-(function initASPlacesFinder(){
- const form=document.getElementById('asPlacesForm');
+function aswInitPlacesFinder(root=document){
+ const get=id=>root===document?document.getElementById(id):root.querySelector('[data-clone-id="'+id+'"]');
+ const form=get('asPlacesForm');
  if(!form)return;
- const queryInput=document.getElementById('asPlacesQuery');
- const category=document.getElementById('asPlacesCategory');
- const city=document.getElementById('asPlacesCity');
- const status=document.getElementById('asPlacesStatus');
- const results=document.getElementById('asPlacesResults');
- const submit=document.getElementById('asPlacesSubmit');
+ const queryInput=get('asPlacesQuery');
+ const category=get('asPlacesCategory');
+ const city=get('asPlacesCity');
+ const status=get('asPlacesStatus');
+ const results=get('asPlacesResults');
+ const submit=get('asPlacesSubmit');
  let map=null,markers=[],leafletPromise=null,lastPlaces=[];
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  function loadLeaflet(){
@@ -2917,7 +2919,7 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
  }
  async function ensureMap(){
   const L=await loadLeaflet();
-  if(!map){map=L.map('asPlacesMap',{scrollWheelZoom:false}).setView([33.3152,44.3661],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);}
+  if(!map){map=L.map(get('asPlacesMap'),{scrollWheelZoom:false}).setView([33.3152,44.3661],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);}
   setTimeout(()=>map.invalidateSize(),100);
   return L;
  }
@@ -2929,7 +2931,7 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
   if(!map)return;
   const L=window.L;map.setView([place.lat,place.lon],16,{animate:true});
   const marker=markers[index];if(marker)marker.openPopup();
-  document.getElementById('asPlacesMap').scrollIntoView({behavior:'smooth',block:'center'});
+  get('asPlacesMap').scrollIntoView({behavior:'smooth',block:'center'});
  }
  function renderPlaces(items){
   results.replaceChildren();
