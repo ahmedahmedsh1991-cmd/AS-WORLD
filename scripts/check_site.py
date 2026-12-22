@@ -46,6 +46,8 @@ def fail(message):
     sys.exit(1)
 
 html_files = [ROOT / "index.html"] + sorted((ROOT / "pages").glob("*.html"))
+if (ROOT / "privacy.html").is_file():
+    html_files.append(ROOT / "privacy.html")
 if len(html_files) < 2:
     fail("Expected homepage and dedicated guide pages")
 all_scripts = []
