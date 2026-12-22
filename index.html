@@ -2105,8 +2105,7 @@ document.addEventListener('click',event=>{
  const card=event.target.closest('#cards article.card[data-cat="religion"]');
  if(!card)return;
  event.preventDefault();event.stopImmediatePropagation();
- location.href=card.querySelector('a[href]')?.href||'pages/category-religion.html';
- return;
+ if(window.self===window.top){location.href=card.querySelector('a[href]')?.href||'pages/category-religion.html';return;}
  const source=document.getElementById('religion-hub');if(!source)return;
  let page=document.getElementById('religionDirectScreen');
  if(!page){
