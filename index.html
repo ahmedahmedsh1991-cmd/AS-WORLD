@@ -2253,7 +2253,7 @@ async function loadBreakingNews(panel){
   const response=await fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Feed unavailable');
   const data=await response.json();
-  const items=Array.isArray(data.items)?data.items:[];
+  const items=Array.isArray(data.items)?data.items.slice().sort((a,b)=>{const score=Number(b.importance_score||0)-Number(a.importance_score||0);return score||Number(b.timestamp||0)-Number(a.timestamp||0)}):[];
   host.replaceChildren();
   const ticker=scope.querySelector('.news-ticker-track-clone')||scope.querySelector('#newsTickerTrack')||document.getElementById('newsTickerTrack');
   if(ticker){
