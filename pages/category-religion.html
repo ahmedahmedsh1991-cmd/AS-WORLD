@@ -33,7 +33,8 @@
    }
    doc.addEventListener('click',function(event){
     const back=event.target.closest('.category-back'),home=event.target.closest('.brand[href]');
-    if(home||(back&&doc.getElementById('categoryScreenTitle')?.textContent.trim()==="الدين والثقافة الإسلامية")){event.preventDefault();event.stopPropagation();location.href='../index.html'}
+    if(home){event.preventDefault();event.stopPropagation();location.href='../index.html';return}
+    if(back){event.preventDefault();event.stopImmediatePropagation();const current=doc.getElementById('categoryScreenTitle')?.textContent.trim();if(current==="الدين والثقافة الإسلامية"){location.href='../index.html'}else{win.openCategory("religion-hub","الدين والثقافة الإسلامية")}}
    },true);
    win.openCategory("religion-hub","الدين والثقافة الإسلامية");
    loading.hidden=true;
