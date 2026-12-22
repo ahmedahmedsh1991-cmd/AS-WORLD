@@ -33,7 +33,7 @@
    }
    doc.addEventListener('click',function(event){
     const back=event.target.closest('.category-back'),home=event.target.closest('.brand[href]');
-    if(back||home){event.preventDefault();event.stopPropagation();location.href='../index.html'}
+    if(home||(back&&doc.getElementById('categoryScreenTitle')?.textContent.trim()==="الدين والثقافة الإسلامية")){event.preventDefault();event.stopPropagation();location.href='../index.html'}
    },true);
    win.openCategory("religion-hub","الدين والثقافة الإسلامية");
    loading.hidden=true;
