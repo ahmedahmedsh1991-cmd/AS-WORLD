@@ -1574,9 +1574,52 @@ body.as-store-detail-open{overflow:hidden}
 <article class="card"><div class="ico">🌐</div><span class="tag">ترجمة فورية</span><h3>Google Translate</h3><p>ترجمة النصوص والكلمات والصفحات.</p><a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">افتح الترجمة ←</a></article>
 <article class="card"><div class="ico">📘</div><span class="tag">ترجمة وسياق لغوي</span><h3>Reverso</h3><p>ترجمة وأمثلة استعمال ومفردات.</p><a href="https://www.reverso.net/" target="_blank" rel="noopener noreferrer">افتح Reverso ←</a></article>
 <article class="card"><div class="ico">🗣️</div><span class="tag">تعلم اللغات</span><h3>Duolingo</h3><p>تدرب على تعلم لغات جديدة.</p><a href="https://www.duolingo.com/" target="_blank" rel="noopener noreferrer">ابدأ التعلم ←</a></article></div></section>
-<section id="places-hub"><div class="section-head"><div><h2>الأماكن والخدمات</h2><p>خرائط وأدلة للوصول إلى الأماكن والخدمات.</p></div></div><div class="grid">
-<article class="card"><div class="ico">📍</div><span class="tag">خرائط ومواقع</span><h3>خرائط Google</h3><p>البحث عن الأماكن والطرق والمرافق.</p><a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">افتح الخرائط ←</a></article>
-<article class="card"><div class="ico">🇮🇶</div><span class="tag">خدمات حكومية عراقية</span><h3>بوابة أور</h3><p>بوابة الخدمات الحكومية الإلكترونية في العراق.</p><a href="https://ur.gov.iq/" target="_blank" rel="noopener noreferrer">افتح بوابة أور ←</a></article></div></section>
+<section id="places-hub">
+<div class="section-head"><div><h2>دليل الأماكن والخدمات</h2><p>ابحث عن أي مكان واعرف عنوانه وموقعه على الخريطة مباشرة داخل AS WORLD.</p></div></div>
+<div class="places-search-panel">
+ <form id="asPlacesForm" class="places-search-form">
+  <label for="asPlacesQuery">شنو المكان اللي تبحث عنه؟</label>
+  <input id="asPlacesQuery" type="search" maxlength="120" required placeholder="مثال: مطعم، مستشفى، صيدلية، جامعة..." autocomplete="off">
+  <div class="places-search-row">
+   <div><label for="asPlacesCategory">نوع المكان</label><select id="asPlacesCategory"><option value="">كل الأماكن</option><option>مطعم</option><option>مقهى</option><option>مستشفى</option><option>مركز صحي</option><option>صيدلية</option><option>مدرسة</option><option>جامعة</option><option>دائرة حكومية</option><option>سوق</option><option>مول</option><option>فندق</option><option>مصرف</option><option>محطة وقود</option><option>حديقة</option><option>مكان سياحي</option></select></div>
+   <div><label for="asPlacesCity">المدينة أو المنطقة</label><input id="asPlacesCity" type="text" maxlength="100" placeholder="مثال: بغداد، الكرادة"></div>
+  </div>
+  <button class="primary" id="asPlacesSubmit" type="submit">ابحث عن المكان <span aria-hidden="true">⌕</span></button>
+  <p class="places-hint">يمكنك البحث في العراق والعالم. اكتب نوع المكان والمنطقة للحصول على نتائج أدق.</p>
+ </form>
+ <p id="asPlacesStatus" class="search-feedback" role="status" aria-live="polite">اكتب اسم المكان أو نوعه، وحدد المدينة إذا تحب.</p>
+ <div id="asPlacesResults" class="places-results" aria-live="polite"></div>
+ <div class="places-map-wrap"><div class="places-map-heading"><strong>📍 خريطة النتائج</strong><span>اضغط على أي نتيجة لعرض موقعها هنا</span></div><div id="asPlacesMap" role="region" aria-label="خريطة تفاعلية للأماكن"></div></div>
+ <p class="places-attribution">بيانات البحث الجغرافي مقدمة من <a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">Photon</a>، وخرائط الشوارع من <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. قد تختلف دقة العناوين وتوفر النتائج حسب المنطقة.</p>
+</div>
+<div class="grid" style="margin-top:18px">
+ <article class="card"><div class="ico">🇮🇶</div><span class="tag">خدمات حكومية عراقية</span><h3>بوابة أور</h3><p>بوابة الخدمات الحكومية الإلكترونية في العراق.</p><a href="https://ur.gov.iq/" target="_blank" rel="noopener noreferrer">افتح بوابة أور ←</a></article>
+</div>
+</section>
+<style>
+#places-hub .places-search-panel{background:var(--surface,rgba(255,255,255,.04));border:1px solid var(--border,rgba(255,255,255,.12));border-radius:20px;padding:clamp(14px,3vw,24px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+#places-hub .places-search-form{display:grid;gap:10px}
+#places-hub .places-search-form label{display:block;font-weight:700;margin-bottom:6px}
+#places-hub .places-search-form input,#places-hub .places-search-form select{width:100%;min-height:46px;border:1px solid var(--border,rgba(255,255,255,.18));border-radius:12px;padding:10px 12px;background:var(--card,rgba(0,0,0,.12));color:inherit;font:inherit}
+#places-hub .places-search-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#places-hub .places-search-form button{min-height:48px;cursor:pointer}
+#places-hub .places-hint,#places-hub .places-attribution{font-size:.85rem;opacity:.78;margin:4px 0}
+#places-hub .places-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+#places-hub .places-result{border:1px solid var(--border,rgba(255,255,255,.14));border-radius:14px;padding:14px;background:var(--card,rgba(0,0,0,.1));display:flex;flex-direction:column;gap:8px}
+#places-hub .places-result h3{font-size:1rem;margin:0}
+#places-hub .places-result p{font-size:.88rem;line-height:1.7;margin:0;opacity:.86}
+#places-hub .places-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+#places-hub .places-result-actions button,#places-hub .places-result-actions a{border:1px solid var(--border,rgba(255,255,255,.18));border-radius:9px;padding:8px 11px;font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer;color:inherit;background:transparent}
+#places-hub .places-result-actions button{background:var(--primary,rgba(40,110,210,.18))}
+#places-hub .places-map-wrap{margin-top:18px;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:16px;overflow:hidden}
+#places-hub .places-map-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;flex-wrap:wrap}
+#places-hub .places-map-heading span{font-size:.8rem;opacity:.72}
+#asPlacesMap{height:360px;min-height:280px;background:#e8edf1;z-index:0}
+#places-hub .leaflet-popup-content{direction:rtl;text-align:right;line-height:1.7}
+#places-hub .places-attribution{margin-top:10px}
+@media(max-width:560px){#places-hub .places-search-row{grid-template-columns:1fr}#asPlacesMap{height:310px}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 <section id="about"><div class="section-head"><div><h2>عن AS WORLD</h2><p>مشروع عربي مستقل، هدفه تنظيم الوصول إلى المعرفة والخدمات الرقمية في واجهة واحدة.</p></div></div><div class="notice">AS WORLD دليل للوصول إلى المواقع والأدوات الخارجية، وليس جهة مالكة أو ممثلة لها. أسماء الخدمات وشعاراتها تعود لأصحابها، وقد تتغير الروابط أو شروط الاستخدام لدى الجهات الخارجية.</div></section>
 <section class="guide-library" aria-label="الأدلة المتخصصة">
@@ -2828,6 +2871,88 @@ loadAsSportsData();setInterval(loadAsSportsData,60000);
 })();
 
 
+
+<script>
+(function initASPlacesFinder(){
+ const form=document.getElementById('asPlacesForm');
+ if(!form)return;
+ const queryInput=document.getElementById('asPlacesQuery');
+ const category=document.getElementById('asPlacesCategory');
+ const city=document.getElementById('asPlacesCity');
+ const status=document.getElementById('asPlacesStatus');
+ const results=document.getElementById('asPlacesResults');
+ const submit=document.getElementById('asPlacesSubmit');
+ let map=null,markers=[],leafletPromise=null,lastPlaces=[];
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function loadLeaflet(){
+  if(window.L)return Promise.resolve(window.L);
+  if(leafletPromise)return leafletPromise;
+  leafletPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='';script.onload=()=>window.L?resolve(window.L):reject(Error('تعذر تحميل مكتبة الخريطة'));script.onerror=()=>reject(Error('تعذر تحميل مكتبة الخريطة'));document.head.appendChild(script);
+  });
+  return leafletPromise;
+ }
+ async function ensureMap(){
+  const L=await loadLeaflet();
+  if(!map){map=L.map('asPlacesMap',{scrollWheelZoom:false}).setView([33.3152,44.3661],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);}
+  setTimeout(()=>map.invalidateSize(),100);
+  return L;
+ }
+ function fullAddress(p){
+  const parts=[p.housenumber,p.street,p.name&&p.name!==p.street?p.name:'',p.district,p.suburb,p.city,p.county,p.state,p.country].filter(Boolean);
+  return [...new Set(parts)].join('، ')||p.formatted||'العنوان التفصيلي غير متوفر من مصدر البيانات';
+ }
+ function showOnMap(place,index){
+  if(!map)return;
+  const L=window.L;map.setView([place.lat,place.lon],16,{animate:true});
+  const marker=markers[index];if(marker)marker.openPopup();
+  document.getElementById('asPlacesMap').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ function renderPlaces(items){
+  results.replaceChildren();
+  if(!items.length){results.innerHTML='<div class="notice">ما لقينا نتائج مطابقة. جرّب اسم أو منطقة ثانية.</div>';return;}
+  items.forEach((item,index)=>{
+   const p=item.properties||{},name=p.name||p.street||p.city||'مكان بدون اسم';
+   const address=fullAddress(p),lat=Number(item.geometry?.coordinates?.[1]),lon=Number(item.geometry?.coordinates?.[0]);
+   const card=document.createElement('article');card.className='places-result';
+   const title=document.createElement('h3');title.textContent=name;
+   const addressEl=document.createElement('p');addressEl.textContent='العنوان: '+address;
+   const type=document.createElement('p');type.textContent='التصنيف: '+(p.type||p.osm_value||p.osm_key||'مكان');
+   const actions=document.createElement('div');actions.className='places-result-actions';
+   const view=document.createElement('button');view.type='button';view.textContent='عرض على الخريطة';view.addEventListener('click',()=>showOnMap({lat,lon},index));
+   const directions=document.createElement('a');directions.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+','+lon);directions.target='_blank';directions.rel='noopener noreferrer';directions.textContent='الاتجاهات والوصول ↗';
+   actions.append(view,directions);card.append(title,addressEl,type,actions);results.append(card);
+  });
+ }
+ async function searchPlaces(){
+  const q=queryInput.value.trim(),c=category.value.trim(),where=city.value.trim();
+  if(!q){status.textContent='اكتب اسم المكان أو نوعه أولاً.';queryInput.focus();return;}
+  const searchText=[c,q,where].filter(Boolean).join(' ');
+  submit.disabled=true;submit.textContent='جارٍ البحث…';status.textContent='نبحث عن الأماكن ونجهز الخريطة…';results.replaceChildren();
+  try{
+   const url='https://photon.komoot.io/api/?q='+encodeURIComponent(searchText)+'&limit=12&lang=ar';
+   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw Error('مصدر البحث غير متاح حالياً');
+   const data=await response.json();
+   const items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
+   if(!items.length){status.textContent='ما ظهرت نتائج. جرّب إضافة اسم المدينة أو كتابة نوع المكان بصيغة ثانية.';renderPlaces([]);return;}
+   const L=await ensureMap();markers.forEach(m=>m.remove());markers=[];
+   items.forEach((item,index)=>{
+    const p=item.properties||{},name=p.name||p.street||p.city||'مكان';
+    const lat=Number(item.geometry.coordinates[1]),lon=Number(item.geometry.coordinates[0]);
+    const marker=L.marker([lat,lon]).addTo(map).bindPopup('<strong>'+esc(name)+'</strong><br>'+esc(fullAddress(p)));
+    marker.on('click',()=>{const cards=results.querySelectorAll('.places-result');cards.forEach((el,i)=>el.style.outline=i===index?'2px solid var(--primary,#2878d0)':'');});
+    markers.push(marker);
+   });
+   lastPlaces=items;renderPlaces(items);
+   if(markers.length===1)map.setView(markers[0].getLatLng(),15);else{const group=L.featureGroup(markers);map.fitBounds(group.getBounds().pad(.16),{maxZoom:14});}
+   status.textContent='عدد النتائج: '+items.length+' — اختر أي نتيجة لعرض عنوانها وموقعها على الخريطة.';
+  }catch(error){status.textContent='تعذر إكمال البحث حالياً. تأكد من الاتصال بالإنترنت وحاول مرة ثانية.';results.innerHTML='<div class="notice">خدمة البحث أو الخريطة لم تستجب الآن. يمكنك إعادة المحاولة بعد قليل.</div>';}
+  finally{submit.disabled=false;submit.innerHTML='ابحث عن المكان <span aria-hidden="true">⌕</span>';}
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();searchPlaces();});
+})();
+</script>
 </script>
 
 <div class="as-store-detail" id="asStoreDetail" hidden role="dialog" aria-modal="true" aria-labelledby="asStoreDetailTitle">
