@@ -117,7 +117,7 @@ allowed_sports_leagues = {
     "spanish la liga", "la liga", "laliga",
     "italian serie a", "serie a",
     "iraq stars league", "iraqi stars league", "iraq premier league",
-    "iraqi premier league", "iraq division one", "iraqi league",
+    "iraqi premier league", "iraqi league",
 }
 for day, matches in sports_data["days"].items():
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or not isinstance(matches, list):
