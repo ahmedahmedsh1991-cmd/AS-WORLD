@@ -45,6 +45,20 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    if not title.inner_text().strip(): raise AssertionError(f"Missing title for {key}")
    if key=="religion" and panel.locator("a.religion-choice").count()!=4:
     raise AssertionError("Islamic hub must show four clear paths")
+   if key=="religion":
+    choices=panel.locator("a.religion-choice")
+    if choices.count()!=4: raise AssertionError("Islamic hub must show four clear paths")
+    for index in range(4):
+     if not choices.nth(index).is_visible(): raise AssertionError(f"Islamic path {index+1} is hidden")
+   if key=="places":
+    places=panel.locator(".places-hub-copy")
+    form=places.locator(".places-search-form")
+    if not form.is_visible(): raise AssertionError("Places search form is hidden")
+    if places.locator("#asPlacesMap").count()!=0 and places.locator('[data-clone-id="asPlacesMap"]').count()==0:
+     raise AssertionError("Places map container was not preserved in the cloned section")
+    width=page.locator("body").evaluate("(el)=>el.scrollWidth")
+    viewport=page.locator("body").evaluate("(el)=>el.clientWidth")
+    if width>viewport+2: raise AssertionError(f"Places section causes horizontal overflow: {width}>{viewport}")
    panel.get_by_role("button",name="← العودة إلى الصفحة الرئيسية").click()
    page.wait_for_url("**/index.html",timeout=10000)
    page.locator(f'#cards article.card[data-cat="{key}"]').wait_for()
