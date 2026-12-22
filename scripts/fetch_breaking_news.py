@@ -154,12 +154,33 @@ if len(balanced) < 80:
     selected_ids = {id(item) for item in balanced}
     balanced.extend(item for item in items if id(item) not in selected_ids and len(balanced) < 80)
 items = balanced
+
+def importance_score(item):
+    age_hours = max(0.0, (NOW.timestamp() - item["timestamp"]) / 3600)
+    score = 100 - min(age_hours, 18) * 2
+    reasons = []
+    if item.get("urgent"):
+        score += 25
+        reasons.append("عاجل حسب علامة المصدر")
+    if item.get("region") == "iraq":
+        score += 8
+        reasons.append("مرتبط بالعراق")
+    if item.get("category") == "الاقتصاد":
+        score += 3
+        reasons.append("اقتصاد")
+    item["importance_score"] = round(score, 2)
+    item["importance_reasons"] = reasons
+    return item
+
+items = [importance_score(item) for item in items]
+items.sort(key=lambda item: (item["importance_score"], item["timestamp"]), reverse=True)
 urgent_count = sum(1 for item in items if item["urgent"])
 payload = {
     "updated_at": NOW.isoformat(),
     "interval_minutes": 10,
     "sources_count": len(SOURCES),
     "unique_sources_count": len({item["source"] for item in items}),
+    "ranking_method": "recency plus explicit urgent label, Iraq relevance, and economy topic; source-diversified",
     "items": items,
     "urgent_count": urgent_count,
     "note": "الأخبار من موجز Google News المقيّد بمواقع الناشرين المذكورين؛ تُميّز العاجلة فقط عند وجود علامة عاجل أو Breaking في العنوان. تحقق من المصدر الأصلي."
