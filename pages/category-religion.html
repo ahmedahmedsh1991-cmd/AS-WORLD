@@ -32,9 +32,9 @@
     throw new Error('تعذر تحميل وظائف القسم');
    }
    doc.addEventListener('click',function(event){
-    const back=event.target.closest('.category-back'),home=event.target.closest('.brand[href]');
-    if(home){event.preventDefault();event.stopPropagation();location.href='../index.html';return}
-    if(back){event.preventDefault();event.stopImmediatePropagation();const current=doc.getElementById('categoryScreenTitle')?.textContent.trim();if(current==="الدين والثقافة الإسلامية"){location.href='../index.html'}else{win.openCategory("religion-hub","الدين والثقافة الإسلامية")}}
+    const back=event.target.closest('.category-back'),home=event.target.closest('.brand[href]'),religionBack=event.target.closest('#religionDirectScreen button');
+    if(home||(religionBack&&religionBack.textContent.includes('رجوع'))){event.preventDefault();event.stopImmediatePropagation();location.href='../index.html';return}
+    if(back){event.preventDefault();event.stopImmediatePropagation();location.href='../index.html'}
    },true);
    win.openCategory("religion-hub","الدين والثقافة الإسلامية");
    loading.hidden=true;
