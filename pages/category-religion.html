@@ -36,7 +36,8 @@
     if(home||(religionBack&&religionBack.textContent.includes('رجوع'))){event.preventDefault();event.stopImmediatePropagation();location.href='../index.html';return}
     if(back){event.preventDefault();event.stopImmediatePropagation();location.href='../index.html'}
    },true);
-   win.openCategory("religion-hub","الدين والثقافة الإسلامية");
+   doc.querySelector('#cards article.card[data-cat="religion"] a')?.click();
+   if(!doc.getElementById('religionDirectScreen'))throw new Error('تعذر فتح القسم الديني');
    loading.hidden=true;
   }catch(error){
    loading.innerHTML='<div id="section-error"><h1>تعذر فتح القسم حالياً</h1><p>تحقق من اتصال الإنترنت ثم أعد المحاولة.</p><a href="../index.html">العودة إلى الصفحة الرئيسية</a></div>';
