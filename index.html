@@ -983,6 +983,45 @@ body.as-store-detail-open{overflow:hidden}
 .tech-resources-content #techDirectoryGrid{margin-top:14px}
 .tech-resources-content #techDirectoryGrid .card{min-height:0}
 @media(max-width:560px){.tech-hub-shortcuts{grid-template-columns:1fr;gap:9px}.tech-hub-shortcuts a{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px}.tech-hub-shortcuts a>span{grid-row:1/3;font-size:25px}.tech-hub-shortcuts b{align-self:end}.tech-hub-shortcuts small{align-self:start}#tech-hub .app-library{padding:13px}.tech-resources-content{padding:0 10px 12px}}
+
+/* قراءة الأخبار بوضوح وسهولة على الهاتف */
+#latest-news .daily-brief-item,
+#latest-news .breaking-item,
+#latest-news .news-item{min-width:0;overflow-wrap:anywhere}
+#latest-news .daily-brief-item h3,
+#latest-news .breaking-item h3,
+#latest-news .news-item h3{font-size:clamp(15px,3.8vw,17px);line-height:1.85;overflow-wrap:anywhere}
+#latest-news .daily-brief-item a,
+#latest-news .breaking-item a,
+#latest-news .news-item a{display:inline-flex;align-items:center;min-height:42px;padding:5px 0;line-height:1.7;text-underline-offset:4px}
+#latest-news .daily-brief-meta,
+#latest-news .breaking-item-meta,
+#latest-news .news-item-meta{line-height:1.8;overflow-wrap:anywhere}
+#latest-news .daily-brief-filter,
+#latest-news .breaking-filter{min-height:42px}
+#latest-news .daily-brief-filter:focus-visible,
+#latest-news .breaking-filter:focus-visible,
+#latest-news .news-item a:focus-visible,
+#latest-news .breaking-item a:focus-visible,
+#latest-news .daily-brief-item a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:7px}
+@media(max-width:600px){
+ #latest-news .news-headlines{padding:13px;margin:18px 0;border-radius:15px}
+ #latest-news .breaking-panel{padding:13px;border-radius:15px}
+ #latest-news .daily-brief{padding:13px}
+ #latest-news .daily-brief-item,
+ #latest-news .breaking-item,
+ #latest-news .news-item{padding:13px;border-radius:12px}
+ #latest-news .breaking-panel-head{align-items:flex-start;font-size:16px}
+ #latest-news .breaking-updated{flex-basis:100%;margin-inline-start:20px}
+ #latest-news .daily-brief-meta,
+ #latest-news .breaking-item-meta,
+ #latest-news .news-item-meta{gap:4px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #latest-news .daily-brief-item,
+ #latest-news .breaking-item,
+ #latest-news .news-item{transition:none}
+}
 </style>
 </head>
 <body>
