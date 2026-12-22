@@ -2932,8 +2932,19 @@ function aswInitPlacesFinder(root=document){
  }
  async function ensureMap(){
   const L=await loadLeaflet();
-  if(!map){map=L.map(get('asPlacesMap'),{scrollWheelZoom:false}).setView([33.3152,44.3661],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);}
-  setTimeout(()=>map.invalidateSize(),100);
+  if(!map){
+   const mapElement=get('asPlacesMap');
+   if(!mapElement)throw Error('حاوية الخريطة غير موجودة');
+   mapElement.style.minHeight='320px';
+   map=L.map(mapElement,{scrollWheelZoom:false,tap:true}).setView([33.3152,44.3661],6);
+   const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',crossOrigin:true});
+   const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO',crossOrigin:true});
+   let fallbackStarted=false;
+   osm.on('tileerror',()=>{if(!fallbackStarted){fallbackStarted=true;carto.addTo(map);}});
+   osm.addTo(map);
+   setTimeout(()=>{if(!mapElement.querySelector('.leaflet-tile')){fallbackStarted=true;carto.addTo(map);}},4500);
+  }
+  setTimeout(()=>map.invalidateSize(true),250);
   return L;
  }
  function fullAddress(p){
@@ -2989,6 +3000,7 @@ function aswInitPlacesFinder(root=document){
   finally{submit.disabled=false;submit.innerHTML='ابحث عن المكان <span aria-hidden="true">⌕</span>';}
  }
  form.addEventListener('submit',event=>{event.preventDefault();searchPlaces();});
+ ensureMap().catch(()=>{if(status)status.textContent='تعذر تحميل الخريطة الآن. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.';});
 }
 aswInitPlacesFinder(document);
 
