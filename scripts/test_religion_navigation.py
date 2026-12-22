@@ -15,7 +15,7 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True)
   errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
   base=f"http://127.0.0.1:{server.server_address[1]}"
-  checks=[("القسم الشيعي","مكتب السيد علي السيستاني"),("القسم السني","ديوان الوقف السني"),("الرواديد والقصائد الحسينية","الشيخ حسين الأكرف"),("المصادر الإسلامية المشتركة","قراءة واستماع وتفسير")]
+  checks=[("القسم الشيعي","مكتب السيد علي السيستاني"),("القسم السني","ديوان الوقف السني"),("الرواديد والقصائد الحسينية","قصائد الشيخ حسين الأكرف"),("المصادر الإسلامية المشتركة","قراءة واستماع وتفسير")]
   for choice,expected in checks:
    page.goto(base+"/pages/category-religion.html",wait_until="domcontentloaded")
    panel=page.locator("#categoryScreen.visible")
