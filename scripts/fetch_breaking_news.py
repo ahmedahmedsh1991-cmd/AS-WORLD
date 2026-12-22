@@ -31,7 +31,7 @@ def contains_term(text, term):
     phrase = str(term or "").strip()
     if not phrase:
         return False
-    pattern = r"(?<!\\w)" + re.escape(phrase) + r"(?!\\w)"
+    pattern = r"(?<!\w)" + re.escape(phrase) + r"(?!\w)"
     return re.search(pattern, str(text or ""), flags=re.IGNORECASE) is not None
 
 
