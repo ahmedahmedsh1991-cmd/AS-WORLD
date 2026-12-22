@@ -14,7 +14,7 @@
     .then(html=>{
       html=html.replace(/<head([^>]*)>/i,'<head$1>\n<base href="../">');
       const replacements=[
-        [/<title>[\\s\\S]*?<\\/title>/i,'<title>'+esc(sectionTitle)+'</title>'],
+        [/<title>[\s\S]*?<\/title>/i,'<title>'+esc(sectionTitle)+'</title>'],
         [/<meta name="description" content="[^"]*">/i,'<meta name="description" content="'+esc(description)+'">'],
         [/<link rel="canonical" href="[^"]*">/i,'<link rel="canonical" href="'+esc(canonical)+'">'],
         [/<meta property="og:title" content="[^"]*">/i,'<meta property="og:title" content="'+esc(sectionTitle)+'">'],
@@ -24,8 +24,10 @@
         [/<meta name="twitter:description" content="[^"]*">/i,'<meta name="twitter:description" content="'+esc(description)+'">']
       ];
       for(const [pattern,value] of replacements)html=html.replace(pattern,value);
-      const boot='<script>(function(){const id='+JSON.stringify(sectionId)+',title='+JSON.stringify(sectionTitle)+';function start(){if(typeof window.openCategory!=="function"){setTimeout(start,100);return}window.openCategory(id,title);const screen=document.getElementById("categoryScreen"),oldBack=screen&&screen.querySelector(".category-back");if(oldBack){const back=oldBack.cloneNode(true);back.textContent="← العودة إلى الصفحة الرئيسية";oldBack.replaceWith(back);back.addEventListener("click",function(){location.href="../index.html"})}window.addEventListener("popstate",function(){if(!location.hash.startsWith("#section-"))location.href="../index.html"},{once:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start()})();<\\/script>';
-      html=html.replace(/<\\/body>/i,boot+'\\n</body>');
+      const boot='<script>(function(){const id='+JSON.stringify(sectionId)+',title='+JSON.stringify(sectionTitle)+';function start(){if(typeof window.openCategory!=="function"){setTimeout(start,100);return}window.openCategory(id,title);const screen=document.getElementById("categoryScreen"),oldBack=screen&&screen.querySelector(".category-back");if(oldBack){const back=oldBack.cloneNode(true);back.textContent="← العودة إلى الصفحة الرئيسية";oldBack.replaceWith(back);back.addEventListener("click",function(){location.href="../index.html"})}window.addEventListener("popstate",function(){if(!location.hash.startsWith("#section-"))location.href="../index.html"},{once:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start()})();<\/script>';
+      const bodyEnd=html.toLowerCase().lastIndexOf('</body>');
+      if(bodyEnd<0)throw new Error('تعذر العثور على نهاية الصفحة');
+      html=html.slice(0,bodyEnd)+boot+'\n'+html.slice(bodyEnd);
       document.open();document.write(html);document.close();
     })
     .catch(error=>{
