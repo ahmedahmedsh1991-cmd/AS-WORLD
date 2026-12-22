@@ -31,7 +31,7 @@ def normalize_title(title, source=""):
     value = unicodedata.normalize("NFKC", str(title or "")).casefold()
     publisher = str(source or "").strip()
     if publisher:
-        value = re.sub(r"\s+[-–|]\s*" + re.escape(publisher) + r"\\s*$", "", value, flags=re.IGNORECASE)
+        value = re.sub(r"\s+[-–|]\s*" + re.escape(publisher) + r"\s*$", "", value, flags=re.IGNORECASE)
     value = re.sub(r"[\u064B-\u065F\u0670ـ]", "", value)
     value = re.sub(r"[^\w\s]", " ", value, flags=re.UNICODE)
     return " ".join(value.split())
