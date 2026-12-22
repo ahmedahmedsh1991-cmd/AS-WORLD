@@ -21,6 +21,8 @@ jobs:
         run: python3 scripts/check_site.py
       - name: Check news fetcher syntax
         run: python3 -m py_compile scripts/fetch_breaking_news.py
+      - name: Test Arabic news classification regression cases
+        run: python3 scripts/test_news_classification.py
       - name: Install browser test dependencies
         run: |
           python3 -m pip install playwright
