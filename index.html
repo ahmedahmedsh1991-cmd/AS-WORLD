@@ -1160,18 +1160,18 @@ body.as-store-detail-open{overflow:hidden}
 <div id="dailyBrief" class="daily-brief" aria-live="polite">
 <div class="daily-brief-head"><div><span class="tag">AS WORLD • موجز يومي</span><h2>موجز اليوم</h2><p id="dailyBriefDate">أبرز العناوين المنشورة حديثاً من مصادرها.</p></div><button type="button" id="refreshDailyBrief" class="news-refresh">تحديث الموجز ↻</button></div>
 <div class="daily-portal-switch" role="group" aria-label="اختيار بوابة الأخبار">
-<button type="button" class="daily-portal-button active" data-brief-portal="all">الكل</button>
-<button type="button" class="daily-portal-button" data-brief-portal="iraq">🇮🇶 بوابة العراق</button>
-<button type="button" class="daily-portal-button" data-brief-portal="world">🌍 بوابة العالم</button>
+<button type="button" class="daily-portal-button active" aria-pressed="true" data-brief-portal="all">الكل</button>
+<button type="button" class="daily-portal-button" aria-pressed="false" data-brief-portal="iraq">🇮🇶 بوابة العراق</button>
+<button type="button" class="daily-portal-button" aria-pressed="false" data-brief-portal="world">🌍 بوابة العالم</button>
 </div>
 <div class="daily-brief-note">عرض مختصر للعناوين المنشورة خلال آخر 24 ساعة، وليس تحليلاً أو تأكيداً مستقلاً للأخبار. افتح المصدر الأصلي للتفاصيل.</div>
-<div class="daily-brief-filters" id="dailyBriefFilters" aria-label="تصفية موجز اليوم">
-<button type="button" class="daily-brief-filter active" data-brief-category="الكل">الكل</button>
-<button type="button" class="daily-brief-filter" data-brief-category="العراق">العراق</button>
-<button type="button" class="daily-brief-filter" data-brief-category="العالم">العالم</button>
-<button type="button" class="daily-brief-filter" data-brief-category="الاقتصاد">الاقتصاد</button>
-<button type="button" class="daily-brief-filter" data-brief-category="الرياضة">الرياضة</button>
-<button type="button" class="daily-brief-filter" data-brief-category="التكنولوجيا">التكنولوجيا</button>
+<div class="daily-brief-filters" id="dailyBriefFilters" role="group" aria-label="تصفية موجز اليوم">
+<button type="button" class="daily-brief-filter active" aria-pressed="true" data-brief-category="الكل">الكل</button>
+<button type="button" class="daily-brief-filter" aria-pressed="false" data-brief-category="العراق">العراق</button>
+<button type="button" class="daily-brief-filter" aria-pressed="false" data-brief-category="العالم">العالم</button>
+<button type="button" class="daily-brief-filter" aria-pressed="false" data-brief-category="الاقتصاد">الاقتصاد</button>
+<button type="button" class="daily-brief-filter" aria-pressed="false" data-brief-category="الرياضة">الرياضة</button>
+<button type="button" class="daily-brief-filter" aria-pressed="false" data-brief-category="التكنولوجيا">التكنولوجيا</button>
 </div>
 <div id="dailyBriefStatus" class="news-status" role="status">جارٍ إعداد موجز اليوم…</div>
 <div id="dailyBriefItems" class="daily-brief-items"></div>
@@ -2125,14 +2125,14 @@ document.addEventListener('click',event=>{
   selectedDailyBriefCategory='الكل';
   selectedBreakingCategory='الكل';
   const root=portal.closest('.category-screen-content')||document;
-  root.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));
-  root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory==='الكل'));
+  root.querySelectorAll('.daily-portal-button').forEach(button=>{const selected=button.dataset.briefPortal===selectedDailyBriefPortal;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
+  root.querySelectorAll('.daily-brief-filter').forEach(button=>{const selected=button.dataset.briefCategory==='الكل';button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
   if(portal.matches('a.world-portal')){
    event.preventDefault();
    const title=selectedDailyBriefPortal==='iraq'?'🇮🇶 بوابة العراق':'🌍 بوابة العالم';
    openCategory('latest-news',title,true);
    const screen=document.getElementById('categoryScreen');
-   if(screen){screen.querySelectorAll('.daily-portal-button').forEach(button=>button.classList.toggle('active',button.dataset.briefPortal===selectedDailyBriefPortal));loadDailyBrief(screen);}
+   if(screen){screen.querySelectorAll('.daily-portal-button').forEach(button=>{const selected=button.dataset.briefPortal===selectedDailyBriefPortal;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});loadDailyBrief(screen);}
    return;
   }
   loadDailyBrief(root);
@@ -2141,7 +2141,7 @@ document.addEventListener('click',event=>{
  if(filter){
   selectedDailyBriefCategory=filter.dataset.briefCategory||'الكل';
   const root=filter.closest('.category-screen-content')||filter.closest('.daily-brief')||document;
-  root.querySelectorAll('.daily-brief-filter').forEach(button=>button.classList.toggle('active',button.dataset.briefCategory===selectedDailyBriefCategory));
+  root.querySelectorAll('.daily-brief-filter').forEach(button=>{const selected=button.dataset.briefCategory===selectedDailyBriefCategory;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
   loadDailyBrief(root);
  }
  const refresh=event.target.closest('#refreshDailyBrief,[data-clone-id="refreshDailyBrief"]');
