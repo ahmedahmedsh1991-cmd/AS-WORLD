@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch recent Arabic headlines from publisher-scoped Google News RSS queries."""
-import json, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, re, time, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from email.utils import parsedate_to_datetime
@@ -24,7 +24,18 @@ SOURCES = [
 URGENT = re.compile(r"(?:\bbreaking\b|\burgent\b|عاجل|خبر\s*عاجل|أنباء\s*عاجلة)", re.I)
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=18)
-items, seen = [], set()
+items, seen, seen_titles = [], set(), set()
+
+def normalize_title(title, source=""):
+    """Build a stable key to suppress the same headline repeated across feeds."""
+    value = unicodedata.normalize("NFKC", str(title or "")).casefold()
+    publisher = str(source or "").strip()
+    if publisher:
+        value = re.sub(r"\\s+[-–|]\\s*" + re.escape(publisher) + r"\\s*$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"[\\u064B-\\u065F\\u0670ـ]", "", value)
+    value = re.sub(r"[^\\w\\s]", " ", value, flags=re.UNICODE)
+    return " ".join(value.split())
+
 
 def contains_term(text, term):
     """Match a complete Arabic/Latin word or phrase, not a misleading substring."""
@@ -106,6 +117,9 @@ for source, query in SOURCES:
         title, link, pub = txt(entry, "title"), txt(entry, "link"), txt(entry, "pubDate")
         if not title or not link or link in seen:
             continue
+        title_key = normalize_title(title, source)
+        if not title_key or title_key in seen_titles:
+            continue
         try:
             dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
         except Exception:
@@ -113,6 +127,7 @@ for source, query in SOURCES:
         if dt < CUTOFF or dt > NOW + timedelta(minutes=10):
             continue
         seen.add(link)
+        seen_titles.add(title_key)
         items.append({
             "title": title,
             "url": link,
@@ -127,12 +142,25 @@ for source, query in SOURCES:
     time.sleep(1)
 
 items.sort(key=lambda x: x["timestamp"], reverse=True)
+# Keep the newest headlines while avoiding domination by one publisher.
+balanced, source_counts = [], {}
+for item in items:
+    if source_counts.get(item["source"], 0) < 10:
+        balanced.append(item)
+        source_counts[item["source"]] = source_counts.get(item["source"], 0) + 1
+    if len(balanced) >= 80:
+        break
+if len(balanced) < 80:
+    selected_ids = {id(item) for item in balanced}
+    balanced.extend(item for item in items if id(item) not in selected_ids and len(balanced) < 80)
+items = balanced
 urgent_count = sum(1 for item in items if item["urgent"])
 payload = {
     "updated_at": NOW.isoformat(),
     "interval_minutes": 10,
     "sources_count": len(SOURCES),
-    "items": items[:80],
+    "unique_sources_count": len({item["source"] for item in items}),
+    "items": items,
     "urgent_count": urgent_count,
     "note": "الأخبار من موجز Google News المقيّد بمواقع الناشرين المذكورين؛ تُميّز العاجلة فقط عند وجود علامة عاجل أو Breaking في العنوان. تحقق من المصدر الأصلي."
 }
