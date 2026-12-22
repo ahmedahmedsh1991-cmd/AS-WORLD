@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mobile smoke-test for all dedicated AS WORLD category pages."""
+"""Mobile smoke-test for every standalone AS WORLD category page (without iframes)."""
 import http.server, socketserver, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -38,22 +38,17 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    destination=(ROOT / href).resolve()
    if not destination.is_file(): raise AssertionError(f"Missing category page file for {key}: {destination}")
    page.goto(base+"/"+href,wait_until="domcontentloaded")
-   page.wait_for_url("**/pages/"+slug,timeout=10000)
-   frame=page.frame_locator("#section-app")
-   if key=="religion":
-    panel=frame.locator("#religionDirectScreen")
-    panel.wait_for(timeout=15000)
-    if panel.locator("a.religion-choice").count()!=4: raise AssertionError("Islamic hub must show four clear paths")
-    panel.locator("button").filter(has_text="رجوع إلى الأقسام").click()
-   else:
-    panel=frame.locator("#categoryScreen.visible")
-    panel.wait_for(timeout=15000)
-    title=panel.locator(".category-screen-title")
-    if not title.inner_text().strip(): raise AssertionError(f"Missing title for {key}")
-    panel.get_by_role("button",name="← رجوع إلى الأقسام").click()
+   if page.locator("#section-app").count(): raise AssertionError(f"{key} still uses an iframe")
+   panel=page.locator("#categoryScreen.visible")
+   panel.wait_for(timeout=20000)
+   title=panel.locator(".category-screen-title")
+   if not title.inner_text().strip(): raise AssertionError(f"Missing title for {key}")
+   if key=="religion" and panel.locator("a.religion-choice").count()!=4:
+    raise AssertionError("Islamic hub must show four clear paths")
+   panel.get_by_role("button",name="← العودة إلى الصفحة الرئيسية").click()
    page.wait_for_url("**/index.html",timeout=10000)
    page.locator(f'#cards article.card[data-cat="{key}"]').wait_for()
   if errors: raise AssertionError("JavaScript errors: "+" | ".join(errors))
   browser.close()
  server.shutdown()
-print(f"Dedicated category navigation passed: {len(CATEGORIES)} pages opened and returned on mobile.")
+print(f"Standalone category navigation passed: {len(CATEGORIES)} pages opened and returned on mobile; no iframes.")
