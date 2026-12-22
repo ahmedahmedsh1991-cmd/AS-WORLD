@@ -2976,7 +2976,8 @@ function aswInitPlacesFinder(root=document){
   finally{submit.disabled=false;submit.innerHTML='ابحث عن المكان <span aria-hidden="true">⌕</span>';}
  }
  form.addEventListener('submit',event=>{event.preventDefault();searchPlaces();});
-})();
+}
+aswInitPlacesFinder(document);
 
 </script>
 
