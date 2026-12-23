@@ -2662,12 +2662,19 @@ if(latestNewsSection&&latestNewsSection.parentElement!==categoryStore)categorySt
 const directory=document.getElementById('cards');
 // روابط بطاقات الدليل تفتح صفحات الأقسام المستقلة مباشرة.
 
-/* فتح محول العملات مباشرة من قائمة الهاتف دون المرور بمعالج الروابط العام. */
-const converterMenuLink=[...document.querySelectorAll('#siteMenu a[href="#finance-tools"]')].find(a=>a.textContent.trim()==='محول العملات');
+/* فتح محول العملات مباشرة من القائمة مع إبراز الأداة داخل شاشة القسم. */
+const converterMenuLink=[...document.querySelectorAll('#siteMenu a')].find(a=>a.textContent.trim()==='محول العملات');
 if(converterMenuLink)converterMenuLink.addEventListener('click',event=>{
  event.preventDefault();event.stopImmediatePropagation();
  openCategory('finance-tools','محول العملات');
  if(siteMenu){siteMenu.classList.remove('open');mobileMenuButton?.setAttribute('aria-expanded','false');if(mobileMenuButton)mobileMenuButton.textContent='☰'}
+ requestAnimationFrame(()=>{
+  const screen=document.getElementById('categoryScreen');
+  const converter=screen?.querySelector('#asCurrencyConverter');
+  converter?.scrollIntoView({behavior:'smooth',block:'start'});
+  const amount=converter?.querySelector('#asCurrencyAmount');
+  amount?.focus({preventScroll:true});
+ });
 },true);
 /* روابط القائمة العلوية والتذييل تفتح القسم الداخلي مباشرة بعد نقل المحتوى إلى المخزن المخفي */
 document.querySelectorAll('#siteMenu a[href^="#"],footer a[href^="#"]').forEach(link=>{
