@@ -2274,6 +2274,26 @@ function setupClonedTools(root){
  const fill=()=>{if(!type||!from||!to)return;const opts=type.value==='temperature'?[['سيلسيوس','C'],['فهرنهايت','F'],['كلفن','K']]:unitSets[type.value];from.replaceChildren();to.replaceChildren();opts.forEach((u,i)=>{from.add(new Option(u[0],u[1]));to.add(new Option(u[0],u[1]))});if(opts.length>1)to.selectedIndex=1;if(unitResult)unitResult.textContent=''};
  if(type){type.addEventListener('change',fill);fill()}
  bind('convertUnit',()=>{if(!from||!to||!unitResult)return;const raw=value('unitValue'),a=from.value,b=to.value;if(raw===''||!Number.isFinite(Number(raw))){unitResult.textContent='أدخل قيمة صحيحة أولاً.';return}const n=Number(raw);if(type.value==='temperature'&&((a==='K'&&n<0)||(a==='C'&&n< -273.15)||(a==='F'&&n< -459.67))){unitResult.textContent='درجة الحرارة أقل من الصفر المطلق، أدخل قيمة صحيحة.';return}let out=n;if(a!==b){if(a==='C')out=b==='F'?n*9/5+32:n+273.15;else if(a==='F')out=b==='C'?(n-32)*5/9:(n-32)*5/9+273.15;else if(a==='K')out=b==='C'?n-273.15:(n-273.15)*9/5+32;else{const opts=unitSets[type.value],x=opts.find(v=>v[1]===a),y=opts.find(v=>v[1]===b);out=n*x[2]/y[2]}}unitResult.textContent='النتيجة: '+out.toLocaleString('ar-IQ',{maximumFractionDigits:6})+' '+b});
+ // تشغيل محول العملات داخل نسخة القسم المستقلة؛ النسخ لا ينقل مستمعات الأحداث.
+ const currency=get('asCurrencyCode'),amount=get('asCurrencyAmount'),converted=get('asCurrencyResult'),stamp=get('asCurrencyUpdated');
+ if(currency&&amount&&converted){
+  let rates=null,iqd=null;
+  const format=(n,code)=>new Intl.NumberFormat('en-US',{style:'currency',currency:code,maximumFractionDigits:code==='IQD'?0:2}).format(n);
+  const calculate=()=>{
+   const n=Number(amount.value),code=currency.value;
+   if(amount.value.trim()===''||!Number.isFinite(n)||n<0){converted.textContent='أدخل مبلغاً صحيحاً لعرض التحويل.';return}
+   const units=Number(rates?.[code]);
+   if(!Number.isFinite(units)||units<=0||!Number.isFinite(iqd)||iqd<=0){converted.textContent='سعر هذه العملة غير متاح حالياً.';return}
+   converted.textContent=format(n,code)+' ≈ '+format(n/units*iqd,'IQD');
+  };
+  currency.addEventListener('change',calculate);amount.addEventListener('input',calculate);
+  fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}).then(data=>{
+   if(data.result!=='success'||!Number.isFinite(Number(data.rates?.IQD))||Number(data.rates.IQD)<=0)throw Error('FX unavailable');
+   rates=data.rates;iqd=Number(rates.IQD);
+   if(stamp)stamp.textContent='سعر الصرف المرجعي • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد';
+   calculate();
+  }).catch(()=>{rates=null;iqd=null;if(stamp)stamp.textContent='تعذر جلب سعر الصرف؛ أعد المحاولة لاحقاً.';calculate()});
+ }
  const clock=()=>{const now=new Date(),time=get('localClock'),date=get('localDate');if(time)time.textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(date)date.textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
  clock();bind('refreshClock',clock);
 }
