@@ -2985,6 +2985,25 @@ function aswInitPlacesFinder(root=document){
   const parts=[p.housenumber,p.street,p.name&&p.name!==p.street?p.name:'',p.district,p.suburb,p.city,p.county,p.state,p.country].filter(Boolean);
   return [...new Set(parts)].join('، ')||p.formatted||'العنوان التفصيلي غير متوفر من مصدر البيانات';
  }
+ function arabicPlaceType(p){
+  const name=String(p.name||'').toLocaleLowerCase(),raw=[p.osm_value,p.type,p.osm_key,p.category].filter(Boolean).join(' ').toLocaleLowerCase();
+  if(/مستشفى|hospital/.test(name+' '+raw))return 'مستشفى';
+  if(/عيادة|clinic|doctors|dentist/.test(name+' '+raw))return 'عيادة أو مركز طبي';
+  if(/pharmacy|صيدلية/.test(name+' '+raw))return 'صيدلية';
+  if(/school|مدرسة/.test(name+' '+raw))return 'مدرسة';
+  if(/university|college|جامعة|كلية/.test(name+' '+raw))return 'جامعة أو كلية';
+  if(/restaurant|مطعم/.test(name+' '+raw))return 'مطعم';
+  if(/cafe|coffee|مقهى|كافيه/.test(name+' '+raw))return 'مقهى';
+  if(/hotel|فندق/.test(name+' '+raw))return 'فندق';
+  if(/bank|مصرف|بنك/.test(name+' '+raw))return 'مصرف';
+  if(/fuel|محطة وقود|petrol/.test(name+' '+raw))return 'محطة وقود';
+  if(/police|شرطة/.test(name+' '+raw))return 'مركز شرطة';
+  if(/park|حديقة/.test(name+' '+raw))return 'حديقة';
+  if(/shop|store|محل|متجر/.test(name+' '+raw))return 'متجر';
+  const map={hospital:'مستشفى',clinic:'عيادة',pharmacy:'صيدلية',school:'مدرسة',university:'جامعة',college:'كلية',restaurant:'مطعم',cafe:'مقهى',hotel:'فندق',bank:'مصرف',fuel:'محطة وقود',police:'مركز شرطة',park:'حديقة',supermarket:'سوبرماركت',bus_station:'محطة حافلات',place_of_worship:'مكان عبادة',sports_centre:'مركز رياضي',sports:'مكان رياضي',attraction:'مَعلم سياحي'};
+  for(const value of [p.osm_value,p.type,p.osm_key,p.category])if(value&&map[String(value).toLowerCase()])return map[String(value).toLowerCase()];
+  return 'مكان أو خدمة';
+ }
  function showOnMap(place,index){
   if(map){map.setView([place.lat,place.lon],16,{animate:true});const marker=markers[index];if(marker)marker.openPopup();}
   else if(mapFrame){const lat=Number(place.lat),lon=Number(place.lon),pad=.035;mapFrame.src='https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent((lon-pad)+','+(lat-pad)+','+(lon+pad)+','+(lat+pad))+'&layer=mapnik&marker='+encodeURIComponent(lat+','+lon);}
@@ -2999,7 +3018,7 @@ function aswInitPlacesFinder(root=document){
    const card=document.createElement('article');card.className='places-result';
    const title=document.createElement('h3');title.textContent=name;
    const addressEl=document.createElement('p');addressEl.textContent='العنوان: '+address;
-   const type=document.createElement('p');type.textContent='التصنيف: '+(p.type||p.osm_value||p.osm_key||'مكان');
+   const type=document.createElement('p');type.textContent='التصنيف: '+arabicPlaceType(p);
    const actions=document.createElement('div');actions.className='places-result-actions';
    const view=document.createElement('button');view.type='button';view.textContent='عرض على الخريطة';view.addEventListener('click',()=>showOnMap({lat,lon},index));
    const directions=document.createElement('a');directions.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+','+lon);directions.target='_blank';directions.rel='noopener noreferrer';directions.textContent='الاتجاهات والوصول ↗';
