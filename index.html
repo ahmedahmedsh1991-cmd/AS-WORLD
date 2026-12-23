@@ -2935,7 +2935,7 @@ function aswInitPlacesFinder(root=document){
  const status=get('asPlacesStatus');
  const results=get('asPlacesResults');
  const submit=get('asPlacesSubmit');
- let map=null,markers=[],leafletPromise=null,lastPlaces=[];
+ let map=null,mapFrame=null,markers=[],leafletPromise=null,lastPlaces=[];
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  function loadLeaflet(){
   if(window.L)return Promise.resolve(window.L);
@@ -2955,7 +2955,7 @@ function aswInitPlacesFinder(root=document){
   return leafletPromise;
  }
  async function ensureMap(){
-  const L=await loadLeaflet();
+  let L;try{L=await loadLeaflet();}catch(error){const mapElement=get('asPlacesMap');if(mapElement){mapFrame=document.createElement('iframe');mapFrame.title='خريطة الأماكن';mapFrame.loading='lazy';mapFrame.referrerPolicy='no-referrer-when-downgrade';mapFrame.src='https://www.openstreetmap.org/export/embed.html?bbox=42.2%2C29.0%2C48.8%2C37.5&layer=mapnik&marker=33.3152%2C44.3661';mapFrame.style.cssText='display:block;width:100%;height:320px;border:0;background:#eef1f4';mapElement.replaceChildren(mapFrame);}return null;}
   if(!map){
    const mapElement=get('asPlacesMap');
    if(!mapElement)throw Error('حاوية الخريطة غير موجودة');
@@ -2986,10 +2986,9 @@ function aswInitPlacesFinder(root=document){
   return [...new Set(parts)].join('، ')||p.formatted||'العنوان التفصيلي غير متوفر من مصدر البيانات';
  }
  function showOnMap(place,index){
-  if(!map)return;
-  const L=window.L;map.setView([place.lat,place.lon],16,{animate:true});
-  const marker=markers[index];if(marker)marker.openPopup();
-  get('asPlacesMap').scrollIntoView({behavior:'smooth',block:'center'});
+  if(map){map.setView([place.lat,place.lon],16,{animate:true});const marker=markers[index];if(marker)marker.openPopup();}
+  else if(mapFrame){const lat=Number(place.lat),lon=Number(place.lon),pad=.035;mapFrame.src='https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent((lon-pad)+','+(lat-pad)+','+(lon+pad)+','+(lat+pad))+'&layer=mapnik&marker='+encodeURIComponent(lat+','+lon);}
+  get('asPlacesMap')?.scrollIntoView({behavior:'smooth',block:'center'});
  }
  function renderPlaces(items){
   results.replaceChildren();
@@ -3019,7 +3018,9 @@ function aswInitPlacesFinder(root=document){
    const data=await response.json();
    const items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
    if(!items.length){status.textContent='ما ظهرت نتائج. جرّب إضافة اسم المدينة أو كتابة نوع المكان بصيغة ثانية.';renderPlaces([]);return;}
-   const L=await ensureMap();markers.forEach(m=>m.remove());markers=[];
+   const L=await ensureMap();
+   if(!L){lastPlaces=items;renderPlaces(items);status.textContent='عدد النتائج: '+items.length+' — الخريطة البديلة جاهزة. اختر نتيجة لعرض موقعها.';return;}
+   markers.forEach(m=>m.remove());markers=[];
    items.forEach((item,index)=>{
     const p=item.properties||{},name=p.name||p.street||p.city||'مكان';
     const lat=Number(item.geometry.coordinates[1]),lon=Number(item.geometry.coordinates[0]);
@@ -3034,7 +3035,7 @@ function aswInitPlacesFinder(root=document){
   finally{submit.disabled=false;submit.innerHTML='ابحث عن المكان <span aria-hidden="true">⌕</span>';}
  }
  form.addEventListener('submit',event=>{event.preventDefault();searchPlaces();});
- ensureMap().catch(()=>{if(status)status.textContent='تعذر تحميل الخريطة الآن. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.';});
+ ensureMap().then(L=>{if(!L&&status)status.textContent='الخريطة تعمل بالوضع البديل؛ قد لا تتوفر كل أدوات التكبير والعلامات.';}).catch(()=>{if(status)status.textContent='تعذر عرض الخريطة الآن. تحقق من الاتصال بالإنترنت.';});
 }
 aswInitPlacesFinder(document);
 
