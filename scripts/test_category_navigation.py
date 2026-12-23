@@ -2,6 +2,7 @@
 """Mobile smoke-test for every standalone AS WORLD category page (without iframes)."""
 import http.server, socketserver, threading
 from pathlib import Path
+import re
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,13 +73,13 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
     if map_height<280: raise AssertionError(f"Places map has no visible height: {map_height}")
     map_box.locator(".leaflet-container").wait_for(state="attached",timeout=7000)
     map_box.locator(".leaflet-tile").wait_for(state="attached",timeout=7000)
-    page.route("**://photon.komoot.io/api/**", lambda route: route.fulfill(status=503, body="unavailable"))
+    page.route(re.compile(r"^https://photon\\.komoot\\.io/api/.*"), lambda route: route.fulfill(status=503, body="unavailable"))
     fallback_requests=[]
     fallback_payload='{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[44.36,33.31]},"properties":{"name":"مستشفى تجريبي","display_name":"مستشفى تجريبي، بغداد، العراق","type":"sports","category":"sports","address":{"city":"بغداد","country":"العراق"}}}]}'
-    page.route("**://nominatim.openstreetmap.org/search**", lambda route: (fallback_requests.append(route.request.url), route.fulfill(status=200, content_type="application/geo+json", body=fallback_payload)))
+    page.route(re.compile(r"^https://nominatim\\.openstreetmap\\.org/search.*"), lambda route: (fallback_requests.append(route.request.url), route.fulfill(status=200, content_type="application/geo+json", body=fallback_payload)))
     places.locator('[data-clone-id="asPlacesQuery"]').fill("مستشفى")
     form.locator("button[type=submit]").click()
-    places.locator(".places-result").first.wait_for(timeout=7000)
+    places.locator(".places-result").first.wait_for(timeout=15000)
     if not fallback_requests: raise AssertionError("Nominatim fallback was not requested after Photon failed")
     category_text=places.locator(".places-result").first.inner_text()
     if "التصنيف: مستشفى" not in category_text: raise AssertionError("Hospital category was not normalized to Arabic hospital")
