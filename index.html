@@ -1427,7 +1427,17 @@ body.as-store-detail-open{overflow:hidden}
 <div class="toolbox"><h3>حساب الربح أو الخسارة</h3><div class="toolrow"><input id="buyCost" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي التكلفة" aria-label="إجمالي التكلفة"><input id="sellTotal" type="number" min="0" step="any" inputmode="decimal" placeholder="إجمالي البيع" aria-label="إجمالي البيع"></div><button type="button" class="primary" style="margin-top:10px" id="calcProfit">احسب النتيجة</button><p class="result" id="profitResult" aria-live="polite"></p><p style="color:var(--muted);font-size:12px">النتيجة = إجمالي البيع − إجمالي التكلفة، بنفس العملة التي أدخلتها.</p></div>
 <div class="toolbox"><h3>حساب السعر بعد الخصم</h3><div class="toolrow"><input id="originalPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="السعر الأصلي" aria-label="السعر الأصلي"><input id="discountRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="الخصم %" aria-label="الخصم %"></div><button type="button" class="primary" style="margin-top:10px" id="calcDiscount">احسب السعر</button><p class="result" id="discountResult" aria-live="polite"></p></div>
 </div>
-<div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
+<div class="toolbox" id="asMarketRates">
+ <h3>أسعار العملات والذهب المباشرة</h3>
+ <p style="color:var(--muted);font-size:13px;margin:0 0 10px">مؤشرات إرشادية تتحدث تلقائياً من مزودي بيانات خارجيين.</p>
+ <div class="stat" style="margin-bottom:9px"><b id="asUsdIqd">جارٍ التحديث…</b><span>سعر الدولار مقابل الدينار العراقي • IQD لكل 1 USD</span></div>
+ <div class="stat" style="margin-bottom:9px"><b id="asGoldUsd">جارٍ التحديث…</b><span>سعر أونصة الذهب بالدولار الأمريكي</span></div>
+ <div class="stat"><b id="asGoldGram">جارٍ التحديث…</b><span>سعر غرام الذهب عيار 24 بالدولار • تقديري قبل المصنعية والضرائب</span></div>
+ <p id="asMarketUpdated" style="color:var(--muted);font-size:11px;margin:10px 0" aria-live="polite">يتم جلب أحدث البيانات…</p>
+ <button type="button" class="primary" id="asMarketRefresh">تحديث الأسعار</button>
+</div>
+<div class="notice">الأسعار مؤشرات مرجعية وليست سعراً رسمياً للبيع أو الشراء. قد تختلف أسعار الصيرفة والذهب محلياً حسب السوق والمدينة والمصنعية والرسوم. لا تستخدمها وحدها لاتخاذ قرار مالي.</div>
+<div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
 </section>
 
 <section id="tools"><div class="section-head"><div><h2>أدوات مفيدة</h2><p>أدوات بسيطة تعمل مباشرة داخل الصفحة.</p></div></div>
@@ -1900,6 +1910,35 @@ updateHeroClock();setInterval(updateHeroClock,60000);
  }
  refresh();setInterval(refresh,15*60*1000);
 })();
+
+// مؤشرات أسعار الصرف والذهب؛ تُعرض القيم فقط عند نجاح مصدر البيانات.
+(function initASMarketRates(){
+ const usd=document.getElementById('asUsdIqd'),gold=document.getElementById('asGoldUsd'),gram=document.getElementById('asGoldGram'),updated=document.getElementById('asMarketUpdated'),button=document.getElementById('asMarketRefresh');
+ if(!usd||!gold||!gram||!updated||!button)return;
+ const money=(value,currency)=>new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:currency==='IQD'?0:2}).format(value);
+ async function refresh(){
+  button.disabled=true;button.textContent='جارٍ التحديث…';updated.textContent='يتم جلب أحدث البيانات…';
+  const tasks=await Promise.allSettled([
+   fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}),
+   fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Gold unavailable');return r.json()})
+  ]);
+  let ok=0;
+  if(tasks[0].status==='fulfilled'&&tasks[0].value.result==='success'&&Number.isFinite(Number(tasks[0].value.rates?.IQD))){
+   usd.textContent=money(Number(tasks[0].value.rates.IQD),'IQD');ok++;
+  }else usd.textContent='غير متاح حالياً';
+  if(tasks[1].status==='fulfilled'){
+   const payload=tasks[1].value,price=Number(payload.price??payload.rate??payload.ask);
+   if(Number.isFinite(price)&&price>0){
+    gold.textContent=money(price,'USD');
+    gram.textContent=money(price/31.1034768,'USD');
+    ok++;
+   }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
+  }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
+  updated.textContent=ok===2?'آخر تحديث: '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد':'تعذر جلب بعض الأسعار؛ حاول التحديث لاحقاً.';
+  button.disabled=false;button.textContent='تحديث الأسعار';
+ }
+ button.addEventListener('click',refresh);refresh();setInterval(refresh,30*60*1000);
+})(); 
 
 /* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
 function updateNewYearCountdown(){
