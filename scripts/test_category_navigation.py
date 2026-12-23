@@ -26,6 +26,9 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True)
   errors=[]
   page.on("pageerror",lambda error:errors.append(str(error)))
+  # Mock Leaflet deterministically so this test verifies map initialization, not third-party network uptime.
+  page.route("**/leaflet.js*",lambda route:route.fulfill(status=200,content_type="application/javascript",body="""window.L={map:function(el){el.classList.add('leaflet-container');return {el:el,setView:function(){return this},invalidateSize:function(){return this}}},tileLayer:function(){return {on:function(){return this},addTo:function(map){const tile=document.createElement('div');tile.className='leaflet-tile';map.el.appendChild(tile);return this}}}};"""))
+  page.route("**/leaflet.css*",lambda route:route.fulfill(status=200,content_type="text/css",body=".leaflet-container{position:relative}.leaflet-tile{display:block;width:100%;height:100%;background:#ddd}"))
   base=f"http://127.0.0.1:{server.server_address[1]}"
   page.goto(base+"/index.html",wait_until="domcontentloaded")
   cards=page.locator('#cards article.card[data-cat]')
@@ -68,6 +71,8 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
     if label_display!="block" or query_box_width<viewport*.75:
      raise AssertionError("Places form fields are not vertically stacked and full width")
     if map_height<280: raise AssertionError(f"Places map has no visible height: {map_height}")
+    map_box.locator(".leaflet-container").wait_for(state="attached",timeout=7000)
+    map_box.locator(".leaflet-tile").wait_for(state="attached",timeout=7000)
     page.route("https://photon.komoot.io/api/**", lambda route: route.fulfill(status=200, content_type="application/json", body='{"features":[]}'))
     places.locator('[data-clone-id="asPlacesQuery"]').fill("مستشفى")
     form.locator("button[type=submit]").click()
