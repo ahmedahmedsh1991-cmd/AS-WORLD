@@ -1456,7 +1456,7 @@ body.as-store-detail-open{overflow:hidden}
  <p id="asCurrencyUpdated" style="color:var(--muted);font-size:11px;margin:6px 0 0">يُستخدم سعر الصرف المرجعي المتاح أعلاه.</p>
 </div>
 <div class="notice">سعر السوق في بغداد إرشادي وقد يختلف بين محلات الصيرفة وبحسب وقت التداول. السعر الرسمي منفصل عن سعر السوق. المصدر: IQWealth؛ البيانات ليست تسعيرة ملزمة.</div>
-<div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
+<div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية؛ تأكد من الضرائب والرسوم المحلية عند إعداد الفواتير أو اتخاذ القرارات التجارية.</div>
 </section>
 
 <section id="tools"><div class="section-head"><div><h2>أدوات مفيدة</h2><p>أدوات بسيطة تعمل مباشرة داخل الصفحة.</p></div></div>
@@ -2305,6 +2305,33 @@ function setupClonedTools(root){
    if(stamp)stamp.textContent='سعر بيع بغداد • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد • IQWealth';
    calculate();
   }).catch(()=>{rates=null;iqd=null;if(stamp)stamp.textContent='تعذر جلب سعر الصرف؛ أعد المحاولة لاحقاً.';calculate()});
+ }
+ // تحديث أسعار السوق داخل نسخة القسم المستقلة؛ عناصر النسخة لا ترث مستمعات الأحداث.
+ const marketUsd=get('asUsdIqd'),marketOfficial=get('asUsdOfficial'),marketGold=get('asGoldUsd'),marketGram=get('asGoldGram'),marketUpdated=get('asMarketUpdated'),marketRefresh=get('asMarketRefresh');
+ if(marketUsd&&marketOfficial&&marketGold&&marketGram&&marketUpdated&&marketRefresh){
+  const formatMarket=(n,code)=>new Intl.NumberFormat('en-US',{style:'currency',currency:code,maximumFractionDigits:code==='IQD'?0:2}).format(n);
+  const refreshMarket=async()=>{
+   marketRefresh.disabled=true;marketRefresh.textContent='جارٍ التحديث…';marketUpdated.textContent='يتم جلب أسعار بغداد…';
+   const tasks=await Promise.allSettled([
+    fetch('https://iraqsm.com/data/fx.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Iraq FX unavailable');return r.json()}),
+    fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Gold unavailable');return r.json()})
+   ]);
+   let stamp='',ok=0;
+   if(tasks[0].status==='fulfilled'){
+    const d=tasks[0].value.data||tasks[0].value,p=d.parallel||{},buy=Number(p.buy),sell=Number(p.sell),officialRate=Number(d.official?.cbi);
+    marketUsd.textContent=Number.isFinite(buy)&&buy>0&&Number.isFinite(sell)&&sell>0?formatMarket(buy,'IQD')+' / '+formatMarket(sell,'IQD'):Number.isFinite(sell)&&sell>0?formatMarket(sell,'IQD'):'غير متاح حالياً';
+    marketOfficial.textContent=Number.isFinite(officialRate)&&officialRate>0?formatMarket(officialRate,'IQD'):'غير متاح حالياً';
+    stamp=p.publishedAt||d.asOf||'';if(Number.isFinite(sell)&&sell>0)ok++;
+   }else{marketUsd.textContent='غير متاح حالياً';marketOfficial.textContent='غير متاح حالياً'}
+   if(tasks[1].status==='fulfilled'){
+    const payload=tasks[1].value,price=Number(payload.price??payload.rate??payload.ask);
+    if(Number.isFinite(price)&&price>0){marketGold.textContent=formatMarket(price,'USD');marketGram.textContent=formatMarket(price/31.1034768,'USD');ok++}
+    else{marketGold.textContent='غير متاح حالياً';marketGram.textContent='غير متاح حالياً'}
+   }else{marketGold.textContent='غير متاح حالياً';marketGram.textContent='غير متاح حالياً'}
+   marketUpdated.textContent='المصدر: IQWealth (iraqsm.com)'+(stamp?' • آخر قراءة: '+new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):' • وقت المصدر غير متاح')+' • '+(ok===2?'تم التحديث':'تعذر جلب بعض البيانات');
+   marketRefresh.disabled=false;marketRefresh.textContent='تحديث الأسعار';
+  };
+  marketRefresh.addEventListener('click',refreshMarket);refreshMarket();
  }
  const clock=()=>{const now=new Date(),time=get('localClock'),date=get('localDate');if(time)time.textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(date)date.textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
  clock();bind('refreshClock',clock);
