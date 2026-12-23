@@ -1436,6 +1436,24 @@ body.as-store-detail-open{overflow:hidden}
  <p id="asMarketUpdated" style="color:var(--muted);font-size:11px;margin:10px 0" aria-live="polite">يتم جلب أحدث البيانات…</p>
  <button type="button" class="primary" id="asMarketRefresh">تحديث الأسعار</button>
 </div>
+<div class="toolbox" id="asCurrencyConverter" style="margin-top:14px">
+ <h3>محول العملات إلى الدينار العراقي</h3>
+ <p style="color:var(--muted);font-size:13px;margin:0 0 10px">اختر العملة وأدخل المبلغ لمعرفة قيمته التقريبية بالدينار العراقي.</p>
+ <div class="toolrow">
+  <select id="asCurrencyCode" aria-label="اختر العملة">
+   <option value="USD">الدولار الأمريكي (USD)</option>
+   <option value="EUR">اليورو (EUR)</option>
+   <option value="GBP">الجنيه الإسترليني (GBP)</option>
+   <option value="TRY">الليرة التركية (TRY)</option>
+   <option value="SAR">الريال السعودي (SAR)</option>
+   <option value="AED">الدرهم الإماراتي (AED)</option>
+   <option value="JOD">الدينار الأردني (JOD)</option>
+  </select>
+  <input id="asCurrencyAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="أدخل المبلغ" aria-label="المبلغ المراد تحويله">
+ </div>
+ <p class="result" id="asCurrencyResult" aria-live="polite">بانتظار سعر الصرف…</p>
+ <p id="asCurrencyUpdated" style="color:var(--muted);font-size:11px;margin:6px 0 0">يُستخدم سعر الصرف المرجعي المتاح أعلاه.</p>
+</div>
 <div class="notice">الأسعار مؤشرات مرجعية وليست سعراً رسمياً للبيع أو الشراء. قد تختلف أسعار الصيرفة والذهب محلياً حسب السوق والمدينة والمصنعية والرسوم. لا تستخدمها وحدها لاتخاذ قرار مالي.</div>
 <div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
 </section>
@@ -1911,11 +1929,23 @@ updateHeroClock();setInterval(updateHeroClock,60000);
  refresh();setInterval(refresh,15*60*1000);
 })();
 
-// مؤشرات أسعار الصرف والذهب؛ تُعرض القيم فقط عند نجاح مصدر البيانات.
+// مؤشرات أسعار الصرف والذهب ومحول العملات؛ لا تعرض قيماً تقديرية عند تعذر المصدر.
 (function initASMarketRates(){
  const usd=document.getElementById('asUsdIqd'),gold=document.getElementById('asGoldUsd'),gram=document.getElementById('asGoldGram'),updated=document.getElementById('asMarketUpdated'),button=document.getElementById('asMarketRefresh');
  if(!usd||!gold||!gram||!updated||!button)return;
- const money=(value,currency)=>new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:currency==='IQD'?0:2}).format(value);
+ const currency=document.getElementById('asCurrencyCode'),amount=document.getElementById('asCurrencyAmount'),result=document.getElementById('asCurrencyResult'),currencyUpdated=document.getElementById('asCurrencyUpdated');
+ let fxRates=null,iqdPerUsd=null;
+ const money=(value,code)=>new Intl.NumberFormat('en-US',{style:'currency',currency:code,maximumFractionDigits:code==='IQD'?0:2}).format(value);
+ function calculate(){
+  if(!currency||!amount||!result)return;
+  const value=Number(amount.value),code=currency.value;
+  if(!Number.isFinite(value)||value<0||amount.value.trim()===''){result.textContent='أدخل مبلغاً صحيحاً لعرض التحويل.';return;}
+  const unitsPerUsd=Number(fxRates?.[code]);
+  if(!Number.isFinite(unitsPerUsd)||unitsPerUsd<=0||!Number.isFinite(iqdPerUsd)||iqdPerUsd<=0){result.textContent='سعر هذه العملة غير متاح حالياً.';return;}
+  const converted=value/unitsPerUsd*iqdPerUsd;
+  result.textContent=money(value,code)+' ≈ '+money(converted,'IQD');
+ }
+ if(currency&&amount){currency.addEventListener('change',calculate);amount.addEventListener('input',calculate);}
  async function refresh(){
   button.disabled=true;button.textContent='جارٍ التحديث…';updated.textContent='يتم جلب أحدث البيانات…';
   const tasks=await Promise.allSettled([
@@ -1923,23 +1953,22 @@ updateHeroClock();setInterval(updateHeroClock,60000);
    fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Gold unavailable');return r.json()})
   ]);
   let ok=0;
-  if(tasks[0].status==='fulfilled'&&tasks[0].value.result==='success'&&Number.isFinite(Number(tasks[0].value.rates?.IQD))){
-   usd.textContent=money(Number(tasks[0].value.rates.IQD),'IQD');ok++;
-  }else usd.textContent='غير متاح حالياً';
+  if(tasks[0].status==='fulfilled'&&tasks[0].value.result==='success'&&Number.isFinite(Number(tasks[0].value.rates?.IQD))&&Number(tasks[0].value.rates.IQD)>0){
+   fxRates=tasks[0].value.rates;iqdPerUsd=Number(fxRates.IQD);
+   usd.textContent=money(iqdPerUsd,'IQD');ok++;
+   if(currencyUpdated)currencyUpdated.textContent='سعر الصرف المرجعي • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد';
+  }else{fxRates=null;iqdPerUsd=null;usd.textContent='غير متاح حالياً';if(currencyUpdated)currencyUpdated.textContent='تعذر جلب سعر الصرف؛ أعد المحاولة لاحقاً.';}
   if(tasks[1].status==='fulfilled'){
    const payload=tasks[1].value,price=Number(payload.price??payload.rate??payload.ask);
-   if(Number.isFinite(price)&&price>0){
-    gold.textContent=money(price,'USD');
-    gram.textContent=money(price/31.1034768,'USD');
-    ok++;
-   }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
+   if(Number.isFinite(price)&&price>0){gold.textContent=money(price,'USD');gram.textContent=money(price/31.1034768,'USD');ok++;}
+   else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
   }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
   updated.textContent=ok===2?'آخر تحديث: '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد':'تعذر جلب بعض الأسعار؛ حاول التحديث لاحقاً.';
-  button.disabled=false;button.textContent='تحديث الأسعار';
+  calculate();button.disabled=false;button.textContent='تحديث الأسعار';
  }
  button.addEventListener('click',refresh);refresh();setInterval(refresh,30*60*1000);
-})(); 
-
+})();
+ 
 /* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
 function updateNewYearCountdown(){
  const zone='Asia/Baghdad',parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric'}).formatToParts(new Date()),year=Number(parts.find(part=>part.type==='year')?.value)||new Date().getUTCFullYear();
