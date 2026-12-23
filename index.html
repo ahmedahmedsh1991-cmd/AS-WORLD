@@ -1895,10 +1895,21 @@ function getGlobalSearchItems(){
  }));
  return items;
 }
+const searchAliases={
+ 'جو':['طقس','طقس','احوال جوية','الطقس','weather'],
+ 'طقس':['الطقس','احوال جوية','weather'], 'امطار':['مطر','الطقس','طقس','weather'], 'حرارة':['الطقس','طقس','weather'],
+ 'بيت':['عقارات','سكن','منازل','ايجار','بيع وشراء'], 'شقة':['عقارات','سكن','ايجار'], 'ايجار':['عقارات','سكن','منازل'], 'اراضي':['عقارات','بيع وشراء'],
+ 'زراعة':['زراعه','فلاحة','محاصيل','بيئة','agriculture'], 'علوم':['علم','معرفة','science'], 'فضاء':['ناسا','الفلك','كواكب','space'], 'كواكب':['فضاء','ناسا','الفلك'], 'تاريخ':['حضارة','اثار','معرفة'],
+ 'مواصلات':['نقل','خرائط','طرق','مواصلات'], 'تكسي':['نقل','مواصلات','خرائط'], 'حكومي':['خدمات حكومية','بوابة اور','اور','خدمات'], 'دائرة':['خدمات حكومية','بوابة اور','خدمات'],
+ 'مصرف':['بنك','مصارف','البنك المركزي','خدمات مالية'], 'بنك':['مصرف','مصارف','البنك المركزي'], 'حيوان':['حيوانات','حياة برية','بيئة'], 'تصليح':['صيانة','خدمات منزلية','صيانة منزلية'],
+ 'شحن':['بريد','خدمات بريدية','نقل'], 'بريد':['شحن','خدمات بريدية']
+};
+function globalSearchTerms(q){const terms=[q];for(const [key,values] of Object.entries(searchAliases)){if(q===key||q.includes(key)||key.includes(q)){terms.push(...values.map(normalizeSearch))}}return [...new Set(terms.filter(x=>x&&x.length>1))]}
 function renderGlobalSearch(q){
  globalSearchPanel.replaceChildren();
  if(!q){globalSearchPanel.hidden=true;return 0}
- const matches=getGlobalSearchItems().filter(item=>normalizeSearch(item.text).includes(q));
+ const terms=globalSearchTerms(q);
+ const matches=getGlobalSearchItems().filter(item=>{const text=normalizeSearch(item.text);return terms.some(term=>text.includes(term))});
  matches.sort((a,b)=>{
   const aq=normalizeSearch(a.title),bq=normalizeSearch(b.title);
   const rank=value=>value===q?0:value.startsWith(q)?1:value.includes(q)?2:3;
