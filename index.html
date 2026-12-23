@@ -1429,8 +1429,9 @@ body.as-store-detail-open{overflow:hidden}
 </div>
 <div class="toolbox" id="asMarketRates">
  <h3>أسعار العملات والذهب المباشرة</h3>
- <p style="color:var(--muted);font-size:13px;margin:0 0 10px">مؤشرات إرشادية تتحدث تلقائياً من مزودي بيانات خارجيين.</p>
- <div class="stat" style="margin-bottom:9px"><b id="asUsdIqd">جارٍ التحديث…</b><span>سعر الدولار مقابل الدينار العراقي • IQD لكل 1 USD</span></div>
+ <p style="color:var(--muted);font-size:13px;margin:0 0 10px">سعر السوق في بغداد والسعر الرسمي، مع توضيح مصدر البيانات ووقت آخر تحديث.</p>
+ <div class="stat" style="margin-bottom:9px"><b id="asUsdIqd">جارٍ التحديث…</b><span>سعر السوق في بغداد • دينار لكل 1 دولار (شراء / بيع)</span></div>
+ <div class="stat" style="margin-bottom:9px"><b id="asUsdOfficial">جارٍ التحديث…</b><span>السعر الرسمي للبنك المركزي العراقي • دينار لكل 1 دولار</span></div>
  <div class="stat" style="margin-bottom:9px"><b id="asGoldUsd">جارٍ التحديث…</b><span>سعر أونصة الذهب بالدولار الأمريكي</span></div>
  <div class="stat"><b id="asGoldGram">جارٍ التحديث…</b><span>سعر غرام الذهب عيار 24 بالدولار • تقديري قبل المصنعية والضرائب</span></div>
  <p id="asMarketUpdated" style="color:var(--muted);font-size:11px;margin:10px 0" aria-live="polite">يتم جلب أحدث البيانات…</p>
@@ -1454,7 +1455,7 @@ body.as-store-detail-open{overflow:hidden}
  <p class="result" id="asCurrencyResult" aria-live="polite">بانتظار سعر الصرف…</p>
  <p id="asCurrencyUpdated" style="color:var(--muted);font-size:11px;margin:6px 0 0">يُستخدم سعر الصرف المرجعي المتاح أعلاه.</p>
 </div>
-<div class="notice">الأسعار مؤشرات مرجعية وليست سعراً رسمياً للبيع أو الشراء. قد تختلف أسعار الصيرفة والذهب محلياً حسب السوق والمدينة والمصنعية والرسوم. لا تستخدمها وحدها لاتخاذ قرار مالي.</div>
+<div class="notice">سعر السوق في بغداد إرشادي وقد يختلف بين محلات الصيرفة وبحسب وقت التداول. السعر الرسمي منفصل عن سعر السوق. المصدر: IQWealth؛ البيانات ليست تسعيرة ملزمة.</div>
 <div class="notice">هذه حاسبات تقديرية ولا تحفظ الأرقام التي تدخلها. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية. لا تمثل استشارة مالية أو محاسبية، وتأكد من الضرائب والرسوم المحلية عند إعداد فواتير أو قرارات تجارية.</div>
 </section>
 
@@ -1929,10 +1930,10 @@ updateHeroClock();setInterval(updateHeroClock,60000);
  refresh();setInterval(refresh,15*60*1000);
 })();
 
-// مؤشرات أسعار الصرف والذهب ومحول العملات؛ لا تعرض قيماً تقديرية عند تعذر المصدر.
+// سعر بغداد للسوق الموازي والسعر الرسمي من IQWealth، مع العملات الأخرى كمرجع تحويل.
 (function initASMarketRates(){
- const usd=document.getElementById('asUsdIqd'),gold=document.getElementById('asGoldUsd'),gram=document.getElementById('asGoldGram'),updated=document.getElementById('asMarketUpdated'),button=document.getElementById('asMarketRefresh');
- if(!usd||!gold||!gram||!updated||!button)return;
+ const usd=document.getElementById('asUsdIqd'),official=document.getElementById('asUsdOfficial'),gold=document.getElementById('asGoldUsd'),gram=document.getElementById('asGoldGram'),updated=document.getElementById('asMarketUpdated'),button=document.getElementById('asMarketRefresh');
+ if(!usd||!official||!gold||!gram||!updated||!button)return;
  const currency=document.getElementById('asCurrencyCode'),amount=document.getElementById('asCurrencyAmount'),result=document.getElementById('asCurrencyResult'),currencyUpdated=document.getElementById('asCurrencyUpdated');
  let fxRates=null,iqdPerUsd=null;
  const money=(value,code)=>new Intl.NumberFormat('en-US',{style:'currency',currency:code,maximumFractionDigits:code==='IQD'?0:2}).format(value);
@@ -1942,28 +1943,35 @@ updateHeroClock();setInterval(updateHeroClock,60000);
   if(!Number.isFinite(value)||value<0||amount.value.trim()===''){result.textContent='أدخل مبلغاً صحيحاً لعرض التحويل.';return;}
   const unitsPerUsd=Number(fxRates?.[code]);
   if(!Number.isFinite(unitsPerUsd)||unitsPerUsd<=0||!Number.isFinite(iqdPerUsd)||iqdPerUsd<=0){result.textContent='سعر هذه العملة غير متاح حالياً.';return;}
-  const converted=value/unitsPerUsd*iqdPerUsd;
-  result.textContent=money(value,code)+' ≈ '+money(converted,'IQD');
+  result.textContent=money(value,code)+' ≈ '+money(value/unitsPerUsd*iqdPerUsd,'IQD');
  }
  if(currency&&amount){currency.addEventListener('change',calculate);amount.addEventListener('input',calculate);}
  async function refresh(){
-  button.disabled=true;button.textContent='جارٍ التحديث…';updated.textContent='يتم جلب أحدث البيانات…';
+  button.disabled=true;button.textContent='جارٍ التحديث…';updated.textContent='يتم جلب أسعار بغداد…';
   const tasks=await Promise.allSettled([
+   fetch('https://iraqsm.com/data/fx.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Iraq FX unavailable');return r.json()}),
    fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}),
    fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Gold unavailable');return r.json()})
   ]);
-  let ok=0;
-  if(tasks[0].status==='fulfilled'&&tasks[0].value.result==='success'&&Number.isFinite(Number(tasks[0].value.rates?.IQD))&&Number(tasks[0].value.rates.IQD)>0){
-   fxRates=tasks[0].value.rates;iqdPerUsd=Number(fxRates.IQD);
-   usd.textContent=money(iqdPerUsd,'IQD');ok++;
-   if(currencyUpdated)currencyUpdated.textContent='سعر الصرف المرجعي • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد';
-  }else{fxRates=null;iqdPerUsd=null;usd.textContent='غير متاح حالياً';if(currencyUpdated)currencyUpdated.textContent='تعذر جلب سعر الصرف؛ أعد المحاولة لاحقاً.';}
-  if(tasks[1].status==='fulfilled'){
-   const payload=tasks[1].value,price=Number(payload.price??payload.rate??payload.ask);
-   if(Number.isFinite(price)&&price>0){gold.textContent=money(price,'USD');gram.textContent=money(price/31.1034768,'USD');ok++;}
-   else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
-  }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً';}
-  updated.textContent=ok===2?'آخر تحديث: '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد':'تعذر جلب بعض الأسعار؛ حاول التحديث لاحقاً.';
+  let ok=0,stamp='';
+  if(tasks[0].status==='fulfilled'){
+   const d=tasks[0].value.data||tasks[0].value,p=d.parallel||{},officialRate=Number(d.official?.cbi),buy=Number(p.buy),sell=Number(p.sell);
+   if(Number.isFinite(sell)&&sell>0){
+    iqdPerUsd=sell;usd.textContent=Number.isFinite(buy)&&buy>0?money(buy,'IQD')+' / '+money(sell,'IQD'):money(sell,'IQD');ok++;
+    stamp=p.publishedAt||d.asOf||'';
+   }else{iqdPerUsd=null;usd.textContent='غير متاح حالياً'}
+   official.textContent=Number.isFinite(officialRate)&&officialRate>0?money(officialRate,'IQD'):'غير متاح حالياً';
+  }else{iqdPerUsd=null;usd.textContent='غير متاح حالياً';official.textContent='غير متاح حالياً'}
+  if(tasks[1].status==='fulfilled'&&tasks[1].value.result==='success'&&Number.isFinite(Number(tasks[1].value.rates?.IQD))&&Number(tasks[1].value.rates.IQD)>0&&iqdPerUsd){
+   fxRates={...tasks[1].value.rates,IQD:iqdPerUsd};ok++;
+   if(currencyUpdated)currencyUpdated.textContent='التحويل إلى الدينار يستخدم سعر بيع بغداد • '+(stamp?new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'وقت المصدر غير متاح');
+  }else{fxRates=null;if(currencyUpdated)currencyUpdated.textContent='تعذر جلب بيانات التحويل؛ أعد المحاولة لاحقاً.'}
+  if(tasks[2].status==='fulfilled'){
+   const payload=tasks[2].value,price=Number(payload.price??payload.rate??payload.ask);
+   if(Number.isFinite(price)&&price>0){gold.textContent=money(price,'USD');gram.textContent=money(price/31.1034768,'USD');ok++}
+   else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً'}
+  }else{gold.textContent='غير متاح حالياً';gram.textContent='غير متاح حالياً'}
+  updated.textContent='المصدر: IQWealth (iraqsm.com)'+(stamp?' • آخر قراءة: '+new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'')+' • '+(ok===3?'تم التحديث':'تعذر جلب بعض البيانات');
   calculate();button.disabled=false;button.textContent='تحديث الأسعار';
  }
  button.addEventListener('click',refresh);refresh();setInterval(refresh,30*60*1000);
