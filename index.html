@@ -2066,9 +2066,9 @@ function openCategory(targetId,customTitle,portalMode=false){
    count.textContent=q?'النتائج المطابقة: '+shown:'عدد العناصر: '+resourceItems.length;
   });
  }
+ screen.append(bar,body);
  setupClonedTools(copy);
  aswBindClonedInteractions(copy);
- screen.append(bar,body);
  const topButton=document.createElement('button');topButton.type='button';topButton.className='category-top-button';topButton.textContent='↑ إلى الأعلى';topButton.setAttribute('aria-label','العودة إلى أعلى القسم');topButton.addEventListener('click',()=>screen.scrollTo({top:0,behavior:'smooth'}));screen.append(topButton);
  screen.onscroll=()=>topButton.classList.toggle('visible',screen.scrollTop>420);
  screen.scrollTop=0;
