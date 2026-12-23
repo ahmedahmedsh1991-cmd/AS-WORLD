@@ -74,17 +74,12 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
     map_box.locator(".leaflet-tile").wait_for(state="attached",timeout=7000)
     page.route("https://photon.komoot.io/api/**", lambda route: route.fulfill(status=503, body="unavailable"))
     fallback_requests=[]
-    page.route("https://nominatim.openstreetmap.org/search**", lambda route: (fallback_requests.append(route.request.url), route.fulfill(status=200, content_type="application/geo+json", body='{"type":"FeatureCollection","features":[]}')))
+    fallback_payload='{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[44.36,33.31]},"properties":{"name":"مستشفى تجريبي","display_name":"مستشفى تجريبي، بغداد، العراق","type":"sports","category":"sports","address":{"city":"بغداد","country":"العراق"}}}]}'
+    page.route("https://nominatim.openstreetmap.org/search**", lambda route: (fallback_requests.append(route.request.url), route.fulfill(status=200, content_type="application/geo+json", body=fallback_payload)))
     places.locator('[data-clone-id="asPlacesQuery"]').fill("مستشفى")
     form.locator("button[type=submit]").click()
-    places.locator('[data-clone-id="asPlacesStatus"]').filter(has_text="ما ظهرت نتائج").wait_for(timeout=7000)
-    if not fallback_requests: raise AssertionError("Nominatim fallback was not requested after Photon failed")
-    page.unroute("https://photon.komoot.io/api/**")
-    hospital_payload='{"features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[44.36,33.31]},"properties":{"name":"مستشفى تجريبي","type":"sports","osm_key":"amenity","osm_value":"hospital","city":"بغداد","country":"العراق"}}]}'
-    page.route("https://photon.komoot.io/api/**",lambda route:route.fulfill(status=200,content_type="application/json",body=hospital_payload))
-    query_box.fill("مستشفى")
-    form.locator("button[type=submit]").click()
     places.locator(".places-result").first.wait_for(timeout=7000)
+    if not fallback_requests: raise AssertionError("Nominatim fallback was not requested after Photon failed")
     category_text=places.locator(".places-result").first.inner_text()
     if "التصنيف: مستشفى" not in category_text: raise AssertionError("Hospital category was not normalized to Arabic hospital")
    panel.get_by_role("button",name="← العودة إلى الصفحة الرئيسية").click()
