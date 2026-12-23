@@ -34,4 +34,13 @@ require("MutationObserver" in html and "aswAttachItemDiscussions(node" in html,
 require('data-brief-category="السياسة"' in html and 'data-brief-category="العلوم"' in html,
         "Daily brief must expose politics and science filters")
 
+require('id="asMarketRates"' in html and 'id="asUsdIqd"' in html,
+        "Live currency and market rates panel is missing")
+require("https://open.er-api.com/v6/latest/USD" in html,
+        "USD to IQD rates must come from the live exchange-rate source")
+require("https://api.gold-api.com/price/XAU" in html,
+        "Gold price must come from the live gold-price source")
+require("تعذر جلب بعض الأسعار" in html and "غير متاح حالياً" in html,
+        "Market rates must show a clear unavailable state instead of invented values")
+
 print("Interaction integrity passed: per-item threads, likes, cloned views and dynamic cards.")
