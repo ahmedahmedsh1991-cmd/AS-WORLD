@@ -2709,9 +2709,11 @@ if(converterMenuLink)converterMenuLink.addEventListener('click',event=>{
  if(siteMenu){siteMenu.classList.remove('open');mobileMenuButton?.setAttribute('aria-expanded','false');if(mobileMenuButton)mobileMenuButton.textContent='☰'}
  requestAnimationFrame(()=>{
   const screen=document.getElementById('categoryScreen');
-  const converter=screen?.querySelector('#asCurrencyConverter');
+  // openCategory clones the section and replaces IDs with data-clone-id.
+  // Target the cloned controls so the menu opens the converter itself.
+  const converter=screen?.querySelector('[data-clone-id="asCurrencyConverter"]');
   converter?.scrollIntoView({behavior:'smooth',block:'start'});
-  const amount=converter?.querySelector('#asCurrencyAmount');
+  const amount=converter?.querySelector('[data-clone-id="asCurrencyAmount"]');
   amount?.focus({preventScroll:true});
  });
 },true);
