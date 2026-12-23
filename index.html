@@ -316,7 +316,7 @@ body.category-screen-open{overflow:hidden}
 .hero-heading-copy{flex:1;min-width:0}
 .hero-heading-copy h1{font-size:clamp(30px,5.7vw,58px)}
 .mini-clock{display:flex;flex:0 0 116px;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#f3f7fc;text-align:center}
-.mini-clock-time{font-size:15px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:nowrap;line-height:1.2}
+.mini-clock-time{font-size:12px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#f5e6bf;white-space:pre-line;line-height:1.45}
 .mini-clock-date{color:#b9c8d8;font-size:15px;font-weight:850;line-height:1.2;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 
@@ -1862,9 +1862,8 @@ if(suggestions&&!suggestions.querySelector('.asw-suggestion-box')){const box=doc
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
 if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else closeMenu()}})}
 
-let heroClockZone='local';
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const zone=heroClockZone==='local'?'Asia/Baghdad':'UTC',now=new Date(),clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now);time.textContent=(heroClockZone==='local'?'Baghdad ':'UTC ')+clock;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
-updateHeroClock();setInterval(()=>{heroClockZone=heroClockZone==='local'?'world':'local';updateHeroClock()},5000);
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent='Baghdad '+baghdad+'\nUTC '+utc;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
+updateHeroClock();setInterval(updateHeroClock,60000);
 
 /* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
 function updateNewYearCountdown(){
@@ -2477,7 +2476,7 @@ loadBreakingNews();
 function refreshVisibleNews(){loadBreakingNews();loadDailyBrief();const screen=document.getElementById('categoryScreen');if(screen&&screen.classList.contains('visible')){loadBreakingNews(screen);loadDailyBrief(screen)}}
 setInterval(refreshVisibleNews,120000);
 
-function updateLocalClock(){const now=new Date();document.getElementById('localClock').textContent=now.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('localDate').textContent=now.toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+function updateLocalClock(){const now=new Date(),clock=document.getElementById('localClock'),date=document.getElementById('localDate');if(clock)clock.textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});if(date)date.textContent=now.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'}).replaceAll('/',' / ')}
 fillUnits();updateLocalClock();document.getElementById('refreshClock').addEventListener('click',updateLocalClock);
 
 
