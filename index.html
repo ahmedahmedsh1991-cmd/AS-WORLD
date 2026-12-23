@@ -2295,10 +2295,14 @@ function setupClonedTools(root){
    converted.textContent=format(n,code)+' ≈ '+format(n/units*iqd,'IQD');
   };
   currency.addEventListener('change',calculate);amount.addEventListener('input',calculate);
-  fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}).then(data=>{
-   if(data.result!=='success'||!Number.isFinite(Number(data.rates?.IQD))||Number(data.rates.IQD)<=0)throw Error('FX unavailable');
-   rates=data.rates;iqd=Number(rates.IQD);
-   if(stamp)stamp.textContent='سعر الصرف المرجعي • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد';
+  Promise.all([
+   fetch('https://iraqsm.com/data/fx.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Iraq FX unavailable');return r.json()}),
+   fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()})
+  ]).then(([local,data])=>{
+   const d=local.data||local,market=Number(d.parallel?.sell);
+   if(data.result!=='success'||!Number.isFinite(Number(data.rates?.IQD))||Number(data.rates.IQD)<=0||!Number.isFinite(market)||market<=0)throw Error('FX unavailable');
+   rates={...data.rates,IQD:market};iqd=market;
+   if(stamp)stamp.textContent='سعر بيع بغداد • '+new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date())+' بتوقيت بغداد • IQWealth';
    calculate();
   }).catch(()=>{rates=null;iqd=null;if(stamp)stamp.textContent='تعذر جلب سعر الصرف؛ أعد المحاولة لاحقاً.';calculate()});
  }
