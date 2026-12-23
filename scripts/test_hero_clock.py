@@ -29,6 +29,21 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             raise AssertionError(f"Date must use DD / MM without year: {date_text!r}")
         if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
             raise AssertionError("Date and time must use the same font size")
+        # Mock current weather so the test is deterministic and does not depend on an external service.
+        page.route("https://api.open-meteo.com/v1/forecast**", lambda route: route.fulfill(
+            status=200,
+            content_type="application/json",
+            body='{"current":{"temperature_2m":24.4,"weather_code":0,"is_day":1}}'
+        ))
+        page.reload(wait_until="domcontentloaded")
+        weather = page.locator("#heroWeather")
+        page.wait_for_function("document.querySelector('#heroWeatherTemp')?.textContent === '24°C'", timeout=4000)
+        if page.locator("#heroWeatherIcon").inner_text() != "☀️":
+            raise AssertionError("Sunny weather code must display a sun icon")
+        if page.locator("#heroWeatherLabel").inner_text() != "صحو":
+            raise AssertionError("Sunny weather code must display the Arabic condition")
+        if "24 درجة مئوية" not in weather.get_attribute("aria-label"):
+            raise AssertionError("Weather accessibility label must include the current temperature")
         browser.close()
     server.shutdown()
-print("Hero clock test passed: Baghdad and UTC together; English 12-hour time without seconds; date DD / MM.")
+print("Hero clock and Baghdad live weather tests passed: Baghdad and UTC together; date DD / MM; weather icon, condition and temperature.")
