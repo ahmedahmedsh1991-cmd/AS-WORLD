@@ -3021,8 +3021,8 @@ function aswInitPlacesFinder(root=document){
     items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
    }catch(error){primaryError=error;}
    if(!items.length){
-    const fallbackUrl='https://nominatim.openstreetmap.org/search?format=ge ojson&addressdetails=1&limit=12&accept-language=ar&q='+encodeURIComponent(searchText);
-    const response=await fetch(fallbackUrl.replace('format=ge ojson','format=geojson'),{headers:{Accept:'application/geo+json, application/json'},cache:'no-store'});
+    const fallbackUrl='https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&limit=12&accept-language=ar&q='+encodeURIComponent(searchText);
+    const response=await fetch(fallbackUrl,{headers:{Accept:'application/geo+json, application/json'},cache:'no-store'});
     if(!response.ok)throw Error('تعذر الوصول إلى خدمتي البحث');
     const fallbackData=await response.json();
     items=(fallbackData.features||[]).map(feature=>{
