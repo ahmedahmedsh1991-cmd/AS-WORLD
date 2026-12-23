@@ -27,7 +27,7 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   errors=[]
   page.on("pageerror",lambda error:errors.append(str(error)))
   # Provide a deterministic Leaflet stub before page scripts run; this tests app wiring without external CDN dependency.
-  page.add_init_script("""window.L={map:function(el){el.classList.add('leaflet-container');return {el:el,setView:function(){return this},invalidateSize:function(){return this},fitBounds:function(){return this},removeLayer:function(){return this}}},tileLayer:function(){return {on:function(){return this},addTo:function(map){const tile=document.createElement('div');tile.className='leaflet-tile';tile.style.cssText='display:block;width:100%;height:100%;background:#ddd';map.el.appendChild(tile);return this}}}};""")
+  page.add_init_script("""window.L={map:function(el){const container=document.createElement('div');container.className='leaflet-container';container.style.cssText='width:100%;height:100%;position:relative';el.appendChild(container);return {el:container,setView:function(){return this},invalidateSize:function(){return this},fitBounds:function(){return this},removeLayer:function(){return this}}},tileLayer:function(){return {on:function(){return this},addTo:function(map){const tile=document.createElement('div');tile.className='leaflet-tile';tile.style.cssText='display:block;width:100%;height:100%;background:#ddd';map.el.appendChild(tile);return this}}}};""")
   base=f"http://127.0.0.1:{server.server_address[1]}"
   page.goto(base+"/index.html",wait_until="domcontentloaded")
   cards=page.locator('#cards article.card[data-cat]')
