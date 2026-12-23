@@ -31,4 +31,7 @@ require("data-asw-match-id" in html,
 require("MutationObserver" in html and "aswAttachItemDiscussions(node" in html,
         "Dynamically rendered cards must receive discussion controls")
 
+require('data-brief-category="السياسة"' in html and 'data-brief-category="العلوم"' in html,
+        "Daily brief must expose politics and science filters")
+
 print("Interaction integrity passed: per-item threads, likes, cloned views and dynamic cards.")
