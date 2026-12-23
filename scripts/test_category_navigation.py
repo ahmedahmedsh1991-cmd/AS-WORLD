@@ -13,7 +13,7 @@ CATEGORIES = {
  "religion":"category-religion.html","fun":"category-entertainment.html","travel":"category-travel.html",
  "shopping":"category-shopping.html","cars":"category-cars.html","food":"category-food.html",
  "music":"category-music.html","design":"category-design.html","language":"category-language.html",
- "places":"category-places.html"
+ "places":"category-places.html", "services":"category-life-services.html", "knowledge":"category-knowledge.html"
 }
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*_): pass
