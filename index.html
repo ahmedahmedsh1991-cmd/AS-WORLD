@@ -2094,9 +2094,24 @@ function setupClonedTools(root){
  // Rebind AS STORE search and category filters in the cloned screen.
  const storeGrid=get('asStoreGrid'),storeSearch=get('asStoreSearch'),storeStatus=get('asStoreStatus');
  if(storeGrid&&storeSearch&&storeStatus){
-  const storeCards=[...storeGrid.querySelectorAll('[data-store-category]')],storeButtons=[...root.querySelectorAll('[data-store-filter]')];let active='all';
-  const applyStore=()=>{const q=storeSearch.value.trim().toLocaleLowerCase();let shown=0;storeCards.forEach(card=>{const cats=(card.dataset.storeCategory||'').split(/\\s+/);const visible=(active==='all'||cats.includes(active))&&(!q||card.textContent.toLocaleLowerCase().includes(q));card.hidden=!visible;if(visible)shown++});storeStatus.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.'};
-  storeSearch.addEventListener('input',applyStore);storeButtons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.storeFilter;storeButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});applyStore()}));applyStore();
+  const storeButtons=[...root.querySelectorAll('[data-store-filter]')];let active='all';
+  const applyStore=()=>{const q=storeSearch.value.trim().toLocaleLowerCase();let shown=0;const storeCards=[...storeGrid.querySelectorAll('[data-store-category]')];storeCards.forEach(card=>{const cats=(card.dataset.storeCategory||'').split(/\\s+/);const visible=(active==='all'||cats.includes(active))&&(!q||card.textContent.toLocaleLowerCase().includes(q));card.hidden=!visible;if(visible)shown++});storeStatus.textContent=shown?'عدد النتائج: '+shown:'ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر الكل.'};
+  storeSearch.addEventListener('input',applyStore);storeButtons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.storeFilter;storeButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});applyStore()}));
+  const syncPublishedDownloads=()=>{
+   const source=document.getElementById('asStoreGrid');
+   if(source&&source!==storeGrid){
+    source.querySelectorAll('.as-store-download-card').forEach(card=>{
+     const href=card.querySelector('a[href]')?.getAttribute('href');
+     const title=card.querySelector('h4')?.textContent?.trim();
+     const exists=[...storeGrid.querySelectorAll('.as-store-download-card')].some(item=>(href&&item.querySelector('a[href]')?.getAttribute('href')===href)||(!href&&title&&item.querySelector('h4')?.textContent?.trim()===title));
+     if(!exists)storeGrid.append(card.cloneNode(true));
+    });
+   }
+   applyStore();
+  };
+  const source=document.getElementById('asStoreGrid');
+  if(source&&source!==storeGrid)new MutationObserver(syncPublishedDownloads).observe(source,{childList:true,subtree:true});
+  syncPublishedDownloads();
  }
  const bind=(id,fn)=>{const el=get(id);if(el)el.addEventListener('click',fn)};
  const value=id=>get(id)?.value??'';
