@@ -40,6 +40,12 @@ require("https://open.er-api.com/v6/latest/USD" in html,
         "USD to IQD rates must come from the live exchange-rate source")
 require("https://api.gold-api.com/price/XAU" in html,
         "Gold price must come from the live gold-price source")
+require('id="asCurrencyConverter"' in html and 'id="asCurrencyAmount"' in html,
+        "Interactive currency converter controls are missing")
+require('id="asCurrencyCode"' in html and 'id="asCurrencyResult"' in html,
+        "Currency selection and conversion result are missing")
+require("value/unitsPerUsd*iqdPerUsd" in html,
+        "Currency conversion must use live rates to calculate IQD")
 require("تعذر جلب بعض الأسعار" in html and "غير متاح حالياً" in html,
         "Market rates must show a clear unavailable state instead of invented values")
 
