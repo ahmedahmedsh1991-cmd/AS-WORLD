@@ -1646,7 +1646,7 @@ body.as-store-detail-open{overflow:hidden}
 :is(#places-hub, .places-hub-copy) .places-attribution{margin-top:10px}
 @media(max-width:560px){:is(#places-hub, .places-hub-copy) .places-search-row{grid-template-columns:minmax(0,1fr)!important}:is(#places-hub, .places-hub-copy) .places-search-form{gap:13px!important}:is(#asPlacesMap, [data-clone-id="asPlacesMap"]){height:320px!important;min-height:320px!important}}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 
 <section id="about"><div class="section-head"><div><h2>عن AS WORLD</h2><p>مشروع عربي مستقل، هدفه تنظيم الوصول إلى المعرفة والخدمات الرقمية في واجهة واحدة.</p></div></div><div class="notice">AS WORLD دليل للوصول إلى المواقع والأدوات الخارجية، وليس جهة مالكة أو ممثلة لها. أسماء الخدمات وشعاراتها تعود لأصحابها، وقد تتغير الروابط أو شروط الاستخدام لدى الجهات الخارجية.</div></section>
 <section class="guide-library" aria-label="الأدلة المتخصصة">
@@ -2926,7 +2926,16 @@ function aswInitPlacesFinder(root=document){
   if(window.L)return Promise.resolve(window.L);
   if(leafletPromise)return leafletPromise;
   leafletPromise=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='';script.onload=()=>window.L?resolve(window.L):reject(Error('تعذر تحميل مكتبة الخريطة'));script.onerror=()=>reject(Error('تعذر تحميل مكتبة الخريطة'));document.head.appendChild(script);
+   const sources=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'];
+   const attempt=index=>{
+    if(window.L){resolve(window.L);return;}
+    if(index>=sources.length){reject(Error('تعذر تحميل مكتبة الخريطة من المصدرين'));return;}
+    const script=document.createElement('script');script.src=sources[index];script.crossOrigin='anonymous';
+    script.onload=()=>window.L?resolve(window.L):attempt(index+1);
+    script.onerror=()=>attempt(index+1);
+    document.head.appendChild(script);
+   };
+   attempt(0);
   });
   return leafletPromise;
  }
@@ -2939,10 +2948,20 @@ function aswInitPlacesFinder(root=document){
    map=L.map(mapElement,{scrollWheelZoom:false,tap:true}).setView([33.3152,44.3661],6);
    const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',crossOrigin:true});
    const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO',crossOrigin:true});
-   let fallbackStarted=false;
-   osm.on('tileerror',()=>{if(!fallbackStarted){fallbackStarted=true;carto.addTo(map);}});
+   let fallbackStarted=false,iframeFallback=false;
+   const showEmbed=()=>{
+    if(iframeFallback||mapElement.querySelector('.leaflet-tile'))return;
+    iframeFallback=true;
+    const frame=document.createElement('iframe');
+    frame.title='خريطة العراق التفاعلية';frame.loading='lazy';frame.referrerPolicy='no-referrer-when-downgrade';
+    frame.src='https://www.openstreetmap.org/export/embed.html?bbox=42.2%2C29.0%2C48.8%2C37.5&layer=mapnik&marker=33.3152%2C44.3661';
+    frame.style.cssText='display:block;width:100%;height:320px;border:0;border-radius:0 0 16px 16px;background:#eef1f4';
+    mapElement.replaceChildren(frame);
+   };
+   osm.on('tileerror',()=>{if(!fallbackStarted){fallbackStarted=true;carto.addTo(map);setTimeout(showEmbed,6500);}});
+   carto.on('tileerror',showEmbed);
    osm.addTo(map);
-   setTimeout(()=>{if(!mapElement.querySelector('.leaflet-tile')){fallbackStarted=true;carto.addTo(map);}},4500);
+   setTimeout(()=>{if(!mapElement.querySelector('.leaflet-tile')){if(!fallbackStarted){fallbackStarted=true;carto.addTo(map);}setTimeout(showEmbed,6500);}},5000);
   }
   setTimeout(()=>map.invalidateSize(true),250);
   return L;
