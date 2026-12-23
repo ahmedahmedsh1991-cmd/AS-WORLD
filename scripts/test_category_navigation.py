@@ -80,6 +80,16 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    page.wait_for_url("**/index.html",timeout=10000)
    page.locator(f'#cards article.card[data-cat="{key}"]').wait_for()
   if errors: raise AssertionError("JavaScript errors: "+" | ".join(errors))
+  # Verify the no-Leaflet fallback still renders an OpenStreetMap embed.
+  fallback_page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True)
+  fallback_page.add_init_script("delete window.L;")
+  fallback_page.route("**/leaflet.js*",lambda route:route.abort())
+  fallback_page.goto(base+"/pages/category-places.html",wait_until="domcontentloaded")
+  fallback_map=fallback_page.locator("#categoryScreen.visible [data-clone-id=\"asPlacesMap\"] iframe")
+  fallback_map.wait_for(state="attached",timeout=15000)
+  if not fallback_map.get_attribute("src").startswith("https://www.openstreetmap.org/export/embed.html"):
+   raise AssertionError("OpenStreetMap iframe fallback did not initialize")
+  fallback_page.close()
   browser.close()
  server.shutdown()
 print(f"Standalone category navigation passed: {len(CATEGORIES)} pages opened and returned on mobile; no iframes.")
