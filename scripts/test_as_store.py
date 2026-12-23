@@ -39,16 +39,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         ))
         base=f"http://127.0.0.1:{server.server_address[1]}"
         page.goto(base+"/pages/category-tech.html", wait_until="domcontentloaded")
-        frame=page.frame_locator("#section-app")
-
-        # Wait for the catalog item inside the dedicated technology page.
-        original_dynamic = frame.locator("#asStoreGrid .as-store-download-card")
-        original_dynamic.wait_for(state="attached", timeout=7000)
-        if "AS Test Game" not in original_dynamic.inner_text():
-            raise AssertionError("Published catalog item was not rendered")
-
-        # The dedicated technology page opens the native category screen inside its frame.
-        screen = frame.locator("#categoryScreen")
+        # Dedicated category pages now load the native category screen directly, without an iframe.
+        screen = page.locator("#categoryScreen")
         screen.wait_for(state="visible", timeout=4000)
 
         store_grid = screen.locator('[data-clone-id="asStoreGrid"]')
