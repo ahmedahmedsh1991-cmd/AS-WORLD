@@ -3012,11 +3012,24 @@ function aswInitPlacesFinder(root=document){
   const searchText=[c,q,where].filter(Boolean).join(' ');
   submit.disabled=true;submit.textContent='جارٍ البحث…';status.textContent='نبحث عن الأماكن ونجهز الخريطة…';results.replaceChildren();
   try{
-   const url='https://photon.komoot.io/api/?q='+encodeURIComponent(searchText)+'&limit=12&lang=ar';
-   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-   if(!response.ok)throw Error('مصدر البحث غير متاح حالياً');
-   const data=await response.json();
-   const items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
+   let items=[],primaryError=null;
+   try{
+    const url='https://photon.komoot.io/api/?q='+encodeURIComponent(searchText)+'&limit=12&lang=ar';
+    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw Error('Photon HTTP '+response.status);
+    const data=await response.json();
+    items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
+   }catch(error){primaryError=error;}
+   if(!items.length){
+    const fallbackUrl='https://nominatim.openstreetmap.org/search?format=ge ojson&addressdetails=1&limit=12&accept-language=ar&q='+encodeURIComponent(searchText);
+    const response=await fetch(fallbackUrl.replace('format=ge ojson','format=geojson'),{headers:{Accept:'application/geo+json, application/json'},cache:'no-store'});
+    if(!response.ok)throw Error('تعذر الوصول إلى خدمتي البحث');
+    const fallbackData=await response.json();
+    items=(fallbackData.features||[]).map(feature=>{
+     const a=feature.properties?.address||{},p=feature.properties||{};
+     return {...feature,properties:{...p,name:p.name||a.amenity||a.shop||a.tourism||a.building||a.road||p.display_name||'مكان',formatted:p.display_name||'',housenumber:a.house_number||'',street:a.road||'',district:a.city_district||a.district||'',suburb:a.suburb||a.neighbourhood||'',city:a.city||a.town||a.village||a.municipality||'',county:a.county||'',state:a.state||'',country:a.country||'',type:p.type||p.category||'مكان',osm_value:p.type||p.category||'مكان'}};
+    }).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
+   }
    if(!items.length){status.textContent='ما ظهرت نتائج. جرّب إضافة اسم المدينة أو كتابة نوع المكان بصيغة ثانية.';renderPlaces([]);return;}
    const L=await ensureMap();
    if(!L){lastPlaces=items;renderPlaces(items);status.textContent='عدد النتائج: '+items.length+' — الخريطة البديلة جاهزة. اختر نتيجة لعرض موقعها.';return;}
