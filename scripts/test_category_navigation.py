@@ -31,6 +31,10 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   page.add_init_script("""window.L={map:function(el){const container=document.createElement('div');container.className='leaflet-container';container.style.cssText='width:100%;height:100%;position:relative';el.appendChild(container);return {el:container,setView:function(){return this},invalidateSize:function(){return this},fitBounds:function(){return this},removeLayer:function(){return this}}},tileLayer:function(){return {on:function(){return this},addTo:function(map){const tile=document.createElement('div');tile.className='leaflet-tile';tile.style.cssText='display:block;width:100%;height:100%;background:#ddd';map.el.appendChild(tile);return this}}},marker:function(){return {addTo:function(){return this},bindPopup:function(){return this},on:function(){return this},getLatLng:function(){return {lat:33.31,lng:44.36}},openPopup:function(){return this},remove:function(){return this}}},featureGroup:function(){return {getBounds:function(){return {pad:function(){return this}}}}}};""")
   base=f"http://127.0.0.1:{server.server_address[1]}"
   page.goto(base+"/index.html",wait_until="domcontentloaded")
+  home_width=page.locator("html").evaluate("(el)=>el.scrollWidth")
+  home_viewport=page.locator("html").evaluate("(el)=>el.clientWidth")
+  if home_width>home_viewport+2:
+   raise AssertionError(f"Homepage has horizontal overflow on mobile: {home_width}>{home_viewport}")
   cards=page.locator('#cards article.card[data-cat]')
   if cards.count()!=len(CATEGORIES): raise AssertionError(f"Expected {len(CATEGORIES)} category cards, found {cards.count()}")
   for key,slug in CATEGORIES.items():
@@ -44,6 +48,10 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    if page.locator("#section-app").count(): raise AssertionError(f"{key} still uses an iframe")
    panel=page.locator("#categoryScreen.visible")
    panel.wait_for(timeout=20000)
+   document_width=page.locator("html").evaluate("(el)=>el.scrollWidth")
+   viewport_width=page.locator("html").evaluate("(el)=>el.clientWidth")
+   if document_width>viewport_width+2:
+    raise AssertionError(f"{key} category has horizontal overflow on mobile: {document_width}>{viewport_width}")
    title=panel.locator(".category-screen-title")
    if not title.inner_text().strip(): raise AssertionError(f"Missing title for {key}")
    if key=="religion" and panel.locator("a.religion-choice").count()!=4:
