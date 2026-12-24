@@ -51,6 +51,7 @@ if len(html_files) < 2:
     fail("Expected homepage and dedicated guide pages")
 all_scripts = []
 total_ids = total_links = 0
+category_descriptions = {}
 for path in html_files:
     html = path.read_text(encoding="utf-8")
     parser = SiteParser()
@@ -65,6 +66,13 @@ for path in html_files:
         fail(f"{path.relative_to(ROOT)} is missing a title")
     if not re.search(r'<meta\s+name=["\']description["\']\s+content=["\'][^"\']{40,}', html, re.I):
         fail(f"{path.relative_to(ROOT)} is missing a useful meta description")
+    if path.name.startswith("category-"):
+        description = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']+)', html, re.I)
+        if description:
+            value = description.group(1).strip()
+            if "صفحة مستقلة للوصول إلى المحتوى والخدمات والروابط المرتبطة بالقسم" in value:
+                fail(f"{path.relative_to(ROOT)} still has a generic category description")
+            category_descriptions[path.relative_to(ROOT).as_posix()] = value
     canonical = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', html, re.I)
     if not canonical or not canonical.group(1).startswith(BASE):
         fail(f"{path.relative_to(ROOT)} is missing a valid canonical URL")
@@ -78,6 +86,10 @@ for path in html_files:
     total_ids += len(parser.ids)
     total_links += len(parser.links)
     all_scripts.extend((path.relative_to(ROOT).as_posix(), s) for s in parser.scripts)
+
+if len(set(category_descriptions.values())) != len(category_descriptions):
+    fail("Category pages contain duplicate meta descriptions")
+print(f"SEO category descriptions checked: {len(category_descriptions)} unique descriptions.")
 
 # Keep interactive controls predictable and mobile/screen-reader friendly.
 for path in html_files:
