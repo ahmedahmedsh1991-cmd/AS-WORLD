@@ -45,6 +45,15 @@ def is_allowed_league(name):
     return str(name or "").strip().casefold() in ALLOWED_LEAGUES
 
 
+def log_provider_leagues(day, items):
+    """Expose competition labels in Actions logs to diagnose missing allowed leagues."""
+    names = sorted({
+        str(item.get("league_name") or "(missing league_name)").strip()
+        for item in items if isinstance(item, dict)
+    })
+    print("Provider competitions for", day.isoformat(), ":", json.dumps(names, ensure_ascii=False))
+
+
 def clean_match(item, day):
     if not isinstance(item, dict):
         return None
@@ -161,7 +170,9 @@ def main():
 
     # Refresh today's games every 15 minutes for live score/status changes.
     try:
-        matches = [clean_match(x, today) for x in request_day(today, api_key)]
+        raw_matches = request_day(today, api_key)
+        log_provider_leagues(today, raw_matches)
+        matches = [clean_match(x, today) for x in raw_matches]
         days[today_key] = [x for x in matches if x and is_allowed_league(x["league"])]
         print("Updated today's fixtures:", len(days[today_key]))
     except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
@@ -174,7 +185,9 @@ def main():
         for offset in range(1, 8):
             day = today + timedelta(days=offset)
             try:
-                matches = [clean_match(x, day) for x in request_day(day, api_key)]
+                raw_matches = request_day(day, api_key)
+                log_provider_leagues(day, raw_matches)
+                matches = [clean_match(x, day) for x in raw_matches]
                 days[day.isoformat()] = [x for x in matches if x and is_allowed_league(x["league"])]
                 print("Updated", day.isoformat(), "fixtures:", len(days[day.isoformat()]))
             except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
