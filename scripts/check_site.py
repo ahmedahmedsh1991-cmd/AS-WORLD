@@ -67,7 +67,9 @@ for path in html_files:
     if not re.search(r'<meta\s+name=["\']description["\']\s+content=["\'][^"\']{40,}', html, re.I):
         fail(f"{path.relative_to(ROOT)} is missing a useful meta description")
     if path.name.startswith("category-"):
-        description = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']+)', html, re.I)
+        description = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)', html, re.I)
+        if not description:
+            fail(f"{path.relative_to(ROOT)} is missing a category meta description")
         if description:
             value = description.group(1).strip()
             if "صفحة مستقلة للوصول إلى المحتوى والخدمات والروابط المرتبطة بالقسم" in value:
