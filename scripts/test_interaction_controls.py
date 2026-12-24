@@ -46,7 +46,7 @@ require('id="asCurrencyCode"' in html and 'id="asCurrencyResult"' in html,
         "Currency selection and conversion result are missing")
 require("value/unitsPerUsd*iqdPerUsd" in html,
         "Currency conversion must use live rates to calculate IQD")
-require("تعذر جلب بعض الأسعار" in html and "غير متاح حالياً" in html,
+require("تعذر جلب بعض البيانات" in html and "غير متاح حالياً" in html,
         "Market rates must show a clear unavailable state instead of invented values")
 
 print("Interaction integrity passed: per-item threads, likes, cloned views and dynamic cards.")
