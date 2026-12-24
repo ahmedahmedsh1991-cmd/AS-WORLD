@@ -35,6 +35,13 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   home_viewport=page.locator("html").evaluate("(el)=>el.clientWidth")
   if home_width>home_viewport+2:
    raise AssertionError(f"Homepage has horizontal overflow on mobile: {home_width}>{home_viewport}")
+  for test_width in (320,360,430):
+   page.set_viewport_size({"width":test_width,"height":844})
+   width=page.locator("html").evaluate("(el)=>el.scrollWidth")
+   viewport=page.locator("html").evaluate("(el)=>el.clientWidth")
+   if width>viewport+2:
+    raise AssertionError(f"Homepage overflows at {test_width}px: {width}>{viewport}")
+  page.set_viewport_size({"width":390,"height":844})
   cards=page.locator('#cards article.card[data-cat]')
   if cards.count()!=len(CATEGORIES): raise AssertionError(f"Expected {len(CATEGORIES)} category cards, found {cards.count()}")
   for key,slug in CATEGORIES.items():
@@ -52,6 +59,13 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    viewport_width=page.locator("html").evaluate("(el)=>el.clientWidth")
    if document_width>viewport_width+2:
     raise AssertionError(f"{key} category has horizontal overflow on mobile: {document_width}>{viewport_width}")
+   for test_width in (320,360,430):
+    page.set_viewport_size({"width":test_width,"height":844})
+    width=page.locator("html").evaluate("(el)=>el.scrollWidth")
+    viewport=page.locator("html").evaluate("(el)=>el.clientWidth")
+    if width>viewport+2:
+     raise AssertionError(f"{key} category overflows at {test_width}px: {width}>{viewport}")
+   page.set_viewport_size({"width":390,"height":844})
    title=panel.locator(".category-screen-title")
    if not title.inner_text().strip(): raise AssertionError(f"Missing title for {key}")
    if key=="religion" and panel.locator("a.religion-choice").count()!=4:
