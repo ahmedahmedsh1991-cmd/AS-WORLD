@@ -40,7 +40,8 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    width=page.locator("html").evaluate("(el)=>el.scrollWidth")
    viewport=page.locator("html").evaluate("(el)=>el.clientWidth")
    if width>viewport+2:
-    raise AssertionError(f"Homepage overflows at {test_width}px: {width}>{viewport}")
+    offenders=page.locator("body *").evaluate_all("(els)=>els.map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right),left:Math.round(el.getBoundingClientRect().left),width:Math.round(el.getBoundingClientRect().width)})).filter(x=>x.right>innerWidth+2||x.left< -2).sort((a,b)=>b.right-a.right).slice(0,12)")
+    raise AssertionError(f"Homepage overflows at {test_width}px: {width}>{viewport}; offenders={offenders}")
   page.set_viewport_size({"width":390,"height":844})
   cards=page.locator('#cards article.card[data-cat]')
   if cards.count()!=len(CATEGORIES): raise AssertionError(f"Expected {len(CATEGORIES)} category cards, found {cards.count()}")
