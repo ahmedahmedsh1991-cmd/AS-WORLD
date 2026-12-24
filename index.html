@@ -408,7 +408,7 @@ body.category-screen-open{overflow:hidden}
 .tech-directory-tools{margin:14px 0 18px;padding:15px;border:1px solid rgba(214,182,109,.32);border-radius:16px;background:rgba(13,35,57,.72)}
 .tech-directory-tools label{display:block;margin-bottom:8px;color:var(--text);font-weight:700;font-size:14px}
 .tech-directory-tools input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#071426;color:var(--text);font:inherit;outline-offset:3px}
-.tech-filter-row{display:flex;gap:8px;overflow-x:auto;padding:12px 1px 5px;scrollbar-width:thin}
+.tech-filter-row{display:flex;flex-direction:row-reverse;direction:ltr;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:12px 1px 5px;scrollbar-width:thin;overscroll-behavior-x:contain}.tech-filter-row>.tech-filter{direction:rtl}
 .tech-filter{flex:0 0 auto;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#0a2036;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
 .tech-filter.active{background:linear-gradient(135deg,#173d64,#244b70);border-color:var(--gold);color:#fff;font-weight:700}
 .tech-directory-status{margin:8px 0 0;color:var(--muted);font-size:12px}
