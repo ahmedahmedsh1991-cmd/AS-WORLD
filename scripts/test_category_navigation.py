@@ -97,6 +97,15 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
   if not fallback_map.get_attribute("src").startswith("https://www.openstreetmap.org/export/embed.html"):
    raise AssertionError("OpenStreetMap iframe fallback did not initialize")
   fallback_page.close()
+  # Verify a failed homepage fetch shows a clear recovery message instead of a blank page.
+  error_page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True)
+  error_page.route("**/index.html",lambda route:route.abort())
+  error_page.goto(base+"/pages/category-entertainment.html",wait_until="domcontentloaded")
+  error_page.get_by_role("heading",name="تعذر فتح القسم").wait_for(timeout=10000)
+  recovery=error_page.get_by_role("link",name="العودة إلى الصفحة الرئيسية")
+  if recovery.count()!=1 or recovery.get_attribute("href")!="../index.html":
+   raise AssertionError("Standalone page failure does not provide a valid homepage recovery link")
+  error_page.close()
   browser.close()
  server.shutdown()
 print(f"Standalone category navigation passed: {len(CATEGORIES)} pages opened and returned on mobile; no iframes.")
