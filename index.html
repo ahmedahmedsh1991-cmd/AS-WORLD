@@ -1023,14 +1023,19 @@ body.as-store-detail-open{overflow:hidden}
  #latest-news .breaking-item,
  #latest-news .news-item{transition:none}
 }
+/* احترام إعداد تقليل الحركة على مستوى الموقع بالكامل */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
 <header><div class="wrap top">
 <a class="brand" href="./" aria-label="العودة إلى الصفحة الرئيسية AS WORLD"><span class="logo">AS</span><span>AS WORLD<small>العالم بين يديك</small></span></a>
-<button type="button" class="menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-expanded="false">☰</button>
-<nav class="menu" id="siteMenu"><a href="#latest-news">الأخبار العراقية والعالمية</a><a href="#sports-hub">الرياضة</a><a href="#career-hub">الوظائف</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#tech-hub">التكنولوجيا وAS STORE</a><a href="#learning-hub">التعلم</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#finance-tools">المال والأعمال</a><a href="#finance-tools">محول العملات</a><a href="#daily-tools">الأدوات اليومية</a><a href="#life-services-hub">الحياة والخدمات</a><a href="#places-hub">الأماكن والخرائط</a><a href="#health-hub">الصحة</a><a href="#knowledge-hub">المعرفة والعلوم</a><a href="#entertainment-hub">الترفيه</a><a href="#travel-hub">السفر</a><a href="#shopping-hub">التسوق</a><a href="#cars-hub">السيارات</a><a href="#food-hub">الطبخ</a><a href="#my-business">أعمالنا</a><a href="#visitor-community">آراء الزوار</a><a href="#sections">دليل الأقسام</a><a href="#about">عن الموقع</a></nav>
+<button type="button" class="menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-controls="siteMenu" aria-expanded="false">☰</button>
+<nav class="menu" id="siteMenu" aria-label="التنقل الرئيسي"><a href="#latest-news">الأخبار العراقية والعالمية</a><a href="#sports-hub">الرياضة</a><a href="#career-hub">الوظائف</a><a href="#ai-tools">الذكاء الاصطناعي</a><a href="#tech-hub">التكنولوجيا وAS STORE</a><a href="#learning-hub">التعلم</a><a href="#religion-hub">الدين والثقافة الإسلامية</a><a href="#finance-tools">المال والأعمال</a><a href="#finance-tools">محول العملات</a><a href="#daily-tools">الأدوات اليومية</a><a href="#life-services-hub">الحياة والخدمات</a><a href="#places-hub">الأماكن والخرائط</a><a href="#health-hub">الصحة</a><a href="#knowledge-hub">المعرفة والعلوم</a><a href="#entertainment-hub">الترفيه</a><a href="#travel-hub">السفر</a><a href="#shopping-hub">التسوق</a><a href="#cars-hub">السيارات</a><a href="#food-hub">الطبخ</a><a href="#my-business">أعمالنا</a><a href="#visitor-community">آراء الزوار</a><a href="#sections">دليل الأقسام</a><a href="#about">عن الموقع</a></nav>
 </div></header>
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="hero">
@@ -1891,7 +1896,13 @@ const suggestions=document.getElementById('visitor-community');
 if(suggestions&&!suggestions.querySelector('.asw-suggestion-box')){const box=document.createElement('div');box.className='toolbox asw-suggestion-box';box.style.marginTop='14px';box.innerHTML='<h3>💡 اقتراحات الزوار لتطوير الموقع</h3><p>اكتب الميزة أو القسم أو التحديث الذي تتمنى إضافته.</p><form><input name="display_name" required minlength="2" maxlength="40" placeholder="اسمك الظاهر" aria-label="اسمك الظاهر"><textarea name="body" required minlength="3" maxlength="800" rows="3" placeholder="اقتراحك لتطوير AS WORLD…" aria-label="اقتراحك"></textarea><button class="primary" type="submit">إرسال الاقتراح</button><p class="search-feedback" role="status" aria-live="polite"></p></form><div class="asw-suggestion-list"></div>';suggestions.append(box);const form=box.querySelector('form'),status=form.querySelector('[role="status"]');form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;status.textContent='جارٍ إرسال اقتراحك…';try{const r=await fetch(ASW_SUPABASE_URL+'/rest/v1/site_comments',{method:'POST',headers:aswHeaders({Prefer:'return=minimal'}),body:JSON.stringify({display_name:String(fd.get('display_name')).trim(),body:String(fd.get('body')).trim(),status:'approved',subject_type:'suggestion',subject_key:'site-improvements'})});if(!r.ok)throw Error();form.reset();status.textContent='وصل اقتراحك، شكراً لمساهمتك.'}catch(e){status.textContent='تعذر إرسال الاقتراح حالياً.'}finally{btn.disabled=false}})}
 
 const mobileMenuButton=document.getElementById('mobileMenuButton'),siteMenu=document.getElementById('siteMenu');
-if(mobileMenuButton&&siteMenu){const closeMenu=()=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.textContent='☰'};mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.textContent=open?'×':'☰'});siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else closeMenu()}})}
+if(mobileMenuButton&&siteMenu){
+ const closeMenu=(restoreFocus=false)=>{siteMenu.classList.remove('open');mobileMenuButton.setAttribute('aria-expanded','false');mobileMenuButton.setAttribute('aria-label','فتح قائمة التنقل');mobileMenuButton.textContent='☰';if(restoreFocus)mobileMenuButton.focus({preventScroll:true})};
+ mobileMenuButton.addEventListener('click',()=>{const open=siteMenu.classList.toggle('open');mobileMenuButton.setAttribute('aria-expanded',String(open));mobileMenuButton.setAttribute('aria-label',open?'إغلاق قائمة التنقل':'فتح قائمة التنقل');mobileMenuButton.textContent=open?'×':'☰'});
+ siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
+ document.addEventListener('pointerdown',event=>{if(siteMenu.classList.contains('open')&&!siteMenu.contains(event.target)&&!mobileMenuButton.contains(event.target))closeMenu(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else if(siteMenu.classList.contains('open'))closeMenu(true)}});
+}
 
 function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent='Baghdad '+baghdad+'\nUTC '+utc;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
 updateHeroClock();setInterval(updateHeroClock,60000);
