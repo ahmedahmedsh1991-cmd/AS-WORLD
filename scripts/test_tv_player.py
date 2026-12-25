@@ -28,9 +28,11 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
             ("alarabiya","UCahpxixMCwoANAftn6IxkTg"),
             ("alhadath","UCrj5BGAhtWxDfqbza9T9hqA"),
             ("skynews","UCIJXOvggjKtCagMfxvcCzAA"),
-            ("iraqia","UC5h9SokuzgNiebEOzU2BHoA"),
+            ("bbcArabic","UCelk6aHijZq-GJBBB9YpReA"),
+            ("dwArabic","UC30ditU5JI16o5NbFsHde_Q"),
+            ("iraqia","UC36FeAef1hBngAO9gvXiNLw"),
             ("sharqiya","UC4wI0bNpRBauwbKgRaQyTVQ"),
-            ("sharqiyaNews","nbEfhchCKdU"),
+            ("sharqiyaNews","UC4wI0bNpRBauwbKgRaQyTVQ"),
         ]
         player=directory.locator('[data-clone-id="tvPlayer"]')
         for key, expected in cases:
