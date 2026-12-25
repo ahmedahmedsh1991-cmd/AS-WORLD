@@ -1216,8 +1216,7 @@ body.as-store-detail-open{overflow:hidden}
   <button type="button" class="tv-channel" data-tv="bbcArabic" aria-pressed="false"><span>🇬🇧</span><span>بي بي سي نيوز عربي<small>بث مباشر</small></span></button>
   <button type="button" class="tv-channel" data-tv="dwArabic" aria-pressed="false"><span>🇩🇪</span><span>DW عربية<small>قناة عربية</small></span></button>
   <button type="button" class="tv-channel" data-tv="iraqia" aria-pressed="false"><span>🇮🇶</span><span>العراقية العامة<small>قناة عراقية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="sharqiya" aria-pressed="false"><span>📡</span><span>الشرقية<small>قناة عراقية</small></span></button>
-  <button type="button" class="tv-channel" data-tv="sharqiyaNews" aria-pressed="false"><span>📰</span><span>الشرقية نيوز<small>قناة عراقية</small></span></button>
+  <button type="button" class="tv-channel" data-tv="nahrain" aria-pressed="false"><span>🇮🇶</span><span>النهرين<small>قناة عراقية</small></span></button>
  </div>
  <p class="sports-center-note">التبديل يتم داخل هذه الشاشة فقط. الصوت متاح من مشغّل الفيديو. قد يحتاج التشغيل بالصوت إلى ضغطة أولى بسبب قيود المتصفح، ويمكنك رفع الصوت من زر السماعة داخل المشغّل.</p>
 </div>
@@ -2923,15 +2922,14 @@ if(roadeedLibrary){
 }
 /* اختيار القناة من دليل البث الرسمي */
 const tvChannels={
- aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.aljazeera.net/video/live'},
+ aljazeera:{name:'قناة الجزيرة',description:'البث المباشر الرسمي للجزيرة.',embed:'https://www.youtube.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.aljazeera.net/video/live'},
  alarabiya:{name:'قناة العربية',description:'البث الحي من القناة الرسمية للعربية.',embed:'https://www.youtube.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@AlArabiya/live'},
  alhadath:{name:'قناة الحدث',description:'البث المباشر الرسمي لقناة الحدث.',embed:'https://www.youtube-nocookie.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@alhadath/live'},
  skynews:{name:'سكاي نيوز عربية',description:'البث المباشر من القناة الرسمية لسكاي نيوز عربية.',embed:'https://www.youtube.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@SkyNewsArabia/live'},
  bbcArabic:{name:'بي بي سي نيوز عربي',description:'البث الحي من القناة الرسمية لبي بي سي نيوز عربي.',embed:'https://www.youtube.com/embed/live_stream?channel=UCelk6aHijZq-GJBBB9YpReA&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@bbcnewsarabic/live'},
  dwArabic:{name:'DW عربية',description:'القناة الرسمية لدويتشه فيله عربية.',embed:'https://www.youtube.com/embed/live_stream?channel=UC30ditU5JI16o5NbFsHde_Q&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.dw.com/ar/live-tv/s-100825'},
  iraqia:{name:'قناة العراقية العامة',description:'البث المباشر الرسمي من شبكة الإعلام العراقي.',embed:'https://www.youtube.com/embed/live_stream?channel=UC36FeAef1hBngAO9gvXiNLw&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.imn.iq/ar/channels/iraqia-general-1'},
- sharqiya:{name:'قناة الشرقية',description:'البث المباشر الرسمي لقناة الشرقية العراقية.',embed:'https://www.youtube.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.alsharqiya.com/ar/sharqiya-live'},
- sharqiyaNews:{name:'الشرقية نيوز',description:'البث المباشر المنشور من القناة الرسمية للشرقية.',embed:'https://www.youtube.com/embed/live_stream?channel=UC4wI0bNpRBauwbKgRaQyTVQ&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@alsharqiyatube/live'}
+ nahrain:{name:'قناة النهرين',description:'القناة الرسمية للنهرين؛ قد لا يتوفر بث حي على يوتيوب طوال الوقت.',embed:'https://www.youtube.com/embed/live_stream?channel=UCsq0nsYIpVHkU7xup_qT0Jg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0',official:'https://www.youtube.com/@AlNahrainTVchannel/live'}
 };
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-tv]');if(!button)return;
