@@ -1963,19 +1963,20 @@ updateHeroClock();setInterval(updateHeroClock,60000);
    fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}),
    fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Gold unavailable');return r.json()})
   ]);
-  let ok=0,stamp='';
+  let ok=0,stamp='',marketRate=null;
   if(tasks[0].status==='fulfilled'){
    const d=tasks[0].value.data||tasks[0].value,p=d.parallel||{},officialRate=Number(d.official?.cbi),buy=Number(p.buy),sell=Number(p.sell);
    if(Number.isFinite(sell)&&sell>0){
-    iqdPerUsd=sell;usd.textContent=Number.isFinite(buy)&&buy>0?money(buy,'IQD')+' / '+money(sell,'IQD'):money(sell,'IQD');ok++;
+    marketRate=sell;iqdPerUsd=sell;usd.textContent=Number.isFinite(buy)&&buy>0?money(buy,'IQD')+' / '+money(sell,'IQD'):money(sell,'IQD');ok++;
     stamp=p.publishedAt||d.asOf||'';
    }else{iqdPerUsd=null;usd.textContent='غير متاح حالياً'}
    official.textContent=Number.isFinite(officialRate)&&officialRate>0?money(officialRate,'IQD'):'غير متاح حالياً';
   }else{iqdPerUsd=null;usd.textContent='غير متاح حالياً';official.textContent='غير متاح حالياً'}
-  if(tasks[1].status==='fulfilled'&&tasks[1].value.result==='success'&&Number.isFinite(Number(tasks[1].value.rates?.IQD))&&Number(tasks[1].value.rates.IQD)>0&&iqdPerUsd){
+  if(tasks[1].status==='fulfilled'&&tasks[1].value.result==='success'&&Number.isFinite(Number(tasks[1].value.rates?.IQD))&&Number(tasks[1].value.rates.IQD)>0){
+   iqdPerUsd=marketRate||Number(tasks[1].value.rates.IQD);
    fxRates={...tasks[1].value.rates,IQD:iqdPerUsd};ok++;
-   if(currencyUpdated)currencyUpdated.textContent='التحويل إلى الدينار يستخدم سعر بيع بغداد • '+(stamp?new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'وقت المصدر غير متاح');
-  }else{fxRates=null;if(currencyUpdated)currencyUpdated.textContent='تعذر جلب بيانات التحويل؛ أعد المحاولة لاحقاً.'}
+   if(currencyUpdated)currencyUpdated.textContent=marketRate?'التحويل يستخدم سعر بيع بغداد • '+(stamp?new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'وقت المصدر غير متاح'):'سعر بغداد غير متاح؛ التحويل يستخدم السعر المرجعي العالمي من open.er-api وليس سعر السوق المحلي.';
+  }else{fxRates=null;iqdPerUsd=null;if(currencyUpdated)currencyUpdated.textContent='تعذر جلب بيانات التحويل؛ أعد المحاولة لاحقاً.'}
   if(tasks[2].status==='fulfilled'){
    const payload=tasks[2].value,price=Number(payload.price??payload.rate??payload.ask);
    if(Number.isFinite(price)&&price>0){gold.textContent=money(price,'USD');gram.textContent=money(price/31.1034768,'USD');ok++}
