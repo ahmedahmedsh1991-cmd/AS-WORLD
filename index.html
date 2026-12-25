@@ -1975,7 +1975,7 @@ updateHeroClock();setInterval(updateHeroClock,60000);
   if(tasks[1].status==='fulfilled'&&tasks[1].value.result==='success'&&Number.isFinite(Number(tasks[1].value.rates?.IQD))&&Number(tasks[1].value.rates.IQD)>0){
    iqdPerUsd=marketRate||Number(tasks[1].value.rates.IQD);
    fxRates={...tasks[1].value.rates,IQD:iqdPerUsd};ok++;
-   if(currencyUpdated)currencyUpdated.textContent=marketRate?'التحويل يستخدم سعر بيع بغداد • '+(stamp?new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'وقت المصدر غير متاح'):'سعر بغداد غير متاح؛ التحويل يستخدم السعر المرجعي العالمي من open.er-api وليس سعر السوق المحلي.';
+   if(currencyUpdated){currencyUpdated.innerHTML=(marketRate?'التحويل يستخدم سعر بيع بغداد • '+(stamp?new Date(stamp).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'}):'وقت المصدر غير متاح'):'سعر بغداد غير متاح؛ التحويل يستخدم السعر المرجعي العالمي من open.er-api وليس سعر السوق المحلي.')+' • <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">مصدر أسعار العملات العالمية</a>';}
   }else{fxRates=null;iqdPerUsd=null;if(currencyUpdated)currencyUpdated.textContent='تعذر جلب بيانات التحويل؛ أعد المحاولة لاحقاً.'}
   if(tasks[2].status==='fulfilled'){
    const payload=tasks[2].value,price=Number(payload.price??payload.rate??payload.ask);
