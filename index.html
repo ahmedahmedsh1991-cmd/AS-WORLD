@@ -3172,6 +3172,7 @@ function aswInitPlacesFinder(root=document){
  const results=get('asPlacesResults');
  const submit=get('asPlacesSubmit');
  let map=null,mapFrame=null,markers=[],leafletPromise=null,lastPlaces=[];
+ let lastNominatimRequest=0;
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  function loadLeaflet(){
   if(window.L)return Promise.resolve(window.L);
@@ -3276,6 +3277,9 @@ function aswInitPlacesFinder(root=document){
     items=(data.features||[]).filter(x=>Number.isFinite(Number(x.geometry?.coordinates?.[0]))&&Number.isFinite(Number(x.geometry?.coordinates?.[1])));
    }catch(error){primaryError=error;}
    if(!items.length){
+    const wait=Math.max(0,1100-(Date.now()-lastNominatimRequest));
+    if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+    lastNominatimRequest=Date.now();
     const fallbackUrl='https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&limit=12&accept-language=ar&q='+encodeURIComponent(searchText);
     const response=await fetch(fallbackUrl,{headers:{Accept:'application/geo+json, application/json'},cache:'no-store'});
     if(!response.ok)throw Error('تعذر الوصول إلى خدمتي البحث');
