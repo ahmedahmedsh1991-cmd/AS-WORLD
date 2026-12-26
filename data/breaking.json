@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:58:58.026773+00:00",
+  "updated_at": "2026-12-26T22:28:04.464492+00:00",
   "interval_minutes": 10,
   "sources_count": 14,
   "unique_sources_count": 12,
@@ -15,9 +15,24 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 121.8,
+      "importance_score": 120.83,
       "importance_reasons": [
         "عاجل حسب علامة المصدر"
+      ]
+    },
+    {
+      "title": "هيئة البث الإسرائيلية تكشف هوية المستهدف في جبل لبنان - Alsumaria",
+      "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxQZ0U2NHotZjRjbkVyTFRXaHZfSjRtWHJyUGVRZWlsMGRLUWZtT3VKY2wwX2QySkZIbncxanBKdjhFMlltS0l0dDV2czV4dzZ0UmEzaVFrRVpyVHNVLWtidG5GMzhqY1dGOGhGNWJNV28zenJRNGlISTBTbGhHVzNkN3F6cmZoaTJrS1VMeVZGMllBTThCZTJ0V0RieFN2a0RPTUluSXp3N29iVmJuYlF3NEltZTNhT3U3eEpXV2pidXUwUnlEMTlpaGtZWnJwX0JGOUFHR0VxNW1ZNkFCX2xBeER2R0hCejdqc0QtaGwtQ1VlMVpQZjNwUWJ1SnhIWWNuSVl6UjlPQ1BVVi1paFBKZW1WbTRMbDJVTktfRHFKZWo1NzAxRENHMExleEF2eUozRDdtVXFoS1dWTnZhLWVnUktVZndDc0ZhVFFaRUE4cEMtb2NTbWdQdGZoUGtkNFVKTmRVdjN3ay1YUmdnNC1XdENPc2VoanBuendrTDBpUEl5WWFGVklFcHRpRm5oeS1YYmZiN2swWUswMFZraFhoc0JxYkRwZzJRcW9fUk9JcHpSMWJjUHc0dVFNNmtfd0N2bUxnTUwtaXhLWm1DMjN1Z081dw?oc=5",
+      "source": "السومرية",
+      "published": "2026-12-26T20:25:00+00:00",
+      "timestamp": 1798316700,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "العالم",
+      "importance_score": 103.9,
+      "importance_reasons": [
+        "مرتبط بالعراق"
       ]
     },
     {
@@ -30,37 +45,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 104.53,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
-    },
-    {
-      "title": "صور تثير الرعب من داخل مطار بروكسل - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxQSEt3ZWYtZ0duZml6eHlLYkdVUTR6UVFyZFpCWmFiN2pfWVdFbE1MLTdUTmNVbzIyVHZTRDBUaTdQbTRPcFVuenkyQkJpQ3FPRjNQLW44Q3V5S28taXJIckZYQS13cVJGUDhrWTRTZ25EOUw3aWpOMjYwOGQ0eWRRTHBYdF8yaHpvT0F2bkk4YVJxMGlFZ2FVMVhvOXBaallYenRIbnAzR1dfQXd5TkJJLVpVYnVndVBLU0UtcVA0eGFfUGxMOE9PeUtMeWg0dlNLODRDV0RvQmItNmloUUxwY1lwZnRoTEdvUzFpV01sQ3ZZbDZtQWotSTR0QTRnQVhBb3RBU1FvN3ZLY015Zm1IbVp3TTJQeXV4M3dqQjdEOTV3dFRCQ2lfZmVkTk5vYXVYMGJGRDY2aTgzRnV3SjY1a3lQMk43QWw1U2lF?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T18:58:33+00:00",
-      "timestamp": 1798311513,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "العالم",
-      "importance_score": 101.99,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
-    },
-    {
-      "title": "التربية العراقية تضيف 5 درجات لطلبة المراحل غير المنتهية - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxPek45bWtwVlpyYmRDU0NjbTMyb0JtNUZ0VEQyUGtMYm5iRDBBSlVlMUVWUDhYRUlQOW0zMmlEOU9IbmFUMmlQQXoxOWJiVkhwSENPS01xVm93elhQT2xuQmNBOWVSMU1Qdm1FYVJ2Mi1qdF81NGIxQkRFRDkxdFpaMDAzendFVTlzSmp6RVVjc245TDUxcmdEOHRQRzlMWGtsY253TmVwRFpPQXh3VndqeTVpbGJ5ODZMNHJwOGdfd2lJSTVBamZtMVN2Sy05Vko5dGdMLUhBN09xQ1gzZWxpdkx6T3hIcWc5SWtwczZ2MkpxcWtnWjZZNFJraUpGWFdwNTdrVFdZcloyQ1dOdzF1Z1Q3by1SM3hOMnpzdVlsZ3dRSjR1MWZtRy1UV0hmd2pYQWswaVNodHA1NU50VjFHRENENHJuakwyR3RiYzdsWndvOEZlZTZraGdwa1EzTHdqY29XOTNpOVNRb3lvYTJQc0U4MmZJak5zRW1PeGtUUXNKbmpwMUsyb015Umlmem9zWEZQTlNMXzJRbFFsOUFkVV9VYlNwa0xhQWxvbkNDSU5iTDlyNkhiRWtHUTVacHZGeXRmelY4Nlp4cFJDOVpLbTJUZk12b3lYWE1UQV9lbDUtMm4tbFE?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T18:57:36+00:00",
-      "timestamp": 1798311456,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "العالم",
-      "importance_score": 101.95,
+      "importance_score": 103.56,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -75,41 +60,23 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 101.86,
+      "importance_score": 100.89,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
     },
     {
-      "title": "دي ميستورا يدعو إلى مبادرة عاجلة لإنقاذ مباحثات سوريا - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxNeDFtMy11aGRnOXV5V2pjUnBGcml4Ulg1WXhDVHptREJHcjFCeWM4QUxYRUdXeGRvMDR3SnBsOVN3M1BFU2N3S2ZaNmtNNTNYS2l0ZTV4cXJ3eFlxRjEzMTZDNU1yOG5nNmxtZkQtdUpvNVJvY3NxcW9XUFhEeHZUdTU1MDd2VHN2Wm8tRFg4TWthZUo2QlY1amNLMHdPLVBFS0kwelRaNWxWWFNRWnpubGV4MkJPRm9OWUwzMjVsVmQ0bHBuRVhCTUhZV21xWkpaUTl0UkdpVWNBb21OMV93ZFFPdW11RWxrZENVNU9Rc1RTN3owMkxnZTVqN2IxendxQnNveFZrb2tvVTJHSmp5bW5kWkRFWkdtSFJiMjE0UHp1Z1ZDQ0x0WU43Rll5Nmd0ZkM2YUQ3WmNkQ2NnVUFXYVhSektuMUFkQkFDNWh2Tkw4LWpSd0RzSk1JMG5lNUxpaXNVM3ZyTU5ZbW45dDVZVUpVRFZDQ1dCTTRSZnBHYzNxdDh4MEdsekc1dndSVnZKME8wR0ctbVg1QW1vNmo3ME55djBJbDkzdTRtcFRzX2x0eGZkWldvRGtMUklpYzVkck9WcDliX0Vyc3NfWTFvQk14S1Fadw?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T06:12:19+00:00",
-      "timestamp": 1798265539,
-      "urgent": true,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "العالم",
-      "importance_score": 101.44,
-      "importance_reasons": [
-        "عاجل حسب علامة المصدر",
-        "مرتبط بالعراق"
-      ]
-    },
-    {
-      "title": "اختراع مصابيح ذكية تحدد كمية الإضاءة بحسب الحالة المزاجية - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMi9gNBVV95cUxOZnZHbXkxVUEzbl9Ec2RxMGtieW1EZ3daR0RFZU1BTUtNX0lTdWNBTzRqSEtCODlMeGtFcjc0SFdQZ1pKLXVNUzFKbGNfZDVIVUhWTzRTRmpJZFBFNF9kUnNtUmY5QWw0UE11VHI3V0pLdHVvZEhQb3FUODFVXzFIYUx4OENSSXdoRHUtUWZXV1JIQ3hlSkJRWWx4UlFudF84cEhsWWpVSXJibXdQSXllNDMtbFBmQ2hWYXNDcjFjYnN5Ynk4VW9yOFRLNjU0eTJOUFhHZlozd3RYMkhlU013ZTNlWG45cnlNOWZxMlQwWHhwcmNrUVhWWFlhV2dxcXcxcG1oOE5TN2YtSXZJXzFJSmw2dFkxb2Zzd3B6TnRGT0dWdDFCVkRGclJ1MEZBaDlETVFHNlRsMlNfY1ptdUtzMTZSVmF5NldLaHptaGdDb2p1WUszOGJ6dmgydGdhOEpyd0tUeFdmczFpNDFyZWNZb2VlYTBPRi1HRmNEWjFCTEZ5NHF5NFBCYy15UTVWZ0xQbG1aM254LWlETk9FQmZ4MzZRSVNuczRReURLMHVtM18tdmRIU2NtSDE5Y2Rsdkg1ZVM1dFlTMGplbldxNVUza29MelBnU3FrTnliVmdoWXNoVVpDWVJvLWtPOVd6R2U5TW9QTjRR?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T18:16:41+00:00",
-      "timestamp": 1798309001,
+      "title": "الغزيون على وقع تقلبات الأخبار - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNWWgyQ0tsWC0yMjA0OGFMUzhhMVdlTVNERFZSOFgweHl1OXduX2xVQkYtUUM1S21xN0xKWjhsdHk0aWhEZGtFVE03eTNBaG5fc1FnVWhUUUpXWml0Y3VjeGlxc2tuTTNFd1A5eG9LMEk5bVRPVWFEZnZqUGxqQmpPSHhSc2dib0x0R3Q4MnVTQTdLLXo1aTB4QmpLX0VaZHRUOVFTNW85bVVtZzR6c2tvaVFHa2J1VE40dTRnYXRuTUJsdjJjZnUteHZEVG5acEh0UjFUMXVlcm1LVHNEMVFCSGRZQzY0anQ2QXV3Tm9nVEJWTldXcG4wVnAzWm9PY0QtSFFHN05JTnNSVTZ2NXcta3dtdHJlWVhTd3lZUTdZcW1BbXM?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-26T22:00:03+00:00",
+      "timestamp": 1798322403,
       "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
+      "category": "العالم",
+      "region": "world",
       "topic": "العالم",
-      "importance_score": 100.59,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
+      "importance_score": 99.07,
+      "importance_reasons": []
     },
     {
       "title": "Shafaq News..Attacks in Yemen and Saudi Arabia kill 10, injure 48 - شفق نيوز",
@@ -121,10 +88,38 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 98.57,
+      "importance_score": 97.6,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
+    },
+    {
+      "title": "تلويح متبادل بالمواجهة.. إلى أين تتجه الأمور بين الحكومة العراقية وكتائب حزب الله؟ - الجزيرة نت",
+      "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxQS0ZDbTkzTVFydHpiRUIzYVdwd2pWOW9URlNCN2o3SnFYUW0zNVB6Nk82a0NLQXIyeEpqU2NxMFFReWh2aVowNzloX092S0hkY2M0RzBPS015bk1kZHZxZWNPV1RSMFJqa1F6M2VtOWl2WENjUDFBMnQwZWY1YnBNSXF6VVAxTE9meXZWejVNSWwxdWxteE80UWFCZ2JVUHE4SlRncnZQcThpUXI3QUhzbldVRFpuNV94WGNHNjVQbEJmcFQtcnhHRFVoNjVMWld4VmMyLVd0LUhvaEtORHo4TGRIc0ZLc3J1TkdQZFIycTZjeF92SG1nam9WcEJmTF9IQ1ZtbDlPN0JkRW5HZGsyaGZKMXNZc1pRTlo1Q1pmY001MF9HbnZGa05POVlVUzNqWk1pN2pGVnlVbnNiSW5ZeWxvazN5cDV4OU1n?oc=5",
+      "source": "الجزيرة",
+      "published": "2026-12-26T17:14:00+00:00",
+      "timestamp": 1798305240,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "السياسة",
+      "importance_score": 97.53,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
+    },
+    {
+      "title": "الجيش الإسرائيلي: \"استهدفنا وقضينا\" على بلال أبو عيسى - سكاي نيوز عربية",
+      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxOTGNfYU5vejFjRHRUUTNLczM4dEJsM1M2bFV6cTBhN0puRUo3WFVkbWkteHc5N21JWGZiSHQtbHZfOEZobkpTTkVtMmFNVHk3clhxYjRDa0M4aUEzb2NranpwUUY2dFYtTzZ6VVp4QkJtS0FKQk9fYnptbmdpWXNRbkRkWHdrb0d5c1ZDZGVCMjV1TlFQczlMV3I2ekNiNFhjOGZMLVJfMkNJX2ZNenIxbnlTZEFkRHN0ajQ2VF9DeU51SHZMOXM5QkRiT29Uc3o5cE9xMHcxMDJDSUR5NU9zTXdDYzhIcjhYTzhUV0ZzN1F5QlAySVdYUEZFUFo0aWYtNVlDSVNiYWU1aVpXOHVacUk5ZkRrZGRKMFE2OG9tLUh4OS0xd1FmSnAzNjF5VGxLVENmOHpFWHRWZHZ0YmFkdTN1YjczSm1Ed2tveWxXTWJRd1Q3OHc5SzF1M0pwbThzeTBVd3hoYUFIY0IybUhlTnRoZ3V6Y2pLeHd5TjJtWHdweUVQUjVEMHdINUN5ODZuWUt3Yk9KQkEzbDNlbnpzT3hFSDdBNWvSAawDQVVfeXFMTWxPV0RBcm1ROGt4SWxidEw1QlM3SWJsa2JkN3JLeEQ0UDZ2M0xfSGRRa19xRkplV1lWV0hIQnlqcGNUcEVSbXhLZkZCNkRMOGJWeV81cEc5ZmlLa3RRWEJGR3B2N2RGamw2WnpOSEVEMFNLeGpPUmRGWjl0eVo2Z3FMcHFjRG1Kc2xzcTZ6bGJxdWdsYmx0cU1LcXFidEJaXzBTMFdROE1zUEZoTWpDWFBvQWcyUHI1OHZNQWlpa3hubFUzQVVCZFFvT0xsbkJoaWFjZTVjQjc4ODYzRExXTV84alpTaHR2bko5MDBTbzlTQUw4UC1YNG5pRDh5a0RnQmJvU1ZzdzNyS2NuRHBXSU1hOHZ0ZFB1T3Fyb3FuRHdUeWFvNWNRVEN3ZldIdU9aamM3RVNRV3VXcWZaQkp5cThrRS1iTTQzYkRzME1uTHdPTFZPdXNWMmV2LV8tZXFzT210b3pSelYxTFIyTmdjSGp6dnF4ZVMtV21zRzNPNlBSRG1sbVIxZXBXMUx1U1pTeE9yd2ZLUVJyajN2TG1ia293U2Zlc1hGRDdYdVE?oc=5",
+      "source": "سكاي نيوز عربية",
+      "published": "2026-12-26T21:06:25+00:00",
+      "timestamp": 1798319185,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 97.28,
+      "importance_reasons": []
     },
     {
       "title": "الروبوت بديل الطفل.. رهان الصين على مواجهة الشيخوخة - العربي الجديد",
@@ -136,7 +131,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 98.11,
+      "importance_score": 97.14,
       "importance_reasons": []
     },
     {
@@ -149,7 +144,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 96.9,
+      "importance_score": 95.93,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -164,10 +159,23 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 96.69,
+      "importance_score": 95.72,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
+    },
+    {
+      "title": "تفاصيل عن المصرية ضحية شظايا صاروخ الحوثي في الرياض.. أسرتها تكشف - العربية",
+      "url": "https://news.google.com/rss/articles/CBMioARBVV95cUxPNHcyTENQdEZDS2lESlZqdjVQXzdKR2NpYmNWOGlWRmh4R1QzOUMzRlNTX3kydHdOYlRUWktxbjU4MWhMVTVSZUxNU1BRWGpOWlF2cjhtV09SdF9XWVNUX3FHVDJLbkhyX3RDSkZPX0JuUm9Jdkk4Nk0yUHRrbEtWWE16clpKd1VtUnFzUmd4TGJiQWJ1RjhaS3VENlp0amFGMmZ1MllDY1pDc0ROQkdwWmpYdk4xVUNCN25EUFcydUQtNVU4VkY4Z05CNkVwelcwVk5GdXh2NTdTLWp4b19kUVRBbG43eDc2ZzU0Y3Fmdmp2cW1aZnREZnJNNDM2Mzdmb1JuNHhRWlFCbWtHUEJBTE9RTkN5Y3ZuVUljTG5EbjlURGNZQ3QyU3d6RzlXN1dldkdqcDhpc2FqMlhSRGhKbVU5ZjhpanZRZHpUOGg3cVctQ0xFSkVrbUtNQ3pZN1RVYTBuOWI0TXQ0VjkyTzJhTlNGckhjUVRsLWljbUw4OWEyblVqckxiREJRd1lxMGkwTWRqM2xaS3hseTFlWERlb0lYbVNJLWhEd2lrREdRbC04SjVlUnJrYzZiMENEQlpveENEV0lpQUh0bDZCYndDQm83b0U3OGNBTFJsTVNTeUVvRlM4eTNjMWdEdVJucG1YTVNTeTU4Q3J5WWJDN2h0R2hPeXQzY1ZreURqMm5heHIxVFBHTzdYVWsyYkp0cER50gGmBEFVX3lxTE5iNXo1d0piUjFMRWMyNVl2OVAxMW9XRGtENlhNb3VyVWJOaTFNWUN2QTdhb0JLbWVyUmRHelJKYnRidUJlNlFndGU2WXdEbTZJSVBwaE9PaGlaZU00VXd4UDIyQkcwWVJnOU9GcTlwS1FVVF9Qcm1nVDNhcXFfQnl5dEVUWVhMdEpRVWxHdzhQVnBpbEs5ZWl6WExFblh5QlR4MXBoMjRQeWNfUXhWVF9TUUtWdktBbzRpRk04NGZ2V1VEYXpwSlJPSG1hY3RvY25nYVZEMnNmZE9FZEpaRENObUZaR0NtbmNFU2dYTlAyd3BlRnljVGhrS3hjZmozVGlTa192cE5pRFF1eGdrd1hVR0hjdkxjRTQ3M01HNG5qZXNPLWdNMUFnRkZMM0ZUSmprOHE0OU43YjVncUEweXdqeHg0RDNQUkEzQjJLVmxBSVB4bHRKelNpYnQwNVM0emlRT3p0Yk43VXkwWk9OTXFHbnkwRnVZVGM1VllnT0pqdGsxdXhhZHY3TmRhRXlMZWNIYmZFNUVwVksycDBFQllSQTAydHNLa2lTWm1lSDd3MFpBWTZFaVBRYWhpVGl6S1VRVmZ4ajkyVEpPSWd2YmxmbTZickt0cmkxUTlIMzQtM1BtQzJBa0l4OVdaRTlVSVpIM2R5NmxkOXNybWFiRkQ5WTRIY2VvWXgwX04wV09La1FpOW9SQVY5SUhjdVFObEZHRlozZGc?oc=5",
+      "source": "العربية",
+      "published": "2026-12-26T20:17:00+00:00",
+      "timestamp": 1798316220,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 95.63,
+      "importance_reasons": []
     },
     {
       "title": "صحة النجف تعلن تماثل 10 مصابين بفيروس كورونا للشفاء - Rudaw",
@@ -179,25 +187,36 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العلوم",
-      "importance_score": 95.63,
+      "importance_score": 94.66,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
     },
     {
-      "title": "قائد الشرطة الاتحادية يوعز إلى قواته بضرورة ضبط النفس وحماية المتظاهرين - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMi2ARBVV95cUxQQjAyTVNsaUpfZ1J0UmFLaVM1dGd4NnN3Y3g5bEdiN0dBUl95UEpzR2lwYVJ5eDJub09ZNWdMS0NJUC1NT3hjQ1ZFVWE3bi1HN21zOGloNnhZLTVZRkxqaEJoRzRVV0RRVnhoc3lEWFJfcHlkTHF4Z2I5REs0UWozYWhLSzljNmNZWThab3dqZDg3ZkNsYWxUbFc3ODhCUE9QdlJPXy1MbEdFUnJUVUtVRDNidWI5dkdMbFN2alpQVXZYWmtYelllcDR2YXZWcVRVN01raTJNVHNCVlRySGxDLXlTOE1LMXN5aG53ZjhYMVhXTWk3UUI5NkI5b05JcmVZSGZnZVNCT3d2UHU4RmhMT1ZIandHMFEtU0NQbmFmQ0w2MTNpSDNYcFJuZ254ak5OckxWcm0yOW9aWDlhcnFKeUZFTGN1YW5qR1lad1diRkRCaHlCLVQ4TFJTVFhxQUNydExwVWxNdG8wUWFDYWFhQmJ0Vm1qZ015NEFTZi1LRHBZS2Q0TGJDYlItczVZeC1NTXFhVDE2eExjbU5EY3pDQkRQd2hFWlFLWlF5dzBtZDZLT3pKWmQ2YmQ2di1FTzFpby02R1dOalVMeXNLazVaREFzSGs1MndIcmk5V1RoYmVEcnN1T2xDY0lSOGl2Qm9aOHpPQk5sdE0xaW16V1owNDZyb0dRM3Vvb3M0SHhwVVhuekRGNGtsQ3lnN3c1Z3FhSzRGcWx6Ml93MUxybmV1MU1BODl5S2VqaWxtejg3aXZ1LTgwcmFheHdOTWo1dm10T25qNWRBQnY?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T15:11:31+00:00",
-      "timestamp": 1798297891,
+      "title": "إسرائيل تستهدف قياديا بحزب الله في جبل لبنان وإعلامها يصفه برئيس أركان الحزب - الجزيرة نت",
+      "url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNeWJNemMyZEY2QVFmR0FnMW9Yd3dNNWFwU1VoNEhyVEFMLUtaNjBuRmFrVzRpRDVDMXlRWFZIQmxwNm9ESXFCUnVIRzBLcmFJTy1wMzZKRTZabG1OR0FuVjIza0JYX3hVeG1NWVFFMWxydGVHbUtmU29ZLUtoODlkZVpXM1RaYnVLbTdVdVFjRFQ3NUFaelBMLURaVzlxODJTZ3VRdFFraUNmNlB0V09xSWw2b3gzZ1dkUnQxVjJVRjNOSjVFVVVkVU1mbGNaQ0tCVTJLNUt0VmVEdm95NTVsZGpualctYWxVdFdSaU11ZlFrclo2SVliZWpUME85QjF6NW84SDdzZWlVUVNkQU5GWWNjQ2VIVVRuNHc4STJDeXE3c1hzdkdnVUphd29KVnRZUnEyWVBZNDNlWDBWaVhIbjZvaWhsZnFtQUY3emVxRkl5dw?oc=5",
+      "source": "الجزيرة",
+      "published": "2026-12-26T19:32:46+00:00",
+      "timestamp": 1798313566,
       "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
+      "category": "العالم",
+      "region": "world",
       "topic": "العالم",
-      "importance_score": 94.42,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
+      "importance_score": 94.16,
+      "importance_reasons": []
+    },
+    {
+      "title": "منع أصالة وجنات من الغناء في مصر على خلفية فيديو اُعتبر مُسيئاً لمحمد منير - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQclFwa1JBRlVvSVp1aG1RV2ltNW9lUERVTlQzR25JMWJuYTR3OTFmVWYwT0FFMmVMMDNSaHhzTWdUbHpQekZFRENTLTQ4dUplVXdNYVppdWx3OVV0X2oxaVlWekIydVp4aUxiZVpSaXU0RkFiTUpKS2Q4b19LbWhIR1ROcnlPRmF3cm1xb29DbzRac2tBZGtLdFZmM1dDTmVTZFhmTktwNW80T192azY0enRhMFNGazRCSnFV?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-26T19:18:51+00:00",
+      "timestamp": 1798312731,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 93.69,
+      "importance_reasons": []
     },
     {
       "title": "باريس تستهدف سيارات المغرب؟ - DW.com",
@@ -209,7 +228,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.41,
+      "importance_score": 92.44,
       "importance_reasons": []
     },
     {
@@ -222,7 +241,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.26,
+      "importance_score": 92.29,
       "importance_reasons": []
     },
     {
@@ -235,7 +254,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.2,
+      "importance_score": 92.23,
       "importance_reasons": []
     },
     {
@@ -248,7 +267,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 93.05,
+      "importance_score": 92.08,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -263,7 +282,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 92.76,
+      "importance_score": 91.79,
       "importance_reasons": []
     },
     {
@@ -276,23 +295,25 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 91.69,
+      "importance_score": 90.72,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
     },
     {
-      "title": "\"معركة\" بين إدارة ترامب والديمقراطيين بسبب ملفات إبستين \"المحجوبة\".. ما القصة؟ - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSjJ4SU1rZFE4YTN4dllMUllTUE1hTWVhcWgwTmZBRDVPamRFTXpta2k4MGh6cGY0M2d2WHE1VUZVMHdURkl4SWNIeEVvM3Mya3BpdDF1bjdmdE9IdTFqUExveW9RR08zYkhtQnl0X0RYX1dJYm9oTWp5V3owZ3YwamNicmdUcVRfRGxobTdMRmF0Q2syaDVPZlBQekRTNVVTejFpU1p6R0lINEt6VXMzZnI1Rm5DNWdVOXlzek8tcU5nNmZuZWc?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2026-12-26T17:37:09+00:00",
-      "timestamp": 1798306629,
+      "title": "اجتماع برعاية زيدان يبحث التوصل إلى صيغة مشتركة بين بغداد وأربيل - Rudaw",
+      "url": "https://news.google.com/rss/articles/CBMioARBVV95cUxQdUpGQzNrREhROWNIQTJWeGdzY3JUaGtIczQyYm0xZXJOTE12SUM2MHpkMGh6WHBWdE1IQ0pKT0FhbC1QLVdwTkx5MFFjRW1qTnE5RHktbmxmc3BaZ1YydDFCQlJORjZyNXJDWm9LRl9UcllycERXdFctdXpqQ3Z4ZWxsNEdNX0lvbFBfYkxUekVOMkxvajY3bU54TTUzNEVXLW1TR1ZNYUlaTFYzYXFpN0tXbno5cm9qMDNfMmxnZTVXNmpjTFlkVFR4RjJXTDNRMnREZ196R2tOem8wek9lOG9jMTI0aHFCNEJjVTFQWmFSS25KczJ4bWpBbFZ5ZlN4QmZaelVianRQUHJxR3oyTDRYTTJFWERHVXhicDVGOGtvZ2loa05NdlFUOXEzbDFqbEc2cHlEQlJ1YWF2Z1BVREhDTXBzOUZ1Zkl1VzdUZjl5X092d1NJYndUNVBtckVjZGhfMEY2N3kwcnV4bEhGbHVmQjhxZFpOWWJzVGdWZDlZMXZRMUFiaGFuZ0Jaam11S3VJdHFhZ3ZQNzNfYnNhS1FpZXNCQnNaSTN5VEk5WUZOZTYxNl9mVHNZOWdkdDZBZ0J1UUM0VVNhdkNqTDYwQmw1MjN0dVVmQVZPeHhEUTYxVlJmTU1QSllTclpUeHJobGJzMHAtQWtlM1hCdmJVWkNwOTZ5VjN3NFlHM2JfNEVuSGpib2JLRlBBRHNUdzJl?oc=5",
+      "source": "روداو",
+      "published": "2026-12-26T13:35:15+00:00",
+      "timestamp": 1798292115,
       "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 91.27,
-      "importance_reasons": []
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "المحافظات",
+      "importance_score": 90.24,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "بعد ساعة واحدة من انتهاء الهدنة.. روسيا تشن ضربات على أوكرانيا - CNN Arabic",
@@ -304,7 +325,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.97,
+      "importance_score": 90.0,
       "importance_reasons": []
     },
     {
@@ -317,7 +338,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 90.05,
+      "importance_score": 89.08,
       "importance_reasons": []
     },
     {
@@ -330,7 +351,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 88.77,
+      "importance_score": 87.8,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -345,7 +366,7 @@
       "category": "الرياضة",
       "region": "iraq",
       "topic": "الرياضة",
-      "importance_score": 88.25,
+      "importance_score": 87.28,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -360,7 +381,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.11,
+      "importance_score": 87.14,
       "importance_reasons": []
     },
     {
@@ -373,7 +394,7 @@
       "category": "العراق",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.04,
+      "importance_score": 87.07,
       "importance_reasons": []
     },
     {
@@ -386,7 +407,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.96,
+      "importance_score": 86.99,
       "importance_reasons": []
     },
     {
@@ -399,7 +420,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.83,
+      "importance_score": 86.86,
       "importance_reasons": []
     },
     {
@@ -412,7 +433,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.55,
+      "importance_score": 85.58,
       "importance_reasons": []
     },
     {
@@ -425,7 +446,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.07,
+      "importance_score": 85.1,
       "importance_reasons": []
     },
     {
@@ -438,7 +459,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.81,
+      "importance_score": 84.84,
       "importance_reasons": []
     },
     {
@@ -451,7 +472,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.58,
+      "importance_score": 84.61,
       "importance_reasons": []
     },
     {
@@ -464,7 +485,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.57,
+      "importance_score": 84.6,
       "importance_reasons": []
     },
     {
@@ -477,7 +498,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.5,
+      "importance_score": 84.53,
       "importance_reasons": []
     },
     {
@@ -490,7 +511,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.26,
+      "importance_score": 84.29,
       "importance_reasons": []
     },
     {
@@ -503,7 +524,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.24,
+      "importance_score": 84.27,
       "importance_reasons": []
     },
     {
@@ -516,23 +537,10 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 84.96,
+      "importance_score": 83.99,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
-    },
-    {
-      "title": "غموض بشأن إعادة امرأة سورية وابنتها إلى دمشق من مطار ميونخ - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxQQ1B0OGtfYUV5Y18ydHI1TkNWR0hfdHhlblN5WnVBRXM2ejhaYjU1T1dpTEFNTGtULW1FMVE3Ulo5TGNBZk9qM0t4cy1wU2ozUnYxTWVFSmRuSnRHQkZqT0loUlFHdWMwTWpQV0dzNFcwVGpnNUNFZ1IwYk5BckxJZnhONkVDeHlDTHFqYTU2RXVwZWVWUFJLcjBEa3dxUVJWSXhxU3NsekVkNGFLMEJQX1hFTU9iNmFLUkVYMFg4azc3MmV2QUNjc2tKVDIyM1Frb1BmeXpCbDg2VlJNaHh4eUg3N2VWdzFPZnF0RWJuQXRBWGlaa24tZ2ZFb29vVWNsNllDckNZVkdHMHNPTnB6MEJnSkJ3ODl4Y0pfQXJzbWlOckktdS12SUlZSzhib2pRM1dnUFVOaEczZUVsSlZFbnFvZlJYa0wwUkFTNlU1bGc5NHh5dWlBaGZjZm54MGJnN1pScFRtY3ZWXzEyMEVycnVjNnVWbk9Pek5wTUNuYVR3WGVYLU9EM0ZDTDdqV252aVlMamthOEJGdFZOR2g2WTN2OEtFbzV6bUloQ1dVanRjTVhXVk9Ldk5ITTBpVDJsQkl2VU5YRkNGQ3RjTFN0MERuZi1zbm8?oc=5",
-      "source": "العربي الجديد",
-      "published": "2026-12-26T13:58:59+00:00",
-      "timestamp": 1798293539,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 84.0,
-      "importance_reasons": []
     },
     {
       "title": "الدفاع الجوي السعودي: تدمير صاروخ كروز باتجاه الرياض - الحدث",
@@ -544,7 +552,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.83,
+      "importance_score": 81.86,
       "importance_reasons": []
     },
     {
@@ -557,7 +565,7 @@
       "category": "العراق",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.4,
+      "importance_score": 81.43,
       "importance_reasons": []
     },
     {
@@ -570,7 +578,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.97,
+      "importance_score": 81.0,
       "importance_reasons": []
     },
     {
@@ -583,7 +591,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 81.66,
+      "importance_score": 80.69,
       "importance_reasons": []
     },
     {
@@ -596,35 +604,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.75,
-      "importance_reasons": []
-    },
-    {
-      "title": "مقاتلات التحالف الدولي تشن 24 غارة في العراق وسوريا - Rudaw",
-      "url": "https://news.google.com/rss/articles/CBMiuANBVV95cUxPS3hCMVRrYURvbVBqdGs5dmw1SGRyamFIbGNoaVBDV1Y1ZFhxeERtYkY2UnB6eU4wSVhhOUVENllqd2ZsYW9zTzRHUEJBa05nYVl6ZWtabk9QSVRTN0JfaDB3M21LbGpkUmwwUlkzV0RNRWh4c1JPYWN4cFJmaVdiSHptRE50cGVEZExWeFlnSXR0LWJoY3UyeWQ0M2ZnWXFKZWJxbEo3SEt6b2YyMnh6N0xOUUYxZnE4YjgwOFhhVUxTUHRGb0MxdExLNEJkaDhXdjJpWXhWM2hmUVhxVUxJUzlzX2dvNGt0QmRjc3dXNnBoSGJCQWV3YlQ5Tjl0UVZNdGU5WGFETmRZOE9pRFdZTjg2bEpvVGFfdE5pQk5jQ2ppZU5tNC00LXhsOXIyVHd4SGZ6cUtMaENtMVJvQ0t5M1RxVHl1dFhSRkdBMDNoSkN6S0ZwR2UtaGVPcWVtQmwzQXhsUGswakY4azgyOHBMM2djd0JrY0x6RGdmX0g1Z3RfNVU0b0lia1cxYW1EUVBZVWdCbTFwNGJwSnhNT2xTRV94V2dZZ2Rad3JTOVE0X2c5anN6d2dSMQ?oc=5",
-      "source": "روداو",
-      "published": "2026-12-26T08:07:38+00:00",
-      "timestamp": 1798272458,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "المحافظات",
-      "importance_score": 80.29,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
-    },
-    {
-      "title": "كتائب حزب الله العراقية تطالب المقيمين قرب السفارة الأمريكية بالابتعاد - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9LX1JMaXcxZjF6T1pPNTVJbUpsQ2pXRU1nWmlXak40TGpkRjZBczh4WGxiTEFTYXNoTE5mWVlGQnlZaVlqb2xYZnlWYlc4TUxfSHdhelZYOHAyYnNkQkxtRFR1Ti1CdUZDR2swUy1oV1duUldXc3Y2WTNNYw?oc=5",
-      "source": "رويترز",
-      "published": "2026-12-26T11:52:51+00:00",
-      "timestamp": 1798285971,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "السياسة",
-      "importance_score": 79.8,
+      "importance_score": 79.78,
       "importance_reasons": []
     },
     {
@@ -637,7 +617,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 79.77,
+      "importance_score": 78.8,
       "importance_reasons": []
     },
     {
@@ -650,7 +630,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.67,
+      "importance_score": 78.7,
       "importance_reasons": []
     },
     {
@@ -663,7 +643,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 79.59,
+      "importance_score": 78.62,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -678,7 +658,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 79.53,
+      "importance_score": 78.56,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -693,7 +673,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.13,
+      "importance_score": 78.16,
       "importance_reasons": []
     },
     {
@@ -706,7 +686,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 78.87,
+      "importance_score": 77.9,
       "importance_reasons": []
     },
     {
@@ -719,8 +699,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.83,
+      "importance_score": 77.86,
       "importance_reasons": []
+    },
+    {
+      "title": "ديالى.. وفاة عاملين إثر تسرّب غاز الأمونيا في معمل للأسفلت - Rudaw",
+      "url": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxQbHlfUTI5cmcxZFpOd09qdlcxVnkzYjh0Y1lRXzlNU3lTUGRFMFo4bWQ4YVNuYzY0WFBBMEFEVUJ6eDdqN1F0WVZFQ0o2cGtQemVaQ0JSVHNZV1cwYWZqejZ3NXNGYlNWODZjNUFUQ25XeklmQUpSUVNCN0ZVQ1V1c0RjZEhOOW5QRlYwcG5WaUhXTl9UN3dUajdKWi1wSVhjbFdJTmdadm1tNHpTdWdFQmRNSEVMU1BGNWtNMHRkOFVpYmZ5Z1BwZzdLQ2hQa2NWeTFUS1pwSHdCQjd1VTE2UTFKMFgzY2Z5VG5PYlFuTE5JM05YRFZEY1AwY0d5NlljRm02cGJnNTd0N1NYVjBTMmJRSGtBcm9ldWNRRjZoWkxqZ2dSaTQ2YTJVSTN5cXdIVERIamxUcW4wbGNfQkNpa25yUjQ0ei1CMWFVMUd5bmxhZGFXQll0V1k4bDhzS2ZTLWg2OWNVWV92bWNVcVV1azVGa3lZNnZtanFBYmx4QkN3RkxHM3lybGpWdlQ0cU83V00wRHFGNG9nYVJWNkVSdTVfNllwWkhESkhMMWpzOXI2TFNNZEVnUDNfMXZrNVdYTFZ5dWNqdXNjNVdoRHVFc1Nwc2dkd3lqcXRFc050YUZuc0Z2bXc?oc=5",
+      "source": "روداو",
+      "published": "2026-12-26T07:17:51+00:00",
+      "timestamp": 1798269471,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "العالم",
+      "importance_score": 77.66,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "كيف يتأثر الدماغ عند الحمل؟ - BBC",
@@ -732,7 +727,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.48,
+      "importance_score": 77.51,
       "importance_reasons": []
     },
     {
@@ -745,7 +740,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.28,
+      "importance_score": 77.31,
       "importance_reasons": []
     },
     {
@@ -758,7 +753,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 78.02,
+      "importance_score": 77.05,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -773,7 +768,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.67,
+      "importance_score": 76.7,
       "importance_reasons": []
     },
     {
@@ -786,8 +781,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.64,
+      "importance_score": 76.67,
       "importance_reasons": []
+    },
+    {
+      "title": "مقتل 18 حوثياً حاولوا التسلل إلى السعودية - Rudaw",
+      "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxPQzZmc0FQUUhqSDFKX2txdzZKTFVBUTFTM2FSbmdiZGN0eGk3Ym5BOFdScFlmY2ExR2NON3lyZ3cxWFJ1S2JFVjd3aXVGdUFhZkJoNVRwMFUtQzlOaWE5dXpERXpONFdITVlvNE1vc2NVV1FBd3VReUxxeGFPSFF6NnVLano5aGRQWHBDOWVSSEotQXV4WGhuYjFMZzA5M3Z2UDJmeHpKNzlRbHEwUGZ2WnFQcTZwOXd4WXQxWlZ4VlBpNmlmQmxmOTJDeVZyZ1JlRDgtU1dQdGlHaFdNUW5idVk3c1h4MXJwR080bkl6c0RvRjR1LUJ5NlNybGU1QW15UHk2ZHRwOUNaYXVOSlRtUTJ0ZThCOF9pbnkxYnl6V2NyM3g4QmFKSzdnZXAwbjZHbzVOVzRxcEhPZEk3dEVFUEFPcFRFZjNyNzcwN01WdXJCRGdzdUhHMGtfVml6WWJfMzlhQW9hR0c1cXcyZmtEWWNUbUFVQQ?oc=5",
+      "source": "روداو",
+      "published": "2026-12-26T06:43:02+00:00",
+      "timestamp": 1798267382,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "العالم",
+      "importance_score": 76.5,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "قيمته تضاعفت 3 مرات.. المغربي بلحيان يخطف الأنظار في أوروبا - سكاي نيوز عربية",
@@ -799,7 +809,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.84,
+      "importance_score": 75.87,
       "importance_reasons": []
     },
     {
@@ -812,8 +822,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.57,
+      "importance_score": 75.6,
       "importance_reasons": []
+    },
+    {
+      "title": "زيارة وفد حزب الشعوب الديمقراطية مقر حركة التغيير - Rudaw",
+      "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxNd3p3bGxtM2EwSE9LaDV3NTA5LU5TZWJNMk5qMlFqWHAtUzVIbUlvWlJfNVA4eWRHdk14S2hMWkxoWUVKYTgySWVsYXg5ajJFeWNmMWotWUlDbm5ZWHI2emREcFZPeklqQnAtcFlpZ2ZfMXhqMVhyZ3prU0tYWjV3RW51dWpzZVdiYVlLVkJVV1pHalY2d1VpajRkYUw1cDBxY0cyQi1YM2RJRGVqa3JmTEZneWNlTUE0TUFZYmxLdzIyS0pRcmQ1Q3FENVkweEQ1YU5nTUpmeGt2OVJQRlVXd3F5czFFdDBoQUpGZUVocWpJZ2FjVUZ4WGp1NlB2SmFwelg3WFJ2RDg4UmJSU1BQWWk0U0xqQVI0d2tFaXprSmlDalJHSktLQlJ5emhmZGk4X2dtQlhJLWR6cVdPUXMtTFBZUWIyYXFYNGM5M3R2cHVVVTRzZVA2QkgzWG9PenVKbHRfYmh6ZGhKSjd6YmNKTkNKdUVlWUI2V2ZCTEx3ZjhjQlRnczhNM0hXTGlBSlFMaVl5bGVWYW1NUTdrQ3B6Qk4zY09YYTRQOG15YWtZVGhsQnVxamR5MlIxVi0?oc=5",
+      "source": "روداو",
+      "published": "2026-12-26T06:09:20+00:00",
+      "timestamp": 1798265360,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "السياسة",
+      "importance_score": 75.38,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "خمسة مخاطر قد تهز الاقتصاد العالمي في 2027 - مقال في الغارديان - BBC",
@@ -825,7 +850,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.3,
+      "importance_score": 74.33,
       "importance_reasons": []
     },
     {
@@ -838,7 +863,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 74.97,
+      "importance_score": 74.0,
       "importance_reasons": []
     },
     {
@@ -851,7 +876,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 74.67,
+      "importance_score": 73.7,
       "importance_reasons": []
     },
     {
@@ -864,20 +889,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 74.33,
-      "importance_reasons": []
-    },
-    {
-      "title": "لاعب دولي مصري لزملائه: تواضعوا.. عمال النظافة أهم منكم - العربية",
-      "url": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxNR2ZzckFlNldCU3I5ZnE5N3ZjU3dHTGJJbFZQMlFEZkF5ZmE5R0E4SWpYU1Z0LXVxZWxSY3NzcVotSnZtNEI2bDhPR2VLTkVsTjVudnZ5LW52bE1jcS1idmZxa29jQWZzNUZqYTBVcHlZc09ud2g4RjhUeWtsZXlYMFVFZXkySkNkbnBMT3NXSkJGVUxxcUhra0l3M2ZEaUpKMXZGbUZ2VFBUZGF5RVhTR1BZSk9xaWo2RmRaRTZBd2xTWDJXSjlGeFQtSEkwbGFpQVBfX3Y2cEJvRnBkeHNxZXE3TGxxQ042NzVISGVJY2RJN3g0UkR3ZXV6RnhiQjJLcnlLbUx1S0FPZ252YXliVzBkcVpUdUdlUnFhUGZnc1NhZnQzanE2alY4aHlUSlBTcENnajNhM3Q0OV9zUC0wUFRlb3E0YVVSeF9rLUp5UVR0Z0M5Zkk5VkZMWjBMbWdsTWtRZ1p2UjVJbTV1Q1FVeUVhUURNcy1JVHQta2cxWWcwVUxXa3VvS3FoMG1Bc2t6Z0NTcVN0eHRyWWtFZ3hwclpWVTNxeFFkUGNYZ0JidGUwdDVTTVk5c3hQUWk1VERLYXV0a3JoU3RHVThROTVlaGtDVGLSAdoDQVVfeXFMTVBNREgwcXJzWFJEdEF0eGxUbWh1R3F1UDZoRFA4SDBRbHhTVWhmbEJPU0lpcUVvUENBbzR5ZEJfeXpPblpETjBfeGtYdWlWQ1VXNk5PUzB6aEdaNW4wT3dxS3gxR2RjellZTTRvRjhpbzZEemdTdzdNUEVaNlJoMnM4WXNnNmtYbHVySVFHRmZiLXBVT3VBVzJBOG5PSHNJUU1NQ0VQdk5teUkxcFFkcWZ3dE9odHZGdXR3WW5HSllweTFMTm0xVTZNQXpuTDJFM0YxQkJPZnJNZGdkU0hhb0E5SUtZUld5ZnUxM29PTzdCRmF0MXp1akJiT21hZU9VU2JRaWs2YzVxUEpVZFRJS1Vsdl9hTmVQV3k1UW5GRC1EenFtTkM0QmRfUHlRTFBkMGZKbk1TdHQ5OWFDckdKaXU0MVhEWE5ucVpNc05YaTUzM3RXNEpIZWlEWTd6U1R4N21MYk05TldjMkprVEVEWmpjOEhrZGFSNGppWXdHcm5vUWNIYXVNYW0tNlY2NXZrTWQ4dnZsUS1WT2w2M21lYzJjVUU0T1NEdlc3NjI4UHRNR2RzQWNCZXlfOGtRQ1FEZ2NjLWdzcmtNMUFaakRwS3F0YzlxTy1qbHN3?oc=5",
-      "source": "العربية",
-      "published": "2026-12-26T09:05:00+00:00",
-      "timestamp": 1798275900,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 74.2,
+      "importance_score": 73.36,
       "importance_reasons": []
     },
     {
@@ -890,7 +902,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.9,
+      "importance_score": 72.93,
       "importance_reasons": []
     },
     {
@@ -903,7 +915,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.8,
+      "importance_score": 72.83,
       "importance_reasons": []
     },
     {
@@ -916,7 +928,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.1,
+      "importance_score": 72.13,
       "importance_reasons": []
     },
     {
@@ -929,7 +941,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 72.35,
+      "importance_score": 71.38,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -944,7 +956,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.3,
+      "importance_score": 71.33,
       "importance_reasons": []
     },
     {
@@ -957,7 +969,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.51,
+      "importance_score": 70.54,
       "importance_reasons": []
     },
     {
@@ -970,7 +982,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.18,
+      "importance_score": 70.21,
       "importance_reasons": []
     },
     {
@@ -983,7 +995,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.59,
+      "importance_score": 69.62,
       "importance_reasons": []
     },
     {
@@ -996,7 +1008,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.43,
+      "importance_score": 69.46,
       "importance_reasons": []
     },
     {
@@ -1009,7 +1021,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.03,
+      "importance_score": 69.06,
       "importance_reasons": []
     },
     {
@@ -1022,7 +1034,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.7,
+      "importance_score": 68.73,
       "importance_reasons": []
     },
     {
@@ -1035,7 +1047,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.44,
+      "importance_score": 68.47,
       "importance_reasons": []
     },
     {
@@ -1048,7 +1060,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 69.32,
+      "importance_score": 68.35,
       "importance_reasons": []
     },
     {
@@ -1061,36 +1073,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.91,
+      "importance_score": 67.94,
       "importance_reasons": []
     },
     {
-      "title": "رسالة عيد الميلاد.. الملك تشارلز يحذر من خطر يهدد إنسانيتنا - سكاي نيوز عربية",
-      "url": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxQZzMtdjhlLUFKUjlXTm5DY2dkVTlGcVFTdzlETnVkdFJ4UThlTWlLRWh4OEx4UGtLdW1RQzg4bEo0TWZJVktaWFdONmtlMDBkVC1yV0ZwbzBDYk9CSG5oeEFJUjFVMFdUZ1A2aU5teW02Q0JVSnJJS05LN1ZMV2hvelVWNzZFeFdkV0lqUFJNUnRkbVlVYWFIZHJjaHRfNjhDc0FRTm41eW1tQUUwa3pjYW0xZ01iMmhSVkR4Z2pKc2w3QUl0RXliVkt4cUVvV3Y0dnkzbWJlMVlFeTJwMlBTd3NmQ2c5eHFnQWY4Y1o3Q05wZnVVaTZWRHZaaXU3aEtNUTdpT0c3QjQ1akkzdmItSDM3RkkyWklNZnpHbHVrYy1pQ3hLeXRQd1gzaDVuOW5scndudHRaNzgyME1hSzlBdWU1TERadkJnNC1BRHc4Nm9kOWE3MUtINmZBTGYteVlkbWtmem44cHdnTXFMTldpWk92bjlWNzdzTm5zYkhGUm9WV0g0TkY1VVMzeEY4c1I0VFhydWsxcmJDOWx6QmVVa0lEVUlacHZuMmNrTkowSHdiRHY4azZmaHBqbkd6Uy1WaTEyUTVlREVSQXpPWW1aLXJ30gHXA0FVX3lxTE8yWVQ0MlJ0RzVURDVGTnMyUnFVanZya0VLRVNCVmJtc0xSaHZJejFydElYVlV2NEU3N0NIRXR2THJETTVNcmtpOFd3MVdkeFNJVzlZY19ZOFJ5UmJIMG9KMThQREU4NGZNMFl2czFvT2ZrQlloSjFGZEpRMzlOaXE5VnhqdGxnX3VxeFdiS1I1d3pLN2dCZkU2NDcyY2d6eWc3QkdNUTY4YTEwalV5N1N5ZU5KTERfblV0SXFWc1FsZzRXVE9MZ2dnY2VMdlAyZk5XeEVnc2U4WlpvSkVBZFp4YUd4RWRvTnZXVElJUDVsQUtDUjVseGxJLWtnTmRIbGpvdUQxVXgydW1DeWdrZ01BNkROMm13RVVYMU9Uc3h2TXFJRkVPZGE0QzZtVms0cklqYlAyR2ZvNXBKekFJTGlIV1piNHRZS1owTzFEXzVpNVY2b3huazlQNEpYMWlfdXMzb1ljRWFGVHFsd2JhZElkTE94ZU5DdkJyaU5VTF9ZYnRRbjBuWGlVNGs1RF92VlZXWDQ0TDNKS1VDVnNDN0R5WkV3NU9GODFJd0U1N1U1c0NJMU1ZMGxkc1dsT1dzdkRidWtRdkYwekVIX0h1bW96TFhSQ2xiVQ?oc=5",
-      "source": "سكاي نيوز عربية",
-      "published": "2026-12-26T05:59:02+00:00",
-      "timestamp": 1798264742,
+      "title": "الخرطوم تعتبر \"العدوان الإثيوبي\" إعلان حرب وأديس أبابا ترفض الاتهامات - الجزيرة نت",
+      "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPS0dKRmdReGFDdlBGNTYya003clpWa3I4endnYktDRWNZUjIzT0MwWThMYVRlS0V2RWQzSXF5MVJqcDBEQlpBWHRIZk4xc2xxS01XSkFqU0NkRXRWVDR0WF9kX0xuOW5tcTBUMElFWG9NVkowcjdkQVNEaG5BdDVVc3piMVFOaENEb3ZnU0d3dndJb0pjaUpKak9HQTBmdFo1ZE9VQUVXNWxSaHE1STNDVkU2aGItbDgyWHItWW5QV0N5dVBybDhEZGhZbXpGUFVWalFLaVdEMkdnY0hJZVUtS24teS0zc3k5WE00SDM4MDJLSFEwT3EtWlBZQml4R2hIaXBleXdDaW1LbnhCczd4bWJoSF9zQmJiS3E5VlR0djJ6c3VmSFJ4bnlPem03OF9mb29uWjR6cWN3SVVuV01fVWt1Q01SVlItVHZZMmY4aXRxMThJ?oc=5",
+      "source": "الجزيرة",
+      "published": "2026-12-26T06:25:46+00:00",
+      "timestamp": 1798266346,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.0,
-      "importance_reasons": []
-    },
-    {
-      "title": "حصاد 2026.. 10 أحداث من حرب إيران إلى سباق القمر - سكاي نيوز عربية",
-      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxOODUwb1lIMDN4VnZFUmR6cHZ3em5mRzF4eWhfaW1kbVR6ck5MQXBRaVViUmNnam01aHpaZFhZM2NUNlY5SVA0UDBQcl9vVGYxaEpZcXhBbmF2UFJQVU1qTFBYMlhkNU55OU0tdHVmVl92bHdWbXU1cHZJcFFLbmFYNXNFYVZBSFFkTF8xZnI0Uk9NUEs4dV9pMHk1VnB1a1V5RzFZSGVQOWd6SnRXd1lneGhrU3JIbjViTndINEI0eC13QXJHSzg4cm45V2tuVUdaSjBJbFBUM1pkS0oxWVFXel9ncl9EYmNsOU5zWkFFYThBc3NBX2RGaE1NT0U2NU5pRWtTTTVJUlF1Y1VyMkJOcWFOX3BaVllvZEJwM1RNUHNnSE55eUR1UzBMVVlsV2xRNUJxRDl6WVRtWlByTlHSAcMCQVVfeXFMTUZLM1hraXZXWkhGNlNKY1FFSUtCclg1QTJBd2dUTHpvVlRCNlBET0FEdG5XaTFmdXYtZXNfeTByUFl3WWx6MGs1OUdkckRhWFNfR0ZtT19tZW1paFRfd2VGSzRJMkE4cWFySE1LbmxuRGhCd2ZIQWNtVmFKV3BaSTV3NFVzdDFoMm1FSmRPcW9QSlRUejlpbFZmT1VjNk1BREhkUi1xUkFHSnpGZzZxS2N4SlNiMDFEYXNydGNKeFFkTlBkU1J6U1Bac3BoN2pQcktFdS1IcXYxdTRlRXlYMzItSW95Z2xzbjNEWDBfbWF6T0pYUmJuU2FjUXk2MENnYWhoeDVqckd4Qk1vREdVRUhrNUpKME5zOWpFNmJPZXVQQzByY1VkX0tyRVBjcjNNRnU4bElmUHRxVFp0anRoX0lmQ2c?oc=5",
-      "source": "سكاي نيوز عربية",
-      "published": "2026-12-26T05:35:43+00:00",
-      "timestamp": 1798263343,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 67.22,
+      "importance_score": 67.92,
       "importance_reasons": []
     }
   ],
-  "urgent_count": 2,
+  "urgent_count": 1,
   "note": "الأخبار من موجز Google News المقيّد بمواقع الناشرين المذكورين؛ تُميّز العاجلة فقط عند وجود علامة عاجل أو Breaking في العنوان. تحقق من المصدر الأصلي."
 }
