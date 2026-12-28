@@ -18,6 +18,7 @@ required = [
     'id="comments"', 'id="reload"', 'id="logout"',
     'async function loadOverview()', 'async function loadPages()', 'async function loadComments()',
     'supabase.auth.signInWithOtp', 'supabase.auth.onAuthStateChange',
+    "String(error.message||error.code||'خطأ غير معروف')",
     'session?.user?.email?.toLowerCase()===ADMIN_EMAIL',
     "sports.last_error?'تنبيه المصدر:",
     "fetch('./sitemap.xml?t='+Date.now(),{cache:'no-store'})",
