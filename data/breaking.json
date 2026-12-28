@@ -1,10 +1,25 @@
 {
-  "updated_at": "2026-12-28T18:40:39.522629+00:00",
+  "updated_at": "2026-12-28T19:31:53.149763+00:00",
   "interval_minutes": 10,
   "sources_count": 14,
   "unique_sources_count": 12,
   "ranking_method": "recency plus explicit urgent label, Iraq relevance, and economy topic; source-diversified",
   "items": [
+    {
+      "title": "وزير التعليم: ماضون في تذليل الصعاب وتقديم الدعم اللازم لكليات الزراعة » وكالة الانباء العراقية (واع) | اخبار العراق - وكالة الانباء العراقية (واع)",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1RYlJqNTVQVkYxaEJlanZBN1ZIbUdDM3ZBYnQ4RHpXYTNZOV80LWxjdC02amMwMXpGdHoxZ1dvRXlWNHJkVzJEWFpXbG4?oc=5",
+      "source": "وكالة الأنباء العراقية",
+      "published": "2026-12-28T17:05:57+00:00",
+      "timestamp": 1798477557,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "السياسة",
+      "importance_score": 103.14,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
+    },
     {
       "title": "العبودي ينفي صدور توجيه من رئيس الوزراء برفع صور الشهداء » وكالة الانباء العراقية (واع) | اخبار العراق - وكالة الانباء العراقية (واع)",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TN2tBTG9Md0tIdW1GZ3ppank5LXB4ZGl3TnplNXJXRDVjOHhGYWZlMDFnUUh5QVFpVUd5Um1DZjZ0cm41clFpOEp6SDhUZGpGcnc?oc=5",
@@ -15,9 +30,24 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 103.78,
+      "importance_score": 102.07,
       "importance_reasons": [
         "مرتبط بالعراق"
+      ]
+    },
+    {
+      "title": "أسعار النفط تتراجع متجاهلة ضربة أمريكية على كوبا | رويترز - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5bVY3bENHOEg5SjByeVpFU2sycG5ISG9ZNWpGQXFhdXk4YWppMm0tV0F4QjN4ZGVEWk9BZnJINzFSN3Z4eGsyYlNHaWZQZ0dyVnA5WkVkdVl2S3NTUUdDOVBKZ0NfMHJkaS0xdUxRMXpOZEVPOEdNdVB1ZS05UVU?oc=5",
+      "source": "رويترز",
+      "published": "2026-12-28T17:48:54+00:00",
+      "timestamp": 1798480134,
+      "urgent": false,
+      "category": "الاقتصاد",
+      "region": "world",
+      "topic": "الاقتصاد",
+      "importance_score": 99.57,
+      "importance_reasons": [
+        "اقتصاد"
       ]
     },
     {
@@ -30,20 +60,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.12,
-      "importance_reasons": []
-    },
-    {
-      "title": "عقب الهجوم الأميركي.. هافانا تستنفر مجلس الأمن والجمعية العامة - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMi-ANBVV95cUxPUHpOeHNWSXFNbTBfdC1TVDRGM1ZtcW94OEN5ZWx6RTFlQ0JHbTJCdm8zcGpWTkZIeDNVenRsTnBLWmJ3cDUzWUVUSjZxUkp4Z2MxYzJ5UmN2MWdjaTh0eVdjQVdFb0pyVGJvdnE5LTAxbXRtRXBiaS1GdlN4VjJMdDBONWJSdDJHU0o2UGFaajVSbTNfeWVaXy11NXFVZVRBODFNNkFES082R3ZTYTJMMXNSazQwbzIzTXJjTXh4eFRQWVNVMElmY0lNaEljbVk5RmdNcWpfX3VqeDNwdnc3c0QtTVM4SG0zYWtseHZPb3c2ZmQtNXpsV1dOMHo3bS1QTUhOM0E3d1ljNFRrekdOQm15dG5YMXVvZGExb0ZZbXZtMHJRQndpSmJpSThQRHNCOUxWV0h3OHEwdldjR3pqY05LTTlnLURfWklwM0VJamhfRUVZNFFKV1AtNUJ1cHZCY1hNX2NpRTQ3dmNrSy0zNUhuMFprc2F5MXVrdkFSTHpna1pMX3AyQjgyaHBWOWJDMXZIaFBXXzNSSDBSbFRjTEZfbnlGYXNZelZ4djRVQ1NIYUpLc1RfbHpmcUhCNEF2cmZXTlB3Z24yVHdoQmthazJjMHFXRWVMS0xNS1lUb19TRGp4YU11MjZ1T2I0MTNTWVhZLXhNWjg?oc=5",
-      "source": "دويتشه فيله عربية",
-      "published": "2026-12-28T16:52:30+00:00",
-      "timestamp": 1798476750,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 96.39,
+      "importance_score": 95.42,
       "importance_reasons": []
     },
     {
@@ -56,7 +73,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 96.11,
+      "importance_score": 94.41,
       "importance_reasons": []
     },
     {
@@ -69,7 +86,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 96.08,
+      "importance_score": 94.37,
       "importance_reasons": []
     },
     {
@@ -82,7 +99,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.99,
+      "importance_score": 94.28,
       "importance_reasons": []
     },
     {
@@ -95,7 +112,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.75,
+      "importance_score": 94.04,
       "importance_reasons": []
     },
     {
@@ -108,7 +125,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 94.92,
+      "importance_score": 93.21,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -123,7 +140,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.88,
+      "importance_score": 93.18,
       "importance_reasons": []
     },
     {
@@ -136,7 +153,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.81,
+      "importance_score": 93.1,
       "importance_reasons": []
     },
     {
@@ -149,7 +166,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.22,
+      "importance_score": 92.52,
       "importance_reasons": []
     },
     {
@@ -162,7 +179,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.83,
+      "importance_score": 92.12,
       "importance_reasons": []
     },
     {
@@ -175,7 +192,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.64,
+      "importance_score": 91.93,
       "importance_reasons": []
     },
     {
@@ -188,10 +205,23 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 93.56,
+      "importance_score": 91.85,
       "importance_reasons": [
         "اقتصاد"
       ]
+    },
+    {
+      "title": "ترامب يعلن نجاح الضربات على كوبا ويتهم نظامها بالتجسس على الولايات المتحدة - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9MQzBJRmZVMVFmUzJtaFpCbEF6TTZYM0hHVVdSVUg3d0JpYmNKbERjYjJqdWNtR0dTSUdkTzRsa2xSaXVkVXZCSjd0OWIwdmhYWHJWSE5US2RDSWtVQlHSAWNBVV95cUxQUXhrYjVpZ0xqS09XMlFfYll5aE02NjZiczBmNGRPOEl6QmxaSlp3dUV2OTRCSVdTdU45d3ZDR2xBSjQ0R05xYkZpakdNajFLVGVJWjNaS0FYNVJybXBZZkN6UTg?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2026-12-28T15:22:22+00:00",
+      "timestamp": 1798471342,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 91.68,
+      "importance_reasons": []
     },
     {
       "title": "الأسهم الأميركية تتراجع مع تصاعد التوترات والقيود على الرقائق - العربي الجديد",
@@ -203,7 +233,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.18,
+      "importance_score": 91.47,
       "importance_reasons": []
     },
     {
@@ -216,7 +246,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 93.03,
+      "importance_score": 91.32,
       "importance_reasons": []
     },
     {
@@ -229,7 +259,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.02,
+      "importance_score": 91.31,
       "importance_reasons": []
     },
     {
@@ -242,7 +272,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.5,
+      "importance_score": 89.79,
       "importance_reasons": []
     },
     {
@@ -255,7 +285,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.43,
+      "importance_score": 89.72,
+      "importance_reasons": []
+    },
+    {
+      "title": "\"انتظرنا التغيير 60 عامًا\".. كوبيون في ميامي يحتفلون بالضربة الأمريكية على كوبا - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRFIwbGZNZW8wMVJuYXRJOGRuR2NLOU5JOUdoWEd6TkZITGhreFZQNHN3ell3a0RkQ2RZblJOVTgzM0JKYklYT0xzN1FsQ1VmTWdIeEZ2cWJONWhHQXRCQzg1cU1zS2U3OTRSbWNNejRWcEY3MTVXLWx0RnNQM2F3Y3hPRlhreGR2VDVnSDd1aXQ4YjFQRXplY0Y3U3A3VTV6c1QyTi0taFJZdi1qZWEyeS1KY1pCd2NOTmhVdQ?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-28T13:53:04+00:00",
+      "timestamp": 1798465984,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 88.71,
       "importance_reasons": []
     },
     {
@@ -268,7 +311,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.4,
+      "importance_score": 88.69,
       "importance_reasons": []
     },
     {
@@ -281,7 +324,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.85,
+      "importance_score": 88.14,
       "importance_reasons": []
     },
     {
@@ -294,23 +337,8 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.6,
+      "importance_score": 87.89,
       "importance_reasons": []
-    },
-    {
-      "title": "الأسواق تتجاهل قصف كوبا... ما الفارق عن حرب إيران؟ - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMihANBVV95cUxQZ282X3lkYndVcWlwSFE3UWlta2g3UFkzZEUzSkZwbWMwYS1pZnl3VnhQLWcwX3lLYXBzenU2M1dxQVpfTmpHc0JXSGI5X3FLTVEtMnRpRkdKc1BDR2JVUXF2anVlQ25TTDBkTlc1SEtaYU1aREhqM3hHT3gwdElXVUNqVTdOOW90TG93UnJIZngzdnB3YnJjRGpFa21odE1nS3BhNkQ4aFlRazFRSnphcHBOeV96REtaNjlEanVWRDVZc0tXRXVTMVdiWV8xRjRnaWNPbVdReTFaSExLaTktdjkzSWJhNm9QYlJCWEZ4cEk2TF9tOWJPaE1SOW80WDhkUUZNRjNFb0N0RG1KOFY4SXNCazNKLTlMMFFUY1N0QUlEdWd5d0hydG5rZUtTeU9TT0l5dEhXZFEzUVRBUjhUMW9vYk8yVkhJUHFoaVlySGFoeWxUd2dhVTNpN2ZFbXJKbzg2bGMwZ0l3b1NuQmVIZ0RVT3U3Q2phbnhPd1dTd2ExX1cz0gGKA0FVX3lxTE4tZ0JubFRLWXJyTnJxT0YtZHJRZDZLZ29jdDZxWkY0OG5OSjNHTDJNdkJOZEFJZ0tpV3BlYlNXb1ctTWZxVDRTa05FRWZDZzNtSEF0cnNpZWh5b0VyT3JVb0FpeHBTaDFqN1MzYXd4T2ltU0V3cGlPRTFLQ0N6X3d5NHpJZV9SZng1NVVRY0IyWE8xMHZpczVyNWhEY1g2N0VLM3dBcmRmdUhiek8wN2RLNXc1ay1CVFZYbEFvNVh1NEtLanVQdkRNMGE1WjhfX1JnYXBRa01sZk16amhYZWdHV181MEZheVVtWDQ1a0drYTljVkgzS21qbFFCM1RfU3BxMFNrV1FzZkdyaFdWYndDdGZyYUVUWWZidWdOYl95UmpTUGpLdkpZWnJ0Sm83ODBtZDc3SzI4LW5Rc2tNN3pRWHQzSVR4TzFCZ3hOS3Y1Z2ZJSldOZFVhUkU1QVI5dV9GbnhXMWtKWEdJanlFM2NZeFdvLWdUR1lkeEJ1R3prbUhqLWMxRUdLMmc?oc=5",
-      "source": "العربي الجديد",
-      "published": "2026-12-28T11:50:31+00:00",
-      "timestamp": 1798458631,
-      "urgent": false,
-      "category": "الاقتصاد",
-      "region": "world",
-      "topic": "الاقتصاد",
-      "importance_score": 89.33,
-      "importance_reasons": [
-        "اقتصاد"
-      ]
     },
     {
       "title": "انهيارات أرضية: لماذا تنخسف الأرض في تركيا؟ - DW.com",
@@ -322,7 +350,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.18,
+      "importance_score": 87.47,
       "importance_reasons": []
     },
     {
@@ -335,7 +363,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.08,
+      "importance_score": 87.37,
+      "importance_reasons": []
+    },
+    {
+      "title": "زهران ممداني ينجح في الحد من كلفة المعيشة خلال عام من رئاسته لبلدية نيويورك - France 24",
+      "url": "https://news.google.com/rss/articles/CBMipARBVV95cUxNNlV6UGRHekRHZE85bUx1SnBCbkE5NW5IT0hyZUUzTm1mNm1uY3R1R3c3dlFDaXRaMC0xMkd4MkNXVkZtalZiT1VxNnpCQ2JKNVJWR1dkclJvQmRTd3Y0cXJjamVYMnF2dTBHMzlKRzZvc3NGaXNILXlQeGY0WEJGNkEzX0d0Wk5ZT3pFaDhmTDFGOXdHYVVOcldHQkh3cE94SF9qellBbGFRUF84OUVWN1lMZ2dGSEpwZTV1aGFFT1lramwweWZycHdSbWJHUTdtMUdTeG1oWEhLelljVmRfc05Tdzhva0tSYlRLa01aX2VBT1JzcWpxdXIxbmE1aWNwSnExQTFYZHd6bXpKZlNoelBnZGF6Z1UyY3RPNExhVnVnamhvOUxzcFhWQkljOUNzSHYtSEI0TG1Id2tMbGZqQk9pM01ZOUhOSWFCNjctOWk0Q1ZfTS1WV3dLZkFINWtkbm1qZ1RlX2NxclNDdzRtYXpyb1B1U3NTUnlzLXltcUhxSmN4em1ObkpBS0M2VXhiM05EZzdQYmhSYVdtcVpjZGFvWTlNMGhFYXBBaHZOdmFvT2YyS3Q0WmtxcmttV2ZVelYxcDc0cWRGbmpESm1KMGs1UmlSSUF2ejJvTkRfWlRXUEM4MXlsRFVxSU5LbFVpSmswRVg5Rlp4STVuZGxLQ1o2Qzl2RUNhQ1VveVB0LWluY01pV1daXzRJa0ttVElVa3kydA?oc=5",
+      "source": "فرانس 24 عربي",
+      "published": "2026-12-28T13:10:23+00:00",
+      "timestamp": 1798463423,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 87.28,
       "importance_reasons": []
     },
     {
@@ -348,7 +389,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.45,
+      "importance_score": 86.74,
       "importance_reasons": []
     },
     {
@@ -361,7 +402,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.12,
+      "importance_score": 86.41,
       "importance_reasons": []
     },
     {
@@ -374,7 +415,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 88.04,
+      "importance_score": 86.33,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -389,7 +430,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.01,
+      "importance_score": 86.3,
       "importance_reasons": []
     },
     {
@@ -402,7 +443,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.34,
+      "importance_score": 85.64,
       "importance_reasons": []
     },
     {
@@ -415,7 +456,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العلوم",
-      "importance_score": 87.08,
+      "importance_score": 85.37,
       "importance_reasons": []
     },
     {
@@ -428,7 +469,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.01,
+      "importance_score": 85.3,
       "importance_reasons": []
     },
     {
@@ -441,7 +482,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 86.89,
+      "importance_score": 85.18,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -456,7 +497,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.08,
+      "importance_score": 84.37,
       "importance_reasons": []
     },
     {
@@ -469,7 +510,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.07,
+      "importance_score": 84.36,
       "importance_reasons": []
     },
     {
@@ -482,7 +523,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.7,
+      "importance_score": 83.99,
       "importance_reasons": []
     },
     {
@@ -495,7 +536,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 85.53,
+      "importance_score": 83.83,
       "importance_reasons": []
     },
     {
@@ -508,7 +549,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.52,
+      "importance_score": 83.81,
       "importance_reasons": []
     },
     {
@@ -521,7 +562,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.38,
+      "importance_score": 83.67,
       "importance_reasons": []
     },
     {
@@ -534,7 +575,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.28,
+      "importance_score": 83.57,
       "importance_reasons": []
     },
     {
@@ -547,7 +588,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.15,
+      "importance_score": 83.44,
       "importance_reasons": []
     },
     {
@@ -560,7 +601,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 85.04,
+      "importance_score": 83.34,
       "importance_reasons": []
     },
     {
@@ -573,7 +614,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.97,
+      "importance_score": 83.27,
       "importance_reasons": []
     },
     {
@@ -586,7 +627,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.89,
+      "importance_score": 83.18,
       "importance_reasons": []
     },
     {
@@ -599,7 +640,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.22,
+      "importance_score": 82.51,
       "importance_reasons": []
     },
     {
@@ -612,7 +653,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.01,
+      "importance_score": 82.3,
       "importance_reasons": []
     },
     {
@@ -625,7 +666,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.75,
+      "importance_score": 82.04,
       "importance_reasons": []
     },
     {
@@ -638,20 +679,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.47,
-      "importance_reasons": []
-    },
-    {
-      "title": "كيف علّقت الصين وروسيا وإيران على الضربة الأمريكية ضد كوبا؟ - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSWZQZExOdTROSHkyZV9pZ1ZfcjFhNlB1MlVmUFlVdF9TTkdhMHRNYjBYVEhNaDBVQk8yTHZZem56dDltdVE4Z1dhVG1HRXlZU3ZRRERMZ2RFamFWX25QXzFBRWozZGxMdzhCODVQY0xNWXljejYxLWhXNjVuNFgxci1JTTlPRGctZzBYTThnMmtIYW5VRDNR?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2026-12-28T10:16:59+00:00",
-      "timestamp": 1798453019,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 83.21,
+      "importance_score": 81.77,
       "importance_reasons": []
     },
     {
@@ -664,7 +692,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.51,
+      "importance_score": 80.8,
       "importance_reasons": []
     },
     {
@@ -677,7 +705,7 @@
       "category": "الاقتصاد",
       "region": "iraq",
       "topic": "الاقتصاد",
-      "importance_score": 82.37,
+      "importance_score": 80.66,
       "importance_reasons": [
         "مرتبط بالعراق",
         "اقتصاد"
@@ -693,7 +721,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.18,
+      "importance_score": 80.47,
       "importance_reasons": []
     },
     {
@@ -706,7 +734,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 81.98,
+      "importance_score": 80.27,
       "importance_reasons": []
     },
     {
@@ -719,7 +747,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 81.64,
+      "importance_score": 79.94,
       "importance_reasons": []
     },
     {
@@ -732,7 +760,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.34,
+      "importance_score": 79.64,
       "importance_reasons": []
     },
     {
@@ -745,7 +773,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.08,
+      "importance_score": 79.37,
       "importance_reasons": []
     },
     {
@@ -758,7 +786,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.08,
+      "importance_score": 79.37,
       "importance_reasons": []
     },
     {
@@ -771,7 +799,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.77,
+      "importance_score": 79.07,
       "importance_reasons": []
     },
     {
@@ -784,7 +812,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.73,
+      "importance_score": 79.02,
       "importance_reasons": []
     },
     {
@@ -797,7 +825,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.61,
+      "importance_score": 78.9,
       "importance_reasons": []
     },
     {
@@ -810,7 +838,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.57,
+      "importance_score": 78.86,
       "importance_reasons": []
     },
     {
@@ -823,7 +851,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.6,
+      "importance_score": 77.89,
+      "importance_reasons": []
+    },
+    {
+      "title": "عقب الهجوم الأميركي.. هافانا تستنفر مجلس الأمن والجمعية العامة - DW.com",
+      "url": "https://news.google.com/rss/articles/CBMi-ANBVV95cUxPUHpOeHNWSXFNbTBfdC1TVDRGM1ZtcW94OEN5ZWx6RTFlQ0JHbTJCdm8zcGpWTkZIeDNVenRsTnBLWmJ3cDUzWUVUSjZxUkp4Z2MxYzJ5UmN2MWdjaTh0eVdjQVdFb0pyVGJvdnE5LTAxbXRtRXBiaS1GdlN4VjJMdDBONWJSdDJHU0o2UGFaajVSbTNfeWVaXy11NXFVZVRBODFNNkFES082R3ZTYTJMMXNSazQwbzIzTXJjTXh4eFRQWVNVMElmY0lNaEljbVk5RmdNcWpfX3VqeDNwdnc3c0QtTVM4SG0zYWtseHZPb3c2ZmQtNXpsV1dOMHo3bS1QTUhOM0E3d1ljNFRrekdOQm15dG5YMXVvZGExb0ZZbXZtMHJRQndpSmJpSThQRHNCOUxWV0h3OHEwdldjR3pqY05LTTlnLURfWklwM0VJamhfRUVZNFFKV1AtNUJ1cHZCY1hNX2NpRTQ3dmNrSy0zNUhuMFprc2F5MXVrdkFSTHpna1pMX3AyQjgyaHBWOWJDMXZIaFBXXzNSSDBSbFRjTEZfbnlGYXNZelZ4djRVQ1NIYUpLc1RfbHpmcUhCNEF2cmZXTlB3Z24yVHdoQmthazJjMHFXRWVMS0xNS1lUb19TRGp4YU11MjZ1T2I0MTNTWVhZLXhNWjg?oc=5",
+      "source": "دويتشه فيله عربية",
+      "published": "2026-12-28T08:11:39+00:00",
+      "timestamp": 1798445499,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 77.33,
       "importance_reasons": []
     },
     {
@@ -836,7 +877,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 78.64,
+      "importance_score": 76.94,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -851,20 +892,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.61,
-      "importance_reasons": []
-    },
-    {
-      "title": "تراجع طفيف لعقود برنت وسط آمال بانفراجه دبلوماسية في الشرق الأوسط | رويترز - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5bVY3bENHOEg5SjByeVpFU2sycG5ISG9ZNWpGQXFhdXk4YWppMm0tV0F4QjN4ZGVEWk9BZnJINzFSN3Z4eGsyYlNHaWZQZ0dyVnA5WkVkdVl2S3NTUUdDOVBKZ0NfMHJkaS0xdUxRMXpOZEVPOEdNdVB1ZS05UVU?oc=5",
-      "source": "رويترز",
-      "published": "2026-12-28T07:55:33+00:00",
-      "timestamp": 1798444533,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "السياسة",
-      "importance_score": 78.5,
+      "importance_score": 76.91,
       "importance_reasons": []
     },
     {
@@ -877,7 +905,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.24,
+      "importance_score": 76.54,
       "importance_reasons": []
     },
     {
@@ -890,7 +918,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.15,
+      "importance_score": 76.44,
       "importance_reasons": []
     },
     {
@@ -903,7 +931,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.81,
+      "importance_score": 76.1,
       "importance_reasons": []
     },
     {
@@ -916,7 +944,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.58,
+      "importance_score": 75.87,
       "importance_reasons": []
     },
     {
@@ -929,7 +957,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 76.98,
+      "importance_score": 75.27,
       "importance_reasons": []
     },
     {
@@ -942,7 +970,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.07,
+      "importance_score": 74.37,
       "importance_reasons": []
     },
     {
@@ -955,7 +983,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.91,
+      "importance_score": 74.2,
       "importance_reasons": []
     },
     {
@@ -968,20 +996,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.78,
-      "importance_reasons": []
-    },
-    {
-      "title": "مرشح \"قائمة الطلاب\" الصربية يفوز بالانتخابات الرئاسية بأغلبية 84.8 في المئة - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Wek96TXJ5ZDRIUUVGWkQyaUZ3b3drUHVpdUZVVGxiVHhhZEdyUGZCTldGUlFpV3ZWbG40N0RNNHRPa0pvSHhRbjV1XzN3VkE3Y1dmSmY2bFFDUi0zV0HSAWNBVV95cUxPT0pRQzhybS1Yd1FhbmREcHZhNlRwSV8zWGRKSVFNZGlsNnFZZVpkOHhNMHo0Mlp4YzJtcERWN1N0SElfMjVqOHAxcW94dmJQeVJUN2Zfc1NpdVdaUGZJZVNKZW8?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2026-12-28T05:44:05+00:00",
-      "timestamp": 1798436645,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 74.11,
+      "importance_score": 74.08,
       "importance_reasons": []
     },
     {
@@ -994,7 +1009,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.88,
+      "importance_score": 72.17,
       "importance_reasons": []
     },
     {
@@ -1007,7 +1022,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.27,
+      "importance_score": 70.56,
       "importance_reasons": []
     },
     {
@@ -1020,7 +1035,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.91,
+      "importance_score": 70.2,
       "importance_reasons": []
     },
     {
@@ -1033,7 +1048,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.96,
+      "importance_score": 68.25,
       "importance_reasons": []
     },
     {
@@ -1046,20 +1061,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 66.31,
-      "importance_reasons": []
-    },
-    {
-      "title": "تحذيرات في الكونغرس من استهداف كوبا وهافانا تتوعد بالدفاع عن سيادتها - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQck9yTklMT3FEWkhRZVhTdUJpeVNHTmU2US1PWDAtcjJ2TXdBOVlxZGdxRGV4WV9JVXFGRllmenlQNGUybXdPSmRwSGNQLU5TbHcxZ3lQcDFhWkduTUo3QlBrY0o0UDVNdDhCdkNfSlpoV3c0SWZhcVVFODdnc0xRQTNlX1poQ1ZLbFJZOFRDSDdEOHdpbng2bzlwcGozX1dONUd5RGk0TmJZbEozakUwSVJOR2dQaEFWU2tFb183dDRYdTBPQlJzOUZfWTZqRThyZXN4Wjl6OEhCRlNicVgxRFBVTnZTZ0VuaWotMWVFZVRVV3o5SW1ZOTdlWk8yWlFna3FFLXQzLUNGLW1JXzFqUXhnTTZKUXlUaWp5MHY0QngtcUNITHc2eXc1d2dDdE1uUUo4?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-28T01:27:24+00:00",
-      "timestamp": 1798421244,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 65.56,
+      "importance_score": 64.6,
       "importance_reasons": []
     }
   ],
