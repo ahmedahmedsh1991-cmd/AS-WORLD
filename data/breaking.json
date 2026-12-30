@@ -1,28 +1,67 @@
 {
-  "updated_at": "2026-12-30T12:56:05.170802+00:00",
+  "updated_at": "2026-12-30T13:49:51.008258+00:00",
   "interval_minutes": 10,
   "sources_count": 14,
-  "unique_sources_count": 13,
+  "unique_sources_count": 12,
   "ranking_method": "recency plus explicit urgent label, Iraq relevance, and economy topic; source-diversified",
   "items": [
     {
-      "title": "النزاهة: السجن سبع سنوات لنائب محافظ صلاح الدين سابقاً لهدره قرابة ثلاثة مليارات دينار - وكالة الانباء العراقية (واع)",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE94aS15c0t0VEZQZDdPMTNTOWwxcGVBMHhOakVHeDZZUmlDYjFWNDNCY0xOZFNJUms2RkV3LXl2UUZGWjV5RF9lOTFscDM?oc=5",
-      "source": "وكالة الأنباء العراقية",
-      "published": "2026-12-30T09:23:41+00:00",
-      "timestamp": 1798622621,
+      "title": "تراجع أسعار النفط الروسي لأقل من 50 دولاراً للبرميل - العربية",
+      "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxObEJHZERvdHM3VXZzeEhKNEd3VmJwdHlPUW14eVJoZTF6NnV1eGVLVFN6Q3lYcEtJVHhBMmVmalZLQlNrenNwdldrNGdNaS1oaDZsQ1otSGE0RHZfb0ZoaVVqMDBMN09tN3lldXFDTFNtUC1WVXRLbWxhOEVuQldQdWRFREJ4Y2Z0aGlONjJTeEF2V2xtd1p1cFZaaUpSWTZPNE00cTZYZ05WTnVzQmV6bmV2c0VTbEFDcW55OXlDSmlaSnRBb25yNEo1eWI3cFFtOWNpT3pXekpNbGViVTRsazcxYS1GZHFWWV9KU0VhVUNhMC1FekZxYzdKQk5ENUNSZjBDeE1PUzRlWXhDQmZxcGhNVExKZF9hbVRlV0lXRUljSnVNMlphd2hOVll5SEgweWZLUnU2Vll6RjBRRVNkZUtZWjNLUEVmRXdCbkJObW5yT2hpTWVHZ0QzQ0loUm1Tb1l2dlF4eXhJMWVGdnZ3Rm9raXlFb0t2dkp0Zi1USVFoNklmc08yR0E5NGROZUpONjNGSktNcFVVbEt1b2R5M2VqRjVhTDRuM0R2bHVIYlQydEU?oc=5",
+      "source": "العربية",
+      "published": "2026-12-30T12:55:00+00:00",
+      "timestamp": 1798635300,
       "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "العالم",
-      "importance_score": 100.92,
+      "category": "الاقتصاد",
+      "region": "world",
+      "topic": "الاقتصاد",
+      "importance_score": 101.17,
       "importance_reasons": [
-        "مرتبط بالعراق"
+        "اقتصاد"
       ]
     },
     {
+      "title": "تنتظر هاتفاً رائداً بسعر مناسب؟ قرار \"كوالكوم\" الأخير قد يغير خططك تماماً - العربية",
+      "url": "https://news.google.com/rss/articles/CBMivgRBVV95cUxQZC00MklNWmJhNFh2bGExcXRUYmZ1eHhLMXNWaWo1czRtZlA2WmcwQVFnbjlZNGRCYnEtSW9wR0NpYk1oalQ3b3BfVml5V2o2b3J2SVVNMUtOd2dQQVp1bjlBcXBvSDkxbVc0bkFQNmtSSlZfOVJEYjZ1UFMwQUZHRlYyWGZ6enBfOE8xRlBMR1VpeWxvOHV4VkhhLWFQSFhnbEdZajI0MzRmcE5nMFBUTEtzLVd1bGpFWkRUZE5XQjZjdDdYalhiRVh0QmtwNTBjc0FlVUYwQkwwdENLYU5HWjFrMGNDMXAzaXMyMjBaSnBuUXRNT1N0cDNZcHlIMXJVdHI5QTRkUzh0aEFrYkZwOTlDZmV1cnBWWGk2cG05YWUzS1I2bXVsTjZFWFFWTmxxV0RaQmcteXpkakhNLWx5OW9yWFB1a1gyckFPZll3Ul9vcEt6ZXFEOW9yUUp4TzZGTUlaNmJPdnFMaE1jQWNub2xaRFJxSzhiTGVYY2tVTURkX3JWcDRKMDkyamVBakFrWXRCR0V2Z3MtY0JwOW53SVQwZnZ1RExYSDNFUklzaUszQlFDdVc4RGRTZGhfbDliNTZ1RDdVTy1EUnk4cl9vRWY5dzZIcC0tdUtTZEMzYUxPbGlxY2xMZ29kTk41c3VoNER2SjRrWjZrQ2RFSFFZektHT2NvVzFVMlNmalBvbUdrTWRHajNaNE56a21FakRZQ0tTRzRZTnphX0JMU0JDRWRQNzdCOWJ5RnBmRERB0gHDBEFVX3lxTE0yYXNfZTFwUXY0LVZMaWZEd2hwVmJJRWVzQmthWE9KOFl0NjZvOVBQc0tDQ3lRY2FtV09ER1lIeFloc1lSUndwMXQ0cXZqcGhzQTRtTTJFQXdKTmo1WlpFRE1nb252Y291NkJHSUVMTEFUMTZ4ejZVSjVxUVoxbkI4ZzcxanRKd1luTXBQY2NWR2FycDRIb29FMXB5czRTOFR1YVhtOFROWnVwTU9wRUdtTFd6LWc5Q2FvaHJpdVRiOXVhQmtQeEhNY0c5SWFDUVdtNjZiS2ZHU1MzWElyUlpoWFdySmpOR0tnVmh0TXdNdHpnZW5LaktrMTNGTTBsaFI0a2xtOG1iWE5XQUw0R0tSbFdqMkVTcVJjZG1ZRGM3ajMwdm54MlQ0eEdZS193eDkzUVRlVHRLem40MXVzTXcta2tOMVZWYXZRYURGaUh4SDF5MXI2ekpMVEtRLVpEOGRVS3RiYm42NW5HR3J2Qm5OcU1JT2JtX0x2UFdDTXBIU1dpbU5uT0ZNbC05TGVWSl9RRzBDaVJFNWdTemVmVDBCdlVCbGpWS3ZVd0YxM2JuMEwyZWJxYnpIYjh1cTNmbzhKOHFMc0tVQ0JtU01JS2Q1cDVNWkNjcTEtdGpMX01JV0hNMm5xVlc0ZXQzbTZiMzlnekJMVTBpd1huYTNMX0phU1pxX3BhV191Zm5BZHhzTjZTcTlGUjZVdmc3dk5Lb0I3Nm5VYk9tenR6SFRRbUl1V0NacXlCcC1tcXlrUmhZN2VYSQ?oc=5",
+      "source": "العربية",
+      "published": "2026-12-30T13:17:00+00:00",
+      "timestamp": 1798636620,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "السياسة",
+      "importance_score": 98.9,
+      "importance_reasons": []
+    },
+    {
+      "title": "مشروبات كحولية مغشوشة في مصر تكلّف الفقراء حياتهم - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMiowNBVV95cUxOZ2dpWkdZREg2NDJIWm9iLVJ1UkQwWnBad19vNnpkakpDemZZT093Q1R4bW9FNHgzMEFoQXZORXhFcTFiODRBdlA4YXVwdHhtYnl3YkRaT3RSQTRXQkxINV9IajVlUTZuUF9oU2EtbDQ3RGxZN216QjllTXRQMDFyc2MxNFVLSVFiel9FY3RIeGlmOXpHd3JkOGY4bS16Q1dFdlhIbDN6T3NTRmkxQ1Nza1VDby1GV295QjIwYUd4WFdfSElHaktDXzVTTHNBaGxQMXRHRkRadTk0SFpEN1hSektVemowbTNhMENfVEdnR0ItS3huaUdkbVRuRHVRQ2FMZlluUUYzMWUxVG1jYkltTkxXUVl2by1FYWc2UlBncEpYamFTb1pFbXZVYmI0emJZRFJRVWlwdHpEZUV1WW05ZVZkVEc2OEVfVTliTVgydUt5WXdzZ2V5RnBxeVJlMWU1UWpsWHFHYkpGUzZsNkVJME5hV2R5ZDJfRDJ0OU10LVQ0X3JBbWFLS1BkT3pRMzk4MVZ6bXhXZ1dWejVkOVNzdU4xQdIBqANBVV95cUxQYVZfbDMzR3dOVjRQMjRCdUFKQllkRGR6OHMxb3BkZXJHbm40ZnE2ckZjNDFnWWRhZ296UzZxWk5LU3BsbWhtNzRKMXgyUWNMMUZWbXNxUGtTYURyM0FSdHByR2phSTRKTlpBVUU3TFE1dUlQSS1XaFdBazdkWTJlUXNYSUcxZ29xMml2MnE2M3BKYjJQV2ZPTVFyeVpEX3B1MHF6eFYyMmZzNjc4N0YyMFFYZWM3Y1lFSzVST2NIbjV0bktKcmpoZDA2dFJ1Vk5rcndQS29TWUttYVFMZS1UZWNISHV1VklOc2gxdExmTkk4b1NYQVJ2WXBZMFNfSVZjTEg1OW9VeEc1QzVEZ3hyZlc0cDlkeUFac0o4Y0xYVmJZeENGZXBYMFQ5YnFUR2ZVSXdBVkV3dm0yZGNFdEVFTUVONEh1akxXbkd4SWlmelFXN0lPT3VpTEpYVW1FZlFzSHlwSEhrUUktbmFYYURZOEdUR1BuWGpob3VlcDFNYzFmNXd6ZHVzY0RKclY5clM2cUhvbHpjUnVDYzJPZEtLeHRrYjVFaTV2?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T12:52:25+00:00",
+      "timestamp": 1798635145,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 98.09,
+      "importance_reasons": []
+    },
+    {
+      "title": "سرقة شِفرة نموذجين من \"جيميناي\" في أول حادثة من نوعها - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxQX1RhNUhPMkxHZDZEbW94cENLc1BMYlJ1a3dDWFF0QlRySElSRjVoN3JxZzJ5a0ZMZGxBQ196UEdiajlzT09QUG9qbHNja2pRblEyaDRZNjFabTd5Wko0QnlxNlJXOTgtdGhWTFVBaURXUXNjMVUwcFNiZlBrUmhqX0t2TVF1RUVCZHJMTGhWR25tVVZ3cGljcUNKLUVNWWljTjNrMl9KTjRxN2pXUjNHVGNZWVg5dDNILXA5blhPZmNNaDBRUHdpNVdpelYyOTFaOUpGZHRIUUVTNEhWY241NW4wa1NWaW1wSjBLVE1ZME5xcFFzYkd6WEpGNUZiUVZfVlZDYU1MbnBVdkFjVkRZZmRMY2RTdUNCVDBTVHgtWDBZNWFORE9KMmxJeHhGQTVpaTNaLTFZbi1mMVhRMjJBSTN2VzkwVkg3TlJtUXgwQUZWUWlRUHFDMUl5aWxBVTFGTXZJU2djTk1LZTFGdC1lYktqdkk5SWpSMjlnd25BdEViSTYzY3JwcEFzdEswaDEzaE5PTG9aY2syQjJtQnEtSXdNd3lMMHZNUmFfNFRSRTIyOGljM0E?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T12:49:39+00:00",
+      "timestamp": 1798634979,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 97.99,
+      "importance_reasons": []
+    },
+    {
       "title": "بريطانيا وفرنسا تشكلان وحدة خاصة لمكافحة قوارب الهجرة الصغيرة - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMi_ANBVV95cUxOdldDeGhUaHl6WDJkbnhuMnVES2tJUnJ0WmNSVUg5RDFFUUhIZmFYdjJfckQ2dWtWOXJoT01YZnJUVFJRTWZPZGQ0ZXBld2xkTTkyVHFvRFlDZF94N0hOcmIycmhpTkx1a2k2bUdLTmRtLS00VlpRaVNFdy1JaDZxRUdES0FBd2ZXVGdfLUowMWJ4Yy1HcUZhdGcta3o4RHdlZGhzSUk2MFM3d3FhblRhLTRHd2lqbkFydWYyYm5QVkFmM2M2ZTVVTlIyRUE2bU14S0lsZGJOUkZLQzlvZ002aHF5NDh6eFpnWWI2NkF0RVhFeHF5aHRZc2d5M0ZNM1JHVHZVanFmX2lueUFYT0VGM3A3MFlCLUNrN05yZHlSaDRBZWFqQlRGemNwQnBBcG5UUUI4SjZDbFpkNnBLUVR2cG9NVlZST3J4WnE4eGVoQTdiQXp1eFptNVVYamJ1YUhPVERMWWRIU0N4LXZQWWc2eUlJUVFndjI0UHdNbm5TYXRUX3dDNW1ZYkNXNDlVcFpvVGkzOEVRYk9zMFlmYWZnZnJJc2FEaThBb3ExbE92X00zSXFFS0Jqdk10LWhDNE53UjY1cTVuVGRHalBfUUtQRUt3UHBtVGNvMV9TaTFha3pqMTlReXRVUjZOYlQ5dFl4THZUek9HQlJkWFNE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi_ANBVV95cUxOdldDeGhUaHl6WDJkbnhuMnVES2tJUnJ0WmNSVUg5RDFFUUhIZmFYdjJfckQ2dWtWOXJoT01YZnJUVFJRTWZPZGQ0ZXBld2xkTTkyVHFvRFlDZF94N0hOcmIycmhpTkx1a2k2bUdLTmRtLS00VlpRaVNFdy1JaDZxRUdES0FBd2ZXVGdfLUowMWJ4Yy1HcUZhdGcta3o4RHdlZGhzSUk2MFM3d3FhblRhLTRHd2lqbkFydWYyYm5QVkFmM2M2ZTVVTlIyRUE2bU14S0lsZGJOUkZLQzlvZ002aHF5NDh6eFpnWWI2NkF0RVhFeHF5aHRZc2d5M0ZNM1JHVHZVanFmX2lueUFYT0VGM3A3MFlCLUNrN05yZHlSaDRBZWFqQlRGemNwQnBBcG5UUUI4SjZDbFpkNnBLUVR2cG9NVlZST3J4WnE4eGVoQTdiQXp1eFptNVVYamJ1YUhPVERMWWRIU0N4LXZQWWc2eUlJUVFndjI0UHdNbm5TYXRUX3dDNW1ZYkNXNDlVcFpvVGkzOEVRYk9zMFlmYWZnZnJJc2FEaThBb3ExbE92X00zSXFFS0Jqdk10LWhDNE53UjY1cTVuVGRHalBfUUtQRUt3UHBtVGNvMV9TaTFha3pqMTlReXRVUjZOYlQ5dFl4THZUek9HQlJkWFNE0gGCBEFVX3lxTE1iNWxIMXRhSnoybmtGUXhNYkk1eWFRenlWaGsyUWljWjJrS3RCRktxejVxckVwbHNseWNIa19OZGUzRjZLck9PSXMyQzQ2TmpqT1hLNWg5TUR2TTdpMWphOUR4VHlmdFZPVVhfNHNxWmp4UER1U2xwTVVzNE5Yc0pLY0V4OVBKYWg1bk5hYXpyc0FPeS1ocC1JZDNkaVFqZ01la2tGYkM1UUVmY2w0QjJRNV9MS3lyWXlKSlRoZk1Jbkphb2RtOHNJQlNrVmg0dTdsNDROVF8xZWl6bG5SdXl1VTlsamFKUEZlcTZKZTFRYmhYWEZ6RUIzVjVDZ3JYd0hyMS1WcjBGemtiUzFJc3ZfTE51S1hPVjVaS0dpV0NFQlpZVDllS1Z6RDRfVmJudVM0dDd6amE4OEVkemRvNWNzMEQ4ajNOdXB3N0hhNjdwWW9mQjhFWXFESWJpa3VmU0dxZEc5RGRZYW1NWkpDRU5TMHFMcW1RM1o0XzRoaTcydEhKNXVraVFlcWpxeHBoaEFfSzhrSmdyWWxIWWpvVGE3bHMtZW1GUVM5SVI3MU8zcW5Qb3NzMDNyNDgwcktROEhUdFY3MHNMWklfS0haWXVHWW83d2ptbUVpNXBldGlaV0xGYWUzYmhoRl9OY2hBWWpTYXF6VGI0bnRUXy1nOVBvX3c?oc=5",
       "source": "العربي الجديد",
       "published": "2026-12-30T12:42:48+00:00",
       "timestamp": 1798634568,
@@ -30,7 +69,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 99.56,
+      "importance_score": 97.76,
       "importance_reasons": []
     },
     {
@@ -43,7 +82,33 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 99.41,
+      "importance_score": 97.62,
+      "importance_reasons": []
+    },
+    {
+      "title": "التحالف يعلن اعتراض صاروخين ومسيرتين، ويتوعد بالرد عسكرياً على \"مصادر التهديد\" - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBkQ1RJeS1OUmVacVo3d2JVY1JGT0lpcy1HbDR3cXNFb0dVN0RKZjB4Qk45ckE0eEoxX3RZRlg5OTNKc1k4U2J5MWxqZUM2UlJNeVpJMTV4aFUxSzNoUHfSAWNBVV95cUxPUW5FR2ZrQW9ybnQ4d0pPZTFhZ1ZHbUJnR29wcGFwQjM5djI4OWwxZkpSeF9Gb0dxVmhNTENocUF0WklOQm9jU1BOVUVuM0Zob2VBSGpKRDA4ajVlbGMxUzRfRjA?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2026-12-30T12:31:43+00:00",
+      "timestamp": 1798633903,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 97.4,
+      "importance_reasons": []
+    },
+    {
+      "title": "ارتفاع صادرات روسيا من الغاز الطبيعي المسال 12.5% في 2026 - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxPOGFVMGp0MUU3ZVJTYk5jcEcwQ3NMa3Z0X0RtbUdEUlBscDVDVmVvTlZfSFhPUDc3MHBzNnBXU3ByS2ozS3hvNm95U3lXcnUzbE81ZE1yQm9lUmZMdTRha2ZUMWtpUkFmSnZxMURjTHhNTG1VajFJZWhxbm16Z0t5VG96SnFrdUY2V0RQY2l3RHBYUjJIeHZEeFVLUnlrM2s0Z0d5a0FwV2JKQVN4SV91RzQ5RU54S0RhYjNVcS1vXzlxa2drbWhBZnFWTTlIRkZOX2ppSS1uUHZVR1MwV2szdTR3eE5tWDBWVnZqbl9vbDhpQzhJbzhuVkREMV9zUDZRQ2dUbHRJbjd4bHlPRzhfc0w0WXRqX2lNT1R5Sk50TFZPalg5ZGxwNTZvOUQ4WXZWS2NRNkNqMnFlbGpRVkpjNXpOR3NpdTJ2U0xneW1RWXpKdVJDNnh2VUZSRFo0OEpqdVZIZi1SX2djeVB5TTFnamsyX1NTOGtfNmFDSmhSOHVHZlJKcTFxQzRRNktGSXU1aUZHWDRIMA?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T12:28:48+00:00",
+      "timestamp": 1798633728,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 97.3,
       "importance_reasons": []
     },
     {
@@ -56,7 +121,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 99.09,
+      "importance_score": 97.3,
       "importance_reasons": []
     },
     {
@@ -69,7 +134,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 98.85,
+      "importance_score": 97.06,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -84,23 +149,21 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.56,
+      "importance_score": 95.77,
       "importance_reasons": []
     },
     {
-      "title": "الدولار يتجه لتسجيل أفضل أداء سنوي منذ عام 2024 - العربية",
-      "url": "https://news.google.com/rss/articles/CBMilgNBVV95cUxOQmgwMDRPakQ2cG9RUVBfVVZibGNkZGFwMERPNzR4aTM5VG04c2ZYS3YwZ0k2U1FPajU5NUF0cnNwV1RwRU56RUExdXZVeWU0Z2h1d1BWWWJCWGpUZFpxRzRjUVU5M2F1eC1hbFdXLXoyVk16c3lDaTFyMVUxWFJmTUFDbmF3eEduZmRmY3ZoOHJBM1VCX21TTlBFWFluZ2xoLWo1X1diQ3g1RHVrbVZ3eE91bDlmQXkyb2NVcDJDeE1ENHBuNkFsWnRkVnM4emRuZnV0RzFEMEZoSERqUDV3eTZUZTJUZWx4QXR4WV9uRjd1S3RtYzVEZl9fb2Z1c0x1dnB6SERZbUluU1BWUTNmQWpnMEVGX3VReWtnQm4yaGR6Y2VDZWFEOVBGU3ZRQmdUTUxBWnE2ZkhRSE5pX01LWnRpaldVeFAzbHVHUG5WLUxZV3VoNUczZ0ZTc2pKMXVfN3BFR1hzaGFEN1RIeHg5ZWJtWElxSk05MXBZTWhQNXJCQm9wd2N3Q09Rak9qV3pGT2l0ZFdR0gGbA0FVX3lxTE04LWpidExmbFZmYk5RLTR2ZlNmNndjalNRN3Z5dmp4U3E3WTJPcGtFZWE0YjFQMVJnZlhJQ21BTDNiV2Rtc2FoMkdHWnRPT1RYcFI2Wm1fOURJUFdTcWNUUGN5UDQ4dTA3a3dnZ2loSm9xWnlsMEM5bWVyR1FiU3JMbHBPaVE3U0UxenM0RUNtNDFERWhoTy1PdWNWTTVZVHo4LWFoem0xMFJsWkRjZ3djNm5DMHQwLUVMWnRwUk5DQnJaVlg2eFhBOHVvSldIXzJ5UTEtaWVYRUVJZzdXQkNvWGxWTlZSUnAwUnQtcno3M2JkRnVIUXAtdlg3TTVzdzcxbVl4ZFJxS3lqNU1aUUJUM0dGTzYtN01kTU1wYlp4QkhYQlI5dkdOcllqNVBOUl9ESzBoenBOT2JHOENDWEUxTkp0WjdWVktLVXhsTWxkMTY0Vjl4QU5zQUhJYlpxYkJieEVnWXgwWjVDN19veDlkX210dW5pYUtPXzlQWXJoTHc3YmZJMkg4M0JTc3JHNDdCQ3F3b016V0JOYw?oc=5",
-      "source": "العربية",
-      "published": "2026-12-30T10:12:00+00:00",
-      "timestamp": 1798625520,
+      "title": "مصر\"توسع شراكتها الاقتصادية\" مع سوريا.. ومصدران يوضحان لـCNN التفاصيل - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTGpGMG5WOVk3ckN1TlRBNFN2NElET2J5ZFNXejAtcXM1c0pMendiTWFSbVRvVE5zYlZ1R3JXYzFGamFfWHVCYzdJb202RTU4Z3hycnljUUxsVWxWSlN5VmhpQmIwTVd0NDNHRUJ2b3NoU3lxbkZ0OEI1ZkNXWnNnSF90R1Jvay0yd0RyalFoYUhfOU9GUWc0SzRYWV9HOHRUbFFySmxn?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-30T11:33:09+00:00",
+      "timestamp": 1798630389,
       "urgent": false,
-      "category": "الاقتصاد",
+      "category": "العالم",
       "region": "world",
-      "topic": "الاقتصاد",
-      "importance_score": 97.53,
-      "importance_reasons": [
-        "اقتصاد"
-      ]
+      "topic": "العالم",
+      "importance_score": 95.44,
+      "importance_reasons": []
     },
     {
       "title": "بعد صلابة استثنائية في 2026.. ما تحديات الاقتصاد المصري في العام الجديد؟ - العربية",
@@ -112,7 +175,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 96.86,
+      "importance_score": 95.07,
+      "importance_reasons": []
+    },
+    {
+      "title": "مصر.. الأزهر يوضح حكم قتل الكلاب الضالة - سكاي نيوز عربية",
+      "url": "https://news.google.com/rss/articles/CBMi3AJBVV95cUxQaDZUQTJhVTk0eXZKT3VIYXdFNERfdkxZU202aGtpZkNFanEwYjdIZnJCdkVKcWY1U0IyZVIxOXJ2SzJHanVBcTZfOXpocWF0TDlTNjJsdVJOcFdLaHlsODd6R3lwQ2lfTnFVMEh4eEtlMi01SUZBeVRKWFlrVDlzWXQ5WUdPTlJhRDQtRldZNlgwR1RzYkZ2cDlfaVNQTnlHdjJMalhyUFFoNEhOaEExNmVWdW5TQVJUT3hUOVJHNUItUC16YWxwUF83WWdYN0pZNkpBSDYzelV0SFpIMVJvMkxrYkRVN29UMnFwZG01aEN6Mk85ZVhxOVNnZUFwaDNfdG1yMEV0bDJWSzkwUUpRTjdSTkN5UXRrelhOdi1uYnQ1V0J3NkZwODRDZ1J0Y3FmbjB1Tm50dktDV3pOSjdvT1JvLW0ta0dSM2o1UG1xM05KdF8yTFF1SjRRQm3SAeICQVVfeXFMT3VBZ0swalktU1FUQi1CUHNzblVoeG5sWUlwazkwZjZIZG1vU3BHdmd4Qll3SG9Uajl1UlloRTl4VU01cUg1M0FfallPakI1bE9lTDl5UkRIMGdHVTlrWm1ORERGWWxBalZPTzZPRnVGMndwUE1FQVQxTG0wRmhtOGtlc0U5RWUtZ2ItRkkzS1p5SENxNUxEeUYtY2lUVy05bjdPcWF6RzJLTFpqRUtUZE1WMjZrUng1bEl1VzFFa0tSZWx6emJ4R1JUd05ieEtWRWFvV3VSZmp4RThSeG51blVfRGlOLW8zZE1KZ1gxc1UxeVI1ZE5FZTNnaDVBNmdZU0pROVFxd2lzNDhLb3pYWU9wWTVMNkN5a205RG92QWl6eG9TbjJtNS1lNUt4dFdlaDh0QVB1dkxhSzAtZGpOd0wtZndzQ2o4YVhrVkU5VkMydmxHUlo3N3JQdExMckxqeGJR?oc=5",
+      "source": "سكاي نيوز عربية",
+      "published": "2026-12-30T11:10:57+00:00",
+      "timestamp": 1798629057,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 94.7,
       "importance_reasons": []
     },
     {
@@ -125,7 +201,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 96.44,
+      "importance_score": 94.65,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -140,33 +216,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 96.38,
-      "importance_reasons": []
-    },
-    {
-      "title": "\"حلم مقابل هدية\".. لماذا يفتح برشلونة أبواب تدريباته للجماهير خلال الأعياد؟ - العربية",
-      "url": "https://news.google.com/rss/articles/CBMi8gNBVV95cUxPUkQtTEhGV0VNMWxTbElxN2JYTWFfdW1xTExreXZDNkJOaHZGc3ZhY0Z1M1dzNUJKZ2ZlRzFuRGtha2E2T213TmJsRGdLcGVqY3ZVMGdCUUpxbDRHbGxfRThJSEpXNU9GQVBxbDhaNjNOZGhpcmlTMV9TVzlJRjB0UEN3VmFsY2RXMF84YjNaQXFaOWpwenZWdDY1NnZTWDE4S3RQUjFWLXVQZVYtbFZ2WER5cTQ2TThLUkdTMkFrNGVSOUJpejVMdWI3YmdaZ2thOGRmMzMzajNFc3JfRmtWTHBBNTNBOF8wa05pNVRRa1M3ZWVpd3lIV0RhbTNacktyS19wdEVsQjJRazlQdTVCeWdFTnF5cG9FakxLZzEwdkExeWItalNFUXgyLThuTEJSZ0RJY0tGblhBOFVTWFVhMmoyVmhvYVpxcXI2a2dlcGQ3QUxOZU5HNk1hbDl1Sl9CZDZPNm92ODZaYjVZWWc4Y0szRGFfWXBYWk9nNHVyVmdOMzZPckZBWUJrVzNXLXpnMXZJcERpZTRlaWp0dnM4eWE0SFRlX1pYdjJ2Uk00dVFCa0FSMzNSNTN2LXZFdXVCZFJOeUc5b0lnY1NfdHBzamZCOUdhLV9rWUF6T2Jaa1VDODgtTVUyckNVYXU2WU9TSXfSAfcDQVVfeXFMTVktM2JydVZELUxvc1F3TWFSRFRvaFdteEl1WWhrZk9fdk1DVEtNNHVaa0JmMUVfak1uUlczVnFPRWVqU1lwODdlWEQ4amNBQmxmeTV4RnFyTDNPM3J6bHJYM0kyQm9jQ19hbGtVRzB2SG0wRk1saUNEOS1xOE04ODhXTmRlX2lGbW01eTZ3TDlYSnpMWEZiNVhMcmllUmIzZGZRWGpaM0JuUFMxeGNMOXFfeklXUGp5ZkwtWlQxR1o0MmZhS1UtVGRNRzNiVVlPQ0JYYXBWcjF1dXhrOTItdV9zcmsyTkxOOGV1OVhUZXE0OEZnZVFmV3R2RGNhbmlRTlpSeEE4RE5aWHZ0RTJVaWpYQm5hVWlBTUd0NEFNbGJBSHhqcURBRllIakZDcHFic3o2TmVkbkVJa2ZqRFI0c0h6NlFRMkFJcjVxTF9nbXV2d2FjVTI2RlhwQlhGWDExNGx0eUVRLXJ1Qy1PNUFBbWk2R2I1Y2FCNG5wWWRYazd6U0lJLWNUbDJRd0dCVEg4dmluVDBUd0k5Tm81cjE1YWNVb3JQNFNld2twX3k1dDg3M3QwOXg3WE11bFJSMWl4cHoxQmQ3XzRta2RTa3I5SG5NOXBON3hNaWJUU3VoeVNxT0pzUEd5cWhVWDFCTzQ4X1p4WHdkUk0?oc=5",
-      "source": "العربية",
-      "published": "2026-12-30T10:59:00+00:00",
-      "timestamp": 1798628340,
-      "urgent": false,
-      "category": "الرياضة",
-      "region": "world",
-      "topic": "الرياضة",
-      "importance_score": 96.1,
-      "importance_reasons": []
-    },
-    {
-      "title": "مصر\"توسع شراكتها الاقتصادية\" مع سوريا.. ومصدران يوضحان لـCNN التفاصيل - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTGpGMG5WOVk3ckN1TlRBNFN2NElET2J5ZFNXejAtcXM1c0pMendiTWFSbVRvVE5zYlZ1R3JXYzFGamFfWHVCYzdJb202RTU4Z3hycnljUUxsVWxWSlN5VmhpQmIwTVd0NDNHRUJ2b3NoU3lxbkZ0OEI1ZkNXWnNnSF90R1Jvay0yd0RyalFoYUhfOU9GUWc0SzRYWV9HOHRUbFFySmxn?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2026-12-30T10:29:48+00:00",
-      "timestamp": 1798626588,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 95.12,
+      "importance_score": 94.59,
       "importance_reasons": []
     },
     {
@@ -179,8 +229,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.92,
+      "importance_score": 93.13,
       "importance_reasons": []
+    },
+    {
+      "title": "الأسواق اليوم | استقرار الذهب وتراجع النفط في آخر تداولات 2026 - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxPWVJpZXdoRV9aMEd4dzlzMFF0eGo3ZklCOUY4TE43VUgzQzdWekozU0J3dEJycm9HOVJFNkVlbTZtZVhOX2lDU0JLLTB4NWxTWVFIQzVMM2stQ21YbHdra05xcmhnLW01elQ3SFJ5RjlveUdkWjE4eG1PWTdWRDd0c3hvT0E3bW9xOGlJV2cxQzRCd1BFSTZSb055MVdYb01QZVBjcXNFZXUzM096c1pUdFJodk96Q3pWOFR1czR0ZTQyNU5ncGlKVjRNTkZMOW5fU1BLV1ZxRVhkY2pwbzBzak4teWtYeWhfVzlEbWpGWERNRkJWNHBBZUNvNEdNLVhwc2ZCQzNIQTBtTXJzeTRObkZMWWVsQWVmbXJXUWJyMWhlLTF6TXRKNDVXajdKT08xS3ZtV09STUZRSlZPSDQ2QWVKYThodExWTEdDTGh5b09PeW9BUUFGLU5JVVZfNVpuVnMzcHdFTHJTSEdGM0trY0ZBU25ZcW5mcXNFc2FWeUF3UG5URHFpMGRUeEdLNVhpRVR1VHhyMkYzMmVCWHloMkxyNy1ZZGc1SUJTaVFDdFVTOGRGZU5SYlRrUzJzbjRtM2dXenBHV0h2TTNnV095R0FVUdIB2ANBVV95cUxNVGJSSTNNdGJhM1A4X1NMc2hrV2VKV190YS1BZVo3OGk3Q09YV1FYOXBVcXNOcVZHdlJFOWZaTkw3Q1NEemNubjhtamkzWURUOUtkeDhPN2UyYjNXTkl4cl9IZTYzUWlGNEtRTkxNcDRRS09lV2pMTncxYTY0ZG1rUUxCN1pXUGMzZENIaVhzLW5qTlg4dUVyOGpMcHpjamxxeVMzd0hmUldhbWZES1FkU3Y0Y1BDemxQdUVuSmJBMGRRMjduQzRQbEMwX1J1V01iaGNndk5mV3lrcnBBcVgwNHVqUUJrcTFvekNDT3NFQmRuMUFCWjhQTURoT2prQl9kd01zUnNleHFpVlFiZFFhLTQwakxDN1MzemNwUkNUMW9KR3loQXQ3bXpJQkQ4UHM1b3NuM2pDdFJnYkpnS2JYdFdod0FUWWltcFhPbnM2RVF5M2EwVThNRUZJalpzcTk0TkkzWUpqX1gzd25COG8zLTdaN1BGNnpjNXNWTE9ZTjI2WTV0NWs0blJ0UzMzalNwWmU3VVNKQ2JQYkhBY0JmQk1LRG5GOWtCVi1UQ09sOEo5U3BydHg5dm9xdDdsMVVIQV92X3hLdHFCQmlfVTVTTGFWMHN0QzU1?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T08:51:00+00:00",
+      "timestamp": 1798620660,
+      "urgent": false,
+      "category": "الاقتصاد",
+      "region": "world",
+      "topic": "الاقتصاد",
+      "importance_score": 93.04,
+      "importance_reasons": [
+        "اقتصاد"
+      ]
     },
     {
       "title": "بنوك باكستانية تقيد خدماتها بسبب الهجمات السيبرانية - العربي الجديد",
@@ -192,7 +257,46 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.57,
+      "importance_score": 92.78,
+      "importance_reasons": []
+    },
+    {
+      "title": "\"طوينا الصفحة\".. بيان أخير من نقيب الموسيقيين حول واقعة أصالة وجنات - العربية",
+      "url": "https://news.google.com/rss/articles/CBMiqARBVV95cUxQNFpvTTlIaUh2N0JobVFhY0U4U2RmbG5URm5PUll5NHRlZG5ZcU41a3J4RFZGT3FTOGdwdVVRQS1wVVQ3Sml2MnBPaEQzTWpIb2tZV2lMaUJiLVpqNkNrWjdUV21EOWljUVBaaEcxcXdrdENTcW1tMVdSX1RBbkd3Rm9zR3l6WVpkWTBzNEd5Q0FucDBfdFg2bUI1dTVWeVZja0Y1VFI1cGREZERYaDN1emdBaGdLdmk0aWUwU0dVcWVMdTF6TFJibXpvNXRzWlZtRWRLeEQ5ckFMcGx5UHBsY1hMZWEtY0gtd1RUejVOU0p4S0JBYXdqOE1Yb2RNZVM2Vldhc1BYWERmcy1XWkh3TVVGU2VyeVliYWJCUzR6TUtvQTcta0JicnJPYzZTUFN2clItY1M1aktRdEI3MWhZMVFqSVBDUU0zanVJRkNXc2t0Vy15VjNNMzdGYlBEVjhaMWVFUU1NM3pjREphU0N2M25fV1VJU0U5SWVXQ3FyZ01pa1d3clhodHdVbFo1X3hWcUppdkpTSlBDNTNxVXE2MEQ0eVpkT20ya1FtTEZobXkyUWV4MnhWQ3pwNXF2ZGlaQnFaV21CcFh5aEN1X1RhQkNuWnZ2RVVnc2k1V0wyNEUwUG05SkRsM1BXZ0VQc0FYS0pSUVJRdHlzWTViN2FyS3BCUFk2N2dpSGxNcm1TUUJ3VERiQmNkMW5zOGh6Tms4bjNvOW1MU0XSAa4EQVVfeXFMTUQ2M044N0l6cFNPRzVKYzNvclZHNUhBbTRCQmRzMFpzSno1d3IyN1BmbVZkbXI3NGY1QV9qZnJ6eUUtTDFSWEV0akdBb0RIUHB2bGI2cU5weUt1VEYyaHhkNXo1UFR5UEF5TTF5dzk3Y21ZX2U0Q2xOYzJLcE1CODVZY2lzOXE1Rl9LLVlyMUs0dFBjU2lMeGxLX3VZR1FoVjJoOURFemNObGRWbDd1V1VBSkJ4VlBzVzIydGN4X1UyQlpFcW55Yy0wbUhRaEdQWW84MEdGRDlST0Z0NVFLQlVObnBQZ2tFekY5cFZVWXVTRndGcllmRVpoX2dFemM0NHg4VmxfcHZxT0FxUWhzUlo4LVpQQldLNzYxbWhmWVVnQmdtLWNZYjB0b05XQnFYNHl3bGFrUWlIa0ZqRUM3eGdsMm5hcGFZRFY0SGlCakRjVjdndFdmRGZSbXNmY1prQzlYX1c4ZGgtOUhlR2ZTbFVURzYxZWFzcUktcHZmUWk4VUx6emlyQktReWY4WndwcnBzdXVNMndSNThEM2REY3BrcG54S0NqOER6QjZGNS04RXFlSF9JdkpqLUQ2M0FqLUVMY2cwclJ0VFVHS09IdzRtZDY1WVZJbzRaZ1NMV1k0Wl9JYU9GNnU4VzA2ckRoTHBUQ1YySFZuUzNEQ1A0TW1zSDR1aHpxQzliSkQzUUVHbnd2TDR5Uk5zcDNFSDA2WUItb0VOSzFUUURscktn?oc=5",
+      "source": "العربية",
+      "published": "2026-12-30T10:07:00+00:00",
+      "timestamp": 1798625220,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 92.57,
+      "importance_reasons": []
+    },
+    {
+      "title": "مطاردات ليلية وشرطة بملابس مدنية.. CNN ترافق وحدة خاصة لملاحقة لصوص الهواتف في لندن - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaHp4ejBENzBiQ3U2TFFVdXlENkd3Q0RxZTBKUW9xZ2lWbTM2cm44cG9lSGZ5YlV2NmJlV2QxVFdiOFhFbm1fUHVkSEhJMzVvejF1ZXUxQUcwT1hRS0Y2aXpDcDc5OTNEcUlDUXJVSkt0cHdaVWVjc29lcXVMR0hwRm80VnNLX0Q0M3RSRDlLRHlrNlZ1ZmNFWQ?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-30T09:56:46+00:00",
+      "timestamp": 1798624606,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 92.23,
+      "importance_reasons": []
+    },
+    {
+      "title": "البشر على أعتاب التمكن من التحدث مع الحيوانات البرية باستخدام الذكاء الاصطناعي - العربية",
+      "url": "https://news.google.com/rss/articles/CBMi_wRBVV95cUxNZzJiWnEycnJid0RvX3dQTXE1cHpTUl9yQVVrOHlNRGpMeGpWSFgwRjMyLWJvaWZDUTB2NThwYTJzY0RFMzFGNXBLa3lxMXBlNWlHNXBHajgtWWM1ZkQ0dEkxbE5DXzk4UGxCNVNhZFd2WmhyclJQU2trZkYydk9BS09BX1dqRHRQSmQwRHphY2YybG1iRXdXZWNtLU1RTFlqZzduenpHT29zMXc5c2hFdnpubVJhVGpxNUVrbnp5eHBnbmJrUGVWTTZ1djQ1NVEwUHM1M3VyRkhDRjBnZFdycjJlSkMxWldISThJNEVGZ25HbXJGanRROHNnbmM4VHA3TEwtd3Q1TXVTOExCVnQ2VnVremdDUVBkNTVhbmRyTXRyd2tFN2tCOEc3SFIxSVJ0OTJ2Q1lKVTc3V0dReG5YOEZ3NEdOWEh2VWRsMEVDQlBuQjNGVzZ6dTVfSTJXb29NUDgzRG9HaHVLYXNGLWNoUlB5V0FSaUtac0s3UDIyeVY0ZVhWMm41UVFTYXlROHloREdwSDY0WG5ibDdqMWMtNVdNTWxLRWlxQTVBY0NxalhiRS1UelpHUklrWG9GczJLSjVGQVFjcHdFODduRjFYdWdfVi1xQ2RvNTY3TkFldmZGdjVmcHUtaGozcEY5UTN3TXpzQ1dRb00zOGtBd2RZZFdvSDNaaG5nVTd0YTRDRWZqUGdLMEJmSDdnR2MtT2FNNC0zUmNrOERFZXRUcDZ6TXVFTDg5QmpfeFh1WFJVTGk3S0dJRDhwREdTRVhOVFJTNVVZLUVqZWZwQTBEMExMdGFYSlA1UzRMMUJvcmhyZGNGSmk5Tl9yVHF4WEkxN3fSAYQFQVVfeXFMTnE4c25JTjhXeDBlWjlJZU1VWktLSUdnRnFsMV9Pb0NESUJpbGt3SUNscFUtd1JWUDExaWFmRjFTdnpUdWxielk5WHpZZjhIREpQek9PWVZwdzcyV3pDZmp3c0Y3R2lqRGxCYncxUVN5b1NON1MyUU5Da2dmOV83eF9COG9VWVBXZGVOWXBoZno1ZkhRQmtib0VtTXFtaEtJcWhINXZnQ3NEdmM1bWFieTl6YlVxLW9jUGhNeU5OSElKUmh2b0JPeTNZZ1NDUC1PRVlPSm5rZl9JTENqdDN3V216VEZWamRGb1NPR3I4STBHUmcxYnpuVVlDQnZ1dEFobmlWTkVjTEV4UklLOHVpLVlJTGJVR2ZsczcxcTNBbWZFRHZUWTJPOTh2b05BZENKQTNOQUlJWjJpeEVNOUtKYzlIYUoyYnktaGp0UDdZbjVPYmVWOWNoT2xYS0l5Tm95ZmNKdzlTeEZCUHB4ZDZwcWFHNnJ1VWtmb09XOEM1SEtZSFNvZDE4ejFwekJiV256bHJPc3FaUzhycnNYZFdONnVraG55QmtfQ2hlUmN0aEFQYncwczllSFQ3X2RpcFNFVWlmOVg5T1pJZ29xai1qd2haemdSZzBmbVNZT3lJLVhHWFI0QUNSbHBudWhPcUZnM3dHVzU0WnZwY1ljU2ctaC14c3hpWjBGVEd1aDZTYXUxbUdRR29sckdDRmI4dW1td1JOd1RNR05WUVRSeFN2aTV4TDZyY2xSVzFRRlBUanJWak5jek5UNEVqcVBtUkRkV1d4M2pqejF3U3RWb2tLODFjbDRobndmS21zeERHOXNld1h1XzZ4M1pUV2NGZjlZRWw2SFI?oc=5",
+      "source": "العربية",
+      "published": "2026-12-30T09:47:00+00:00",
+      "timestamp": 1798624020,
+      "urgent": false,
+      "category": "التكنولوجيا",
+      "region": "world",
+      "topic": "التكنولوجيا",
+      "importance_score": 91.9,
       "importance_reasons": []
     },
     {
@@ -205,33 +309,33 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.52,
+      "importance_score": 91.73,
       "importance_reasons": []
     },
     {
       "title": "\"السلاح الرابع\".. هل يمنح إسرائيل تفوقا إقليميا؟ - سكاي نيوز عربية",
       "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxPS3VCSUF5a211QXdJMmE4YkxPektsMllHTHFvOEU4R1E2bEg5YkVvalNnd2NHTTVFNTVlR0U4eGxpX0hQSEpvSFYwYjB4czRPdkdtOUlVNF9Vd1RQOERCamo2TERwWno4ZzJTVlNFRzBremw2Nzl2RVBiWmdtN1IzbVpzLXZnR3NrNzdJdlMxc1BLZDFOcUNoV096Q29GQ2g2QnRhaURuYnlPQm9Gd1VzQnRRdHprcHVxVnJ0dkMtTnFjNnVuUlhxcnFHTXlLeGdRaXM3cTFRX1RqZW9WcTREQkxpOEdkdWpJNGtlc1dPc1kzampvMlJfVXNTZHpHaG9MTWdaRU9GU3psZWE1NTBrLXdRc09BSzhTQ0l6YmF1amRNcEdFN3haZFBwMDJCaDRmUENlY2JtMEY4bWg5WDNDbVE1UU1xVkd4N3NoTTZBN2RBQ1dnZGlTeTFjeUcwWDNyVWc2YnNFN253TmN5aFZBMmRJUFBwZ9IB-wJBVV95cUxPYUc3d01MSU1mbEEwMW5oUzRPc2luQ2dRT0FZMzZ0M3BVaGRUa1JhZ0lYalVVbEFSN1ZEazJhMHRvYkFEMXJIdUsxRGZ0N1VvSWk0YW5sODBsYjJhb1k4RmxSSkhEVHB1U1BLRkVod3dkZ3NmUkUtMVBBQmlwYTlPSUhGa0pCYUNfc3U2NHFtMHFpUk4xcUtpdlZDaGl3TjM3US1OTlVwZWhDZFh6MFl4Rk9KMkZEcFNtaEhtM2p5bDVhcS1xMDVOckZpVmR6b2FrOFBDWUJOMGhSVGxma3ZFZTFCZzkyQWFMYTFpWnFOWmM1NUM3Qi1MMEdudWRPTlEyRlBQcEJycGw4OW5VdHphcE0xYUZhQldnVUpOR3FyMWV3QTlwaTF5YUM3b2pFSXRqTl9uNGVNVUJwSGUxSHJrcmVMcWNYZlZIRG1McDZ1ODAyRnk0WTdZZUtUM1JVZ09RRl9tSmFIWDVpVG5KZ201NG8tNDAtR0pZMzFr?oc=5",
       "source": "سكاي نيوز عربية",
-      "published": "2026-12-30T09:40:23+00:00",
-      "timestamp": 1798623623,
+      "published": "2026-12-30T09:17:06+00:00",
+      "timestamp": 1798622226,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.48,
+      "importance_score": 90.91,
       "importance_reasons": []
     },
     {
-      "title": "1.2 تريليون دولار إنفاق متوقع لعمالقة التكنولوجيا على البنية التحتية في 2027 - العربية",
-      "url": "https://news.google.com/rss/articles/CBMiywRBVV95cUxOR1FvbVcwbHFGMldJZW9ZSXFrb0ZUcml4T1Fia01RR1JGS3g0azJHLVhhc2VGdHJlRjV6d0lOUjNobzF6ZVM3Ym42TC1WWjdxUXdodUIyR29yakEyWExQVGJmbG83QUhJdWloQnYzM0xERWRfQmZTYWdmdTZrSUNwLXBtNUZCZ28xZnpkQ3ZxOFdYVTVHRGJKR0pSNkJMQ2RQMTdKellGamFLNmxLUnJMWVhleXIybjlBSW5mMjFvX2hVRlFvMzlQVUpMbDY2dklzUVZwMVpiM1FlUmRXckl0OW1fX0xxYjVGTzQya3puNTF2d3BmTzRGVzVHS3ZZRFltN2kwNy1kQ19PWTlrMENXOEI4V2JPVFh2cERHbkxsZWZsbThDZE1hYXJNRzllMnA4aDRrVi1xeDdOT3FIN2RwRkh2bWhmRUhCTUVXWTF5azI5YTVxSlNyemtUWkxONmYtZm5nS1VfOFh5anB0UDZuQ0w3T1c3UmJIUGpoRWZIWHk0UUczM29ZUFZfMlNHR3dSQU1wVl9rMmpBYWJzNjFmd21EUUZxS212VlV5aXpacVFnTk8zSHRrREN6VlU5b2pZQi1KUjhCOWtWRERlYzNQa3AzUzJkb1FmWUp3MDRsVmhFNFRkYjVDRi1CMm8xcEhXaWtqY3VmM2thSEpSY1lnY0lKcHA0TUJNLWNheFFMODlrSlRWV3FKTE5NN1J1NWxPckQtZEY2RzV3ai1fUkxJeklFSy1JUTk5VWkzeGRKR3plaF9NdFJCSlFqWdIB0ARBVV95cUxQbzNoeGxyenVKZWdSV3dVSkVLME84NjhZelZWRUd0bHNrclJfUVlCbHljRk9fNkZ4QUhITTJXcjFZMWFDMlY2bVF6Tnk2OUlVYW5XcVF1akl5T29iNGswbzhRVVptNUdieFo5YUZ2SnJHZlBFb19lOXZab1h5VjlnMGhFSXVnOVQ3R3RsOG9KLWhoaUdtanhwYWhBZ19xYk5lR2JJblpPZTJ4VElldUhueWllamRYWlp0VVR1R3RjQ1lZOXNlSUN4dEQwamNMdUFhU0tfc1IyallUVHN4QWJlY0pSbWxURWpCSDdaSU5kUTF6OEZzR3FQaHlxTTI5QU4wTEs5UERRT3FpVHFDczNJMlBzVndKNHFYTHlVTUFXU3g5MElXTlBwSFZQNFc0UWNhNVQtVDVIdHZURnI3LTlRVDhUd2xUV0JKdzhTZ0Q4d1RQdHltaHctVjJkWEJwOTdRQmhSZV9RTlg3bFROcV91ZkRaODN3TThOUlR4VzBEYzVfalVDZ3kzNFZEamYxdHZITVY4VmZxUWZ3WWZabDlOS1YzSFdwYkthSU5oNnlLMG9YLUdMdGQtRUx2aFZncGNuZGNoUm1vbnhwdzRjek1GZ1FPNjI4OEc3OElqS2lub2FWTUhBOVRSaDVmajZfVjJDVWdpdEczLUF1T0dxem0xekRHLUFkbDJhMHcxTm5EeXZYRjktTC1nbHJKRUVzSWZZNkNCcXUzdVBXZV92TmNmd2FjYVRSQ2R6STFWajM1QUJHdERlT2x1QWVOQl9BSVNF?oc=5",
-      "source": "العربية",
-      "published": "2026-12-30T09:37:00+00:00",
-      "timestamp": 1798623420,
+      "title": "\"مخطط إرهابي\".. الإمارات تحيل المتهم باختطاف طائرة \"فلاي دبي\" للمحاكمة | CNN Arabic | CNN - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOa1B4cFZjVDJZdjVqX1hmTGxBSU9uMHU2ZjVNemFoMHFrdFhVTVRNMFNXQ3dJWEdjclZ2TXFlLTQwSDNNY0Q5LVVxWHFwbzBMT1U2X01CalNTMEFvdWkxdDluNURxWlVUNWk0dlByUGZIQ0RicXExT2t4c1Fuak8zckNKdVprOWlOOHYzWmludGNab05jZkZ5Vlg0c1Q4ZHVOSDA4Y0tab1A3RUIwUDhrXw?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-30T09:16:07+00:00",
+      "timestamp": 1798622167,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.36,
+      "importance_score": 90.88,
       "importance_reasons": []
     },
     {
@@ -244,7 +348,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 92.61,
+      "importance_score": 90.82,
       "importance_reasons": []
     },
     {
@@ -257,7 +361,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 92.13,
+      "importance_score": 90.34,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -272,7 +376,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 92.12,
+      "importance_score": 90.33,
       "importance_reasons": []
     },
     {
@@ -285,7 +389,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.9,
+      "importance_score": 90.11,
       "importance_reasons": []
     },
     {
@@ -298,7 +402,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.13,
+      "importance_score": 89.33,
       "importance_reasons": []
     },
     {
@@ -311,7 +415,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.11,
+      "importance_score": 89.32,
       "importance_reasons": []
     },
     {
@@ -324,7 +428,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.42,
+      "importance_score": 88.63,
       "importance_reasons": []
     },
     {
@@ -337,23 +441,8 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.29,
+      "importance_score": 88.5,
       "importance_reasons": []
-    },
-    {
-      "title": "أنباء عن استهداف ناقلة نفط في مصفاة جازان في السعودية - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBkQ1RJeS1OUmVacVo3d2JVY1JGT0lpcy1HbDR3cXNFb0dVN0RKZjB4Qk45ckE0eEoxX3RZRlg5OTNKc1k4U2J5MWxqZUM2UlJNeVpJMTV4aFUxSzNoUHfSAWNBVV95cUxPUW5FR2ZrQW9ybnQ4d0pPZTFhZ1ZHbUJnR29wcGFwQjM5djI4OWwxZkpSeF9Gb0dxVmhNTENocUF0WklOQm9jU1BOVUVuM0Zob2VBSGpKRDA4ajVlbGMxUzRfRjA?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2026-12-30T06:32:05+00:00",
-      "timestamp": 1798612325,
-      "urgent": false,
-      "category": "الاقتصاد",
-      "region": "world",
-      "topic": "الاقتصاد",
-      "importance_score": 90.2,
-      "importance_reasons": [
-        "اقتصاد"
-      ]
     },
     {
       "title": "ديمقراطيون يطالبون إسرائيل بالإفراج عن مواطن أمريكي من أصل فلسطيني - الجزيرة نت",
@@ -365,7 +454,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.37,
+      "importance_score": 87.58,
       "importance_reasons": []
     },
     {
@@ -378,7 +467,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.16,
+      "importance_score": 87.37,
       "importance_reasons": []
     },
     {
@@ -391,20 +480,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.93,
+      "importance_score": 87.14,
       "importance_reasons": []
     },
     {
       "title": "بمعلومات استخباراتية إسرائيلية.. \"خيط إيراني\" في أزمة كوبا - سكاي نيوز عربية",
       "url": "https://news.google.com/rss/articles/CBMixwNBVV95cUxQb3FYcHFabG1CVnFfYkU5SWF4MFlBTndvQ0JtUWwwa01GQkx0bVVWZTk3Z0hTZkQ2ZDd3OG1neUdkMHY5Z2VLckFfS3FSN3RyalN2VDRZaHctbldtTGZwc0RGcWd5dS12OHQtWXMtVVBmQmJhRVhvZFVmcVFPTkMzaU85QTVWUVZkWkwxd2xTYmdPT0wwZVRJOWNSdkwybE1BSk5xVEQySTBkS3hEd1htSVozTVp5dWYtVXdkcDA0Y1NGMDh0ZVZiMlJZMU1zVEZkRnVEUFFSSzZ5VTlGRm5laHpsbUwtTms2dUs0SGxjOGRGczYwUi04RWk4RF9SN1JORGhJRG5KeFpWOHFSTWxoLUpEUXRsMjdQV0wwR0hnWE4tcTFDWlZFMFhQNTU2ZkhFdWxpU0c1TVJlZGhUQWFfTHZXNlRLOC1vX3BpMnBObnNrVTlKNVpmOGhsUGRzQ2dES3J6S0JqbzBfejJhXzMwOERabXhvczVIamR6QjNvS0IxQkhmNVRka2xkTHZZdnBSNHl5bFNaSkpQSjRLaU1ScVR6eUYtbXphSFRsOXhhRHlSRW43UkZGN3NpOW5VOGxuQXZHSWVjSdIBzANBVV95cUxONU52SEtQMENkUkFoU3JiNXlXZkRXM3lmZGhDU1NNcXhFakU4Wlh2TWdkcUpXZXdrZ01rYU80Z3RCYzFaQmJKMzYxdElvek5fMnBjN2I2N0NqR3V2dF9uSVNBQ21FS19FMzZKRkdLREdfRlBlcl9tdXBQNmJuWFJYUGY4eEk0ZWRPbVpJWWtXNzZ6ejlRaWthTVR1dXhTaWY2b2xTZnhlN1dTUkdydzRQamtPUEJNREVkdWpFam55NTh0T0hOZlluT0hKOEVCWjVtenJJX0Z2NDNiT01iS2hFdkdYNzV6T0hJU0JCVjVUZ0xMUFIzWVpiMG9vNXZ6dVE4RmNRdmwxQ2pYSEpiR3lIMkl0WTV5c29yZ3NNR2dhLTNEZzhtU3dfSC1RQkk4TWxXaHBZYjRkQ1BDSllieUhLem9OVEdGVlpyVktDNU9ONFVrYVlDX1Z2TXkwMWhkemhDS2pJNnZtRkxseXVsVFlwNHNaRmFrWnlvZ0pJTmZhVFhSY1ZnOVRLS2MzMzVQNzczSmxFUS1hOFE4MzlhSTd2ODE4M3hGU1hkNjBodVlzbHNuTHQtZkFLMEFMakpqT29jLXAtWnlQM1FRZWtT?oc=5",
       "source": "سكاي نيوز عربية",
-      "published": "2026-12-30T07:20:53+00:00",
-      "timestamp": 1798615253,
+      "published": "2026-12-30T07:23:06+00:00",
+      "timestamp": 1798615386,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.83,
+      "importance_score": 87.11,
       "importance_reasons": []
     },
     {
@@ -417,7 +506,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.77,
+      "importance_score": 86.98,
+      "importance_reasons": []
+    },
+    {
+      "title": "زيلينسكي: هذا ما سأفعله إذا انتهت الحرب - الجزيرة نت",
+      "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxQUHhHRmUyeDdBVFU4UDR6emE1anBmTi1IS2VYZmIzZWc5eUdmTzM0cURvS1JQMmQ4SEVxcGp2MTZ2RkVTTDJYWU5uRlZkWjdLbERYZGNYN2FrTk9leXJSdkFwZmdrbzJtakoxM2ZvUEF5VWNQVFBjTEdzUW1qSkFwYU1kNmprOF9zQTVycVpMdjVxRm4zWGFjZEZhV0NMT1FlSXpKdklJYWdfSUloNVZZdTE4MjVQaTBIRVFGcHVGaktRRjRUeUM2d095RHJ1WVdUcWFmWHBaRmRTYmZYUkpfNE9WZkRZTGNsZWxCOE5qR0xoZmdlSWRfMkxGdlU3Ym16V2JxN2MyNDVEa3A5cGhra1ZnWWJOTkRGSWJ6eUdTT1hUMzFhUzJuUE15c3VUWXphb0VIendqazQ1R0QtQkZMWHVWeV9nQnE0OTlxQXR4NEpnN2lEc25qZmlmNE1uMW5LaUE?oc=5",
+      "source": "الجزيرة",
+      "published": "2026-12-30T07:17:21+00:00",
+      "timestamp": 1798615041,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 86.92,
       "importance_reasons": []
     },
     {
@@ -430,7 +532,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.93,
+      "importance_score": 86.14,
       "importance_reasons": []
     },
     {
@@ -443,7 +545,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.54,
+      "importance_score": 85.75,
       "importance_reasons": []
     },
     {
@@ -456,7 +558,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.42,
+      "importance_score": 85.63,
       "importance_reasons": []
     },
     {
@@ -469,20 +571,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 87.1,
-      "importance_reasons": []
-    },
-    {
-      "title": "غسان سلهب: الحرب في \"لا تلمسيني\" تُسمَع أكثر مما تُرى - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxNMDU3UUlhS1hHVjhsa1JqWHNzeTBHVjNXelJERFM2bldYZFduQ1NxcVg2UDVjUVZwZGlONGFqZFRLVnF4WmpSbnhpSWJ5RG9pR0hOd0dwMUU1Rm9VSFVZVl83SHhmdDB4R2hOM0FZVUhDU2RFWXpQQmpkUEluYnFta0E3cWZNampSUW44QTUtTU5LOFhEb2c0dXhKaFF0ZVg3bG55dGx4WWxUNENyUmdGQ29KQmdZZURqc2xOSUZNMktqbjN2Uld0aEhncGxRNmJtN0FIbEJLMjFsczhLMmZHT3pkWm9vRV85YVhYUjA5YW9vbEYwVktOOVl5b3Awck1yd2w1bWVXZ0tWbWVJeXhQOUlBNGgxU2UxTDUyQkZHcHZ5OGsxTktyNS1EMy1OdzhFWXFzZ2d6ZUxCRUhqSjhKLXhzajhVODBtZHFiR1ZpRUhHMi1zZ3JyM25reDZidEw2cXpSdGJ3QnFUV0VEOEtFb2dKOWE5TFBUYkltUWExSzh2c3NKMG80eS1fdUtqa2ljNzUwRGRPSkROUWNaTzNJZUpyS2N2dV9jZmlabG1n0gGzA0FVX3lxTE1Ga1pmOGxxVTRVdlEwYnZqQkw5VGkxblFxM01QZ0ZVS3dSSmkxOWNZajIzQ2x4S2UxS3FoX0xFM2x4aXYybk1jV3lyRkdxYkE0VU15X1JFeVpINWN4MGdMSHEyeVJMdlB1QnpDXzdWZWotVGY4RWdObVotaWJWYWN2S3JSWFZzT3NfSmF4QnhlOU00V0toN0J5RHJKVHpPWGktSVJEclhWb1BrMTFpUVdrSEUwQ01kZ01iQVE5SFlobHYxLUV0Zjd6OFgtdjc1WDEzeWxvWEFQLThqcTI2emZJcjdEd3RpSDNvZC0tejN1YzRqc291a0M0ZWRhSmkzR3gtSHJva3JkcmlkVVRkS2VRczB0akF0cmR3Vncwek9aVm1HcDN4bmI5WlJLbFFSVHlDQ2FjZXlWLVVDSGYyNlRPS093aVg2bF9lMGw1TExpMC1uOThrbTNBYVdUaHAyeENfOVhsakV0WWktR1RZSVNBSHVfM0U0MWxZSnctSDFfYTlxQWI2VzZNcTFzOUwxOG1Yb0FjYjZybktTaE5FWDYyYzFzNl94Ukx4TXhnUl9nSllXTQ?oc=5",
-      "source": "العربي الجديد",
-      "published": "2026-12-30T06:27:41+00:00",
-      "timestamp": 1798612061,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 87.05,
+      "importance_score": 85.31,
       "importance_reasons": []
     },
     {
@@ -495,7 +584,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.65,
+      "importance_score": 84.85,
       "importance_reasons": []
     },
     {
@@ -508,7 +597,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.13,
+      "importance_score": 84.34,
       "importance_reasons": []
     },
     {
@@ -521,7 +610,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.16,
+      "importance_score": 83.37,
       "importance_reasons": []
     },
     {
@@ -534,7 +623,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.42,
+      "importance_score": 82.63,
       "importance_reasons": []
     },
     {
@@ -547,7 +636,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.33,
+      "importance_score": 82.54,
       "importance_reasons": []
     },
     {
@@ -560,7 +649,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.24,
+      "importance_score": 81.45,
       "importance_reasons": []
     },
     {
@@ -573,7 +662,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.23,
+      "importance_score": 81.44,
       "importance_reasons": []
     },
     {
@@ -586,7 +675,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.04,
+      "importance_score": 81.25,
       "importance_reasons": []
     },
     {
@@ -599,7 +688,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 82.93,
+      "importance_score": 81.14,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -614,7 +703,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.74,
+      "importance_score": 80.94,
       "importance_reasons": []
     },
     {
@@ -627,7 +716,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.66,
+      "importance_score": 80.87,
       "importance_reasons": []
     },
     {
@@ -640,20 +729,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.13,
-      "importance_reasons": []
-    },
-    {
-      "title": "كوبا مقابل تايوان.. هل يتفاهم ترامب وشي؟ - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxQNnlZbV9JWjhTWU9teUNSSXJucnFCTjBaeEpNbHlGVXNUTWJyYzc3YnJadEU2N2NxUXNMbVd6akdLNjRzelJCQkFCQThVYlRyMjFrY2YzcmM0ZEFYeFI5djF6QmthTFNDMHhtZ3lWTjY4b3VCcHBCWlN2ZXdMOTFEUjZGRG53ZWVYekdROHRJV0dYVG56SDJhRURsdlZvNTQ5UEtGQ2tTWFdTOU9uQ2h2bVhlc2ZGTmZNaTNieF95dXMzMldGazVSeGo4aDN0bVJxMzd3OGM0Zk9McUZEZV9lWDFyRE9DN04tcE1YNU1FQnBvb0pzWTNmQnFTbllPdU5SNTI3MDhjSWlrMEF1aDlRdno3SnFld3lhT2RNcUpHdW93Z2U1NHh1Q1FNWkZzcDBldUlUbVdpbmR3QnQzZDNXZ1hWaXR1WkxIanNEZEtn?oc=5",
-      "source": "دويتشه فيله عربية",
-      "published": "2026-12-30T03:55:27+00:00",
-      "timestamp": 1798602927,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 81.98,
+      "importance_score": 80.34,
       "importance_reasons": []
     },
     {
@@ -666,7 +742,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 81.56,
+      "importance_score": 79.77,
       "importance_reasons": []
     },
     {
@@ -679,7 +755,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 80.91,
+      "importance_score": 79.11,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -694,7 +770,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.48,
+      "importance_score": 77.68,
       "importance_reasons": []
     },
     {
@@ -707,7 +783,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.33,
+      "importance_score": 76.54,
       "importance_reasons": []
     },
     {
@@ -720,7 +796,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.76,
+      "importance_score": 75.97,
       "importance_reasons": []
     },
     {
@@ -733,7 +809,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.9,
+      "importance_score": 75.11,
       "importance_reasons": []
     },
     {
@@ -746,20 +822,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.14,
-      "importance_reasons": []
-    },
-    {
-      "title": "أسرة منير تطالب بإنهاء أزمة أصالة وجنات: اسمه أكبر من الجدل - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTU0yempLMFN4bjBDNGhoaVljR3lna01GUldHYTA5eXU4TlRXT2hoRnRDTVVyQV9mZEg4dFRkY1FuMFR0MWhGYkJvUGRSZnFwa25POVhVTTlXQVZRa0ZnNS14aEZBYnQxckFFMV9DeEhMd09sSUV0T216T0ZsdnJyeUFxUVIybUY5U3VfYXJxUWk5U1BOUGlmYzdXeHNTMW5IbFNOLWln?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2026-12-30T00:47:02+00:00",
-      "timestamp": 1798591622,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 75.7,
+      "importance_score": 74.35,
       "importance_reasons": []
     },
     {
@@ -772,22 +835,48 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 75.59,
+      "importance_score": 73.8,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
     },
     {
-      "title": "أسرى الجغرافيا من هرمز إلى خليج المكسيك - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxOLWtSZldZdDNab184bjQ4VExyMWdXLXNIbHdBRmJDaEV3VG83MzExdFdLZXlLQ3pGR3U5QmFZYzRsTFZWY0lEcjY3N01KdnF6WmZ1RGVBNHNMNVo5eVVrWUk3emZ4VlpMMlpQTjdPanZwcGNpVS1EQVdGSDB4S2N1UXJscTNxb0k1bEwtTUlIU2NnbEZsS2xKMmxWdWh6VWVFM1Z2aERUZm95eXptanB3ZHFWV0VHUjN2WFBETUFFajlxMURYUW1sWkZreFRaR01nVWEyZlZ5Q3NMaGtySnZ2NjN4cHBONU0xbjdQY1EzVDY4RXBNVk5KVFl3Qk14UzVDS1RUWGFFTk84NVpVeU5DM2FjeERucEVIa2RlUWdxQlA5MXNlcVlkUTJnNVZUUzRsUnRnUkZvWW5tWnlrSXlCVDl5SlNobDR0aWRzaEtxUlJOZzZjN2NFbHRn0gHfAkFVX3lxTE85cGVCNmt6MzRKU08zQzFBUlJSUjg3YnBIWS1Xb2VvdUZjdmFxVmRZY0txNmZkZ3pRY3BnUXBxTndjQWlHeEtJNjJTT0F6VlB5Y3lSdXdNakp3bEk3TnJLd1k1WktpckVSNGRJa3JQRDZ1RVlMbGt2ajdkLXJIelVFYldCaXU4ZGhfOUd3cElaeGsydnIxS0owcW9HMWZHcG1ibFBGZXFGV2ItbWRhbmRHTlU0UzlBUVZYMDVoeUdPQnZQN3lPRExCVFNWc1FjcnlIMTVhQjgwRHRXVnNwYUViaVZqM0JHRVBPczBtY0hEUmRoaERBNTNEel81ZUs4Z1VMRUtmcXNYYUNpSjlNVEZGbGtlLWdJblo0WE4wQ3JBUWFjN1E4NjJHdTFZNlVERFJyVHQ1aVlhT1lYcmZXdVlUT1Fkc05OYVNyY3VsMmRURWdZYXRZUjZmNVZVak91dw?oc=5",
-      "source": "العربي الجديد",
-      "published": "2026-12-30T00:21:42+00:00",
-      "timestamp": 1798590102,
+      "title": "أسرة منير تطالب بإنهاء أزمة أصالة وجنات: اسمه أكبر من الجدل - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTU0yempLMFN4bjBDNGhoaVljR3lna01GUldHYTA5eXU4TlRXT2hoRnRDTVVyQV9mZEg4dFRkY1FuMFR0MWhGYkJvUGRSZnFwa25POVhVTTlXQVZRa0ZnNS14aEZBYnQxckFFMV9DeEhMd09sSUV0T216T0ZsdnJyeUFxUVIybUY5U3VfYXJxUWk5U1BOUGlmYzdXeHNTMW5IbFNOLWln?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-30T00:43:10+00:00",
+      "timestamp": 1798591390,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 74.85,
+      "importance_score": 73.78,
+      "importance_reasons": []
+    },
+    {
+      "title": "الحدّ من الخسارة الكوبية كي لا تكون كاملة - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxOZzNORElkVk5yZFpPaVgtR0x6U0ExM1A3cTB1Nkt0ZXJZTG1GamYtZDNuMlVrLTYzYnJCdXBtaXVETlNXM1VtRE5sNEtBVTR3NFJfbXhwRThONHpQUm5MV2ZlXzA3SE5Zc09fSmI1RTFaSXFHWjhmbXdFU0hUSFJtQk5iZUR4SklMUGh0VFVTam41QlNjRy14cXo1SVBfNkhUMWlkWkVreHRfSzVmZl9Ld0ZjeVVvdkR2Qjg3a2FkZXZoNjVzN3Z1bFpIZEZTdExpYTI5dVJWdUJSQm9LWTJEbTN0WllXRjFzZ1A4U1RPNmozRmIwU2ROeVNhY0Z0aXNMVUxJTjY3bjBxNEc3cWlvT0FfYUh6MHQ3SE1TVHpWRFBoRlR0OHJZOVlOZTM1NmNNNURrTE9NM05KMERxSkowY1RCOHh5R1ZfZ1ZneVg2RmNKV2VWRlppSk91WFdqMDJTd0NF0gHoAkFVX3lxTE95UHR1ZGNHZmgyeE95TjJQcUpXWEhiaHdtRzU3b3ZYaFhmSzRwRm4yR25vcDl5MDNOVHlLVF91RDlvMTJpcXQzY213TXJVTmFxVDZBNjVra21WQkx4MzQ4enkxVGtWSWJWZ3BZUnlJaS1rRGRkQjlPU09hNVl1T1VjM2o2emp4U2NvUGdjNkpUSXJlVzNvdzl1Zm9BbF9FcXU3TXdvbXRKeV9yNUFrbWRUblJ1bXlobUZFQXZhSlZ3TzlmUnJyTVBmTDdoRENHb1d6YXZBX21FU2dIYkI1MExZdEVEMmpMOFA5elZfM1VXbEMwZHdZZHVJc3RLRllveFdNZGhLbjJoLUhTOC1rX2ZOVmM0Z2hkZGV6WldoMUVZQlUwUWx2R20wVVZwUFhDTTNiSEF4R1Zxdjhhdk1GbTMtbXNTeTVaNEdjTE9IYXFmQTZrNndFSVE4MXl0MzNIcy1TMjRpLV9Gcw?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T00:18:10+00:00",
+      "timestamp": 1798589890,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 72.94,
+      "importance_reasons": []
+    },
+    {
+      "title": "زوجة الشهيد... حامل - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOa1ZiVWxfaW44ekRoSE9TRm9vN1N1VkRWUnJSZXFhQ0hpTl9Kay1qQmZHTV9WVWE5Z1RWRFc5UEpicmpFWGYzLWkzQnJNOF9SbG1VN0xvamM3M2d3cFFFdVFJM21RanEzNTktcmNEaWdaZmtMeEgwYXBMckN3dk1NNV9DaEhyd0hjYkNxSEtmRFhQZDhhMTgzbXg0aExCUElPdjRXWmpZR3pqSmhXSW1icHJBWXNDNHFMRFNRQdIBwgFBVV95cUxONkJxTWQwSlBEUUl0czFodkRvS1RhWV9fZXZQOG1RRkp3Z3JFNWJTRnRVVXRLWWs3ak8tbnhoc2dVTnJPV3RscGZHTjV4SV95SnRrS2Fla0dlX3loellaRUsxdnVTTUFEanJDVGZPemkzd05ybVlfd29WTjUzTnlwQXpuekdOdmFUQzg2SGpRZGZCY05NcUhXVnVaRC1QU2pjWlNIRktDLTJlbjRERGtWTC1Wek5JR0VDVDlWdjNEMmFlZw?oc=5",
+      "source": "العربي الجديد",
+      "published": "2026-12-30T00:09:19+00:00",
+      "timestamp": 1798589359,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 72.65,
       "importance_reasons": []
     },
     {
@@ -800,7 +889,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 74.13,
+      "importance_score": 72.34,
       "importance_reasons": []
     },
     {
@@ -813,23 +902,8 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.5,
+      "importance_score": 71.7,
       "importance_reasons": []
-    },
-    {
-      "title": "العراق في دقيقة 29-12-2026 - Alsumaria",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOOTdOaGJvcDVGWVNwZEtENjM5OGp3VXBrcmVPT0JUazYyeHZVMWlDQUFXOS14emkxdGNWMjdnQWIwbU9YYWRwc1BTMzEza3hRWVhTNmpXWEJ5Zncxc0dON04xbDR5TVQ5RU9pX043dHVZV3ZJTGFycnNtT01Kdm1DSG9yQXVhWW9HX0JudVFNSHNTVGRoV1EyUmhVUmx2ZVZWVzh6NWVpUkFXSVB1ckRnMFc3TzdyWEdBM1NCRUd4a1FKSWlrcXIw?oc=5",
-      "source": "السومرية",
-      "published": "2026-12-29T19:31:57+00:00",
-      "timestamp": 1798572717,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "المحافظات",
-      "importance_score": 73.2,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
     },
     {
       "title": "ألمانيا: 4 قتلى بانهيار مبنى في ليفركوزن والشرطة تشتبه بأحد السكان - France 24",
@@ -841,23 +915,8 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.4,
+      "importance_score": 70.6,
       "importance_reasons": []
-    },
-    {
-      "title": "كين يتصدر قائمة هدافي المنتخبات عالمياً في عام 2026 » وكالة الانباء العراقية (واع) | اخبار العراق - وكالة الانباء العراقية (واع)",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5IaENDOE50eFpkMmZpNFFvckh1N3d2UXhOUFA2R3A0MlVCcXFxREZkcFNLaFZhc2N4QVFiRWpzSmxpR1d4cEE5R3dPaElLb0xadkE?oc=5",
-      "source": "وكالة الأنباء العراقية",
-      "published": "2026-12-29T19:01:16+00:00",
-      "timestamp": 1798570876,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "المحافظات",
-      "importance_score": 72.17,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
     },
     {
       "title": "أصيبت بالسرطان خلال فترة اعتقالها.. وفاة الأسيرة المحررة كرم ترابي - الجزيرة نت",
@@ -869,7 +928,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.36,
+      "importance_score": 69.57,
       "importance_reasons": []
     },
     {
@@ -882,7 +941,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.06,
+      "importance_score": 69.27,
       "importance_reasons": []
     },
     {
@@ -895,7 +954,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.56,
+      "importance_score": 68.77,
       "importance_reasons": []
     },
     {
@@ -908,7 +967,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.41,
+      "importance_score": 68.62,
       "importance_reasons": []
     },
     {
@@ -921,7 +980,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 70.24,
+      "importance_score": 68.45,
       "importance_reasons": []
     },
     {
@@ -934,7 +993,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 69.9,
+      "importance_score": 68.11,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -949,7 +1008,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.04,
+      "importance_score": 67.25,
       "importance_reasons": []
     },
     {
@@ -962,7 +1021,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 67.77,
+      "importance_score": 65.97,
       "importance_reasons": []
     },
     {
@@ -975,7 +1034,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 67.2,
+      "importance_score": 65.41,
       "importance_reasons": []
     },
     {
@@ -988,7 +1047,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 66.16,
+      "importance_score": 64.37,
       "importance_reasons": []
     },
     {
@@ -1001,72 +1060,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 65.94,
-      "importance_reasons": []
-    },
-    {
-      "title": "قلق الكوبيين والإشارات غير المريحة لتايوان وما يخطط له ترمب - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOc1lMQmNZZDBZaVl3QVFfTmJBc19WNUxLUE9INUstZF9TT2lBZXlIUUZxRnh5cWxTYV82NlA0M3BNeDBpWm83TTF0elZ4dDVkQnV5UE52NUJjSmVJdVVPQ0N0WTFsZU9HUHB5TGMxcVY3b3NBcURpZG80ZWRqZllHSUhUVkxLTGhrZFZCbC13ejU4VDhQZFd3ZDdkd3BDdW9aTkVBMkhyeDF6Yy1pQWtxbUVrNFBQdkQ3OHdEeWJLbmlxRHpPVDFNWThMRXVuSm4wOEVOX2pMREpmS1BrLVhGVl9wcGFjYnhRZ3J0WmN1ZDhjdzZmOXVTQ2sxYTZkVzEzLWRpRVNBWmplcks1aEhUaE04V1pjSE5vTzFwMVJadG5DdmxWV1hHYUlQenc4LWlSSDNIeDdkTHBYQ2x6blBGV1ZOYUhHdm1hUnlJY3lfRQ?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-29T19:44:11+00:00",
-      "timestamp": 1798573451,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 65.6,
-      "importance_reasons": []
-    },
-    {
-      "title": "تمثل خُمس دخله.. لماذا ينوي ترمب حظر تحويل الأموال إلى الصومال؟ - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQdmR1cmQxVURMZlhKakZ2TWk3djdXRnFGMjRpOFNFWWx0NXlFdDh3UHZXaTVnNVhoRm1WY0UxcTFDZXo2Tko5Q21ISjFtYVZ4LUVTTlNTRURJVzRoSDBHQkFrWE1RT3lOQnpBblE5RTFKV19PLVc2a25UUUFJR1Zhcm9Nam5uTkNSNFhKVlR1UEtiZW9FcU01ME4tc3V2a1U1MXh3VlVvVGJZS180cldzM2thSUtpdGFqbmVxRVhGQ1hvQzllN0ltY3BhUFdUR05Na2JoZFhqNnNxeDJ2VnpQU1FjdUp3NzlNWVNCbV9nUUpqclRxTENjdzBrNHl4NFZQQWkxQ1kzd215eWN0TkNXZWNWOFpKNDBVWGFuLWxvWVJyb0FPOHpmeGRvTHpxMGsyVjhjeg?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-29T19:36:46+00:00",
-      "timestamp": 1798573006,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 65.36,
-      "importance_reasons": []
-    },
-    {
-      "title": "\"جنون العظمة والمال\".. بلاتر يهاجم ريال مدريد بسبب نهائي مونديال 2030 - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQdEJRb3ZlUUtUZGNuS19UQm9wQ3VEYXBDUEZEZXJHalRQYXRjUGxHVHNPZnhNOGRnRllwQlp1dkVFcnlkRnpub1dDaFA1LTRhc3VjZmRqYnlLckdxc3NwZ1NYM1Z4U0NpSFRuWG1Xbi1XcEZsbjAxMlRwLS1IdEpCVW5EZWxlajlPeDFuZTdNV0NjbVhWR3RteHcxMml2cWM1V1IzOVZzUWs2LUpBdWt1OXptdXpadGs2YTgwOG5HWFhIVFIxUHFvNDlqVTZ4cWpkSUwyWFh6UW41QmNmcnhtLWVIR0toanNMTml2MkpVQlpNQjViNjhxazY4bnRrVkd0ZmdoNmJadnVnVjVpa3prY1BPNFhPT3JkZ0FteUh6TVdXOW1Sbmp0ZGdJZnU0dDhhTTVvdnBCMGFuN1dFbjNrR0gtMHp1ZDc3SjVhLQ?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-29T19:30:00+00:00",
-      "timestamp": 1798572600,
-      "urgent": false,
-      "category": "الرياضة",
-      "region": "world",
-      "topic": "الرياضة",
-      "importance_score": 65.13,
-      "importance_reasons": []
-    },
-    {
-      "title": "الأسهم الأوروبية تسجل أطول سلسلة مكاسب في 19 شهرا - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPaTZ0N2t4N3l2bjBRc25lYWVHRnk4OGZuLVFSRHktdG8zS1dKNmhDNHZBRFIxLVY1bEc5Wl95RW5TNnVpcnFFQlNsRVBwbGMtUmxxMjJ3aWd6M0JiTmoxblF4cDZ2S3pHYVBLUF9kelVtdjhlUm16ZXNIN1FrZ3RHUFA4aWFESWNabjV3NkMtV3ZLZUpJLVMtakZ0T1ctOEtmdmRyT0JHSnRrbHVickFsY0FUTmF3Yk1XNW1CZC1FcjlqU2xTY2dMTFlJLVA2cklwUllkYk95SEt0VHRXTVY0Y2RyWVdQbDIwV1dLc2ZfWVhTU2c5QUxPakFXQ1hYaUl0dzBlTUVfTTlMUnNaWXRKaDJXUTR5R090dFBkTDVKRVVpbzliVHg1ZkdKTDhPck9rVXA3SUZpYndUbDFaVW9xTQ?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-29T19:15:25+00:00",
-      "timestamp": 1798571725,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.64,
-      "importance_reasons": []
-    },
-    {
-      "title": "حرب الظل بين كييف وموسكو امتدت إلى سوريا قبل سقوط الأسد - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxQWXIwRTJ3ZzJibUdNajAtMk81TWpTZmdreThBTW9nbFhxUElVTENVY2FnWGZJQnFsY1g4V2Vodkd1aFJBdmJVY2dhNnBxS3g4VkxNWmtfQU4zSHphU2NuRUJsa1hGNDZCRWVzRzZ0cnBOcXZVUk1iT0htYzd3LVotbGJPQVpyeDlGUElHNWJPc3BfTHlibDE4Q3lMTzBPQ3FwTG9PUkU2VldKOS1RUFdzUVJPY2MtYlhhRlktV2Z3ajhfU0xROFA2Y2h4WXNJaXRVRFFWSE9LNzBDcDlUekVFakY2cjRCRWtieDJnSGYxMnVpNkFIYVlZOWdLRy02TllBMWpyODFLVFRsNUpkdlF2T19MZWlEQmVxYzY1U1NITGxpalluOUdZZV81S3ZkMmtPWUdWM1RwbjMtMjlMMnc1N1Z2dXJ6MDY2X05vX2JwZ3V4SmZtTm5XT3hPb0NRQnM3ZlhJWkpIc2N4VUZkdVUtci1GSnRCdDk5eFBOZU84aklpNTJqVlJMbExXbnM3clRsa3JYVlBQckJ2NTZmVGFEREZjazNxNzdQZEZYdDNBSUkxT3pt0gG0A0FVX3lxTE14MmNIVV9OanZxVGY1U1hRQ3NTMDJ2bVN5dm5tazZ2RklKdG9XWk1QMGZnSzBIZXB0SmFNdFFJbTFVV1hTWXlITDVYSlhrMTl2amRqdGVvUXJnbmNza1NwelpoUFFUTldYRWp0T0g0QUQ4a1RncmUxalJNSXZabG5DYmRReVZodkNmd05lLWNsUTluRjFtbXBaQ1EtVTZONkxfLXJhZTRpQjJaQWswdFIzay1hX29JTGlkRWxQb1FLRmRIZHpSbER3VHotZU5UQjQwSGhUd01QQTdrWWdCNlZONmRNbmVVbHF5UU5TMndnVjFkeWoyaFhjY0NZUHB4bjg2S0JZdExPZVVJcFdtLXcwUjFSZ0VGMkRNc01uQ0Vhcl9hSGY4TnM3YWNtRHpneGIxbWhzbzRnNDFTUWVFek5FMkhwblJ5NkplakxEUTlRZ3pIMU5MM0Z5N1hiQmF0RnlwRmlsMm5sMk81SHdNdDVIeC1UNVZTci0yUXIzZWRoalJIRlN5aGVaTFNteWdjNTVFaXFUdVFvbmtXcDJRREN5c1gtbm1tRDdYUlVCU096RHliRFg?oc=5",
-      "source": "دويتشه فيله عربية",
-      "published": "2026-12-29T19:10:53+00:00",
-      "timestamp": 1798571453,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.49,
+      "importance_score": 64.14,
       "importance_reasons": []
     }
   ],
