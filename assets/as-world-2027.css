@@ -428,3 +428,29 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .as3-baghdad-art[data-scene="rivers"] .as3-skyline{background:linear-gradient(0deg,#163d4b,#4a786e 65%,transparent)}
 .as3-baghdad-art[data-scene="heritage"] .as3-skyline{background:linear-gradient(0deg,#3c3029,#82664a 65%,transparent)}
 @media(prefers-reduced-motion:reduce){.as3-flag,.as3-flag:after{animation:none!important}.as3-hero-dots button{transition:none!important}}
+
+/* Strong visible motion and distinct visual treatment for every hero slide */
+.as3-flag{
+ animation:as3FlagCloth 1.65s ease-in-out infinite!important;
+ transform-origin:0% 50%!important;
+ will-change:transform,filter;
+}
+.as3-flag span{position:relative;z-index:2;animation:as3FlagText 1.65s ease-in-out infinite}
+.as3-flag:before{content:"";position:absolute;z-index:1;inset:0;background:repeating-linear-gradient(100deg,transparent 0 13%,#fff2 15%,transparent 19% 31%,#0002 34%,transparent 39%);mix-blend-mode:soft-light;animation:as3ClothLight 1.65s linear infinite}
+.as3-flag:after{z-index:3;background:linear-gradient(105deg,transparent 5%,#fff5 24%,transparent 43%,#0003 62%,transparent 82%)!important;background-size:240% 100%!important;animation:as3FlagSheen 1.65s linear infinite!important}
+@keyframes as3FlagCloth{0%,100%{transform:perspective(500px) rotate(-7deg) rotateY(0deg) skewY(0deg) scaleX(1)}25%{transform:perspective(500px) rotate(-5deg) rotateY(-13deg) skewY(2deg) scaleX(.96)}50%{transform:perspective(500px) rotate(-8deg) rotateY(8deg) skewY(-2deg) scaleX(.94)}75%{transform:perspective(500px) rotate(-6deg) rotateY(-9deg) skewY(1.5deg) scaleX(.97)}}
+@keyframes as3FlagText{0%,100%{transform:skewY(0)}50%{transform:skewY(-1.5deg)}}
+@keyframes as3ClothLight{0%{transform:translateX(-18%)}100%{transform:translateX(18%)}}
+.as3-baghdad-art{isolation:isolate;transition:background 1s ease}
+.as3-baghdad-art:after{content:"";position:absolute;z-index:0;left:-5%;right:-5%;bottom:0;height:22%;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.as3-baghdad-art[data-scene="baghdad-night"]:after{opacity:1;background:radial-gradient(circle at 20% 70%,#f4cf8066 0 2px,transparent 3px),radial-gradient(circle at 38% 45%,#f4cf8066 0 2px,transparent 3px),radial-gradient(circle at 70% 65%,#f4cf8066 0 2px,transparent 3px),linear-gradient(0deg,#071522aa,transparent)}
+.as3-baghdad-art[data-scene="rivers"]:after{opacity:1;height:27%;background:repeating-linear-gradient(175deg,#8bc6c455 0 2px,transparent 3px 13px),linear-gradient(0deg,#0b3b4c 0%,#2f7880aa 45%,transparent 100%);animation:as3River 4s ease-in-out infinite}
+.as3-baghdad-art[data-scene="heritage"]:after{opacity:1;height:35%;background:radial-gradient(ellipse at 50% 100%,#d6a66a88,transparent 65%),linear-gradient(0deg,#37271dcc,transparent)}
+@keyframes as3River{0%,100%{transform:translateX(-1%)}50%{transform:translateX(1%)}}
+.as3-baghdad-art[data-scene="baghdad-night"] .as3-skyline{filter:drop-shadow(0 0 9px #f0bd6a66)}
+.as3-baghdad-art[data-scene="rivers"] .as3-skyline{transform:translateY(-2px);filter:drop-shadow(0 0 8px #9bd7d066)}
+.as3-baghdad-art[data-scene="heritage"] .as3-skyline{filter:sepia(.25) drop-shadow(0 0 8px #d5a66b66)}
+.as3-hero-dots{position:relative;z-index:5;gap:12px!important}
+.as3-hero-dots button{width:10px!important;height:10px!important;min-width:10px!important;min-height:10px!important;border:1px solid #f6e4bd!important;background:#26384a!important;opacity:.85}
+.as3-hero-dots button.active{background:#f2d28c!important;opacity:1;box-shadow:0 0 0 4px #f2d28c33,0 0 12px #f2d28c!important;transform:scale(1.18)!important}
+@media(prefers-reduced-motion:reduce){.as3-flag,.as3-flag span,.as3-flag:before,.as3-flag:after{animation:as3FlagCloth 3s ease-in-out infinite!important}}
