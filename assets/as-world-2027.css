@@ -274,3 +274,16 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .places-hub-copy .places-search-panel{padding-inline:12px!important}
  .places-hub-copy .places-map-wrap,#categoryScreen .places-map-wrap{overflow:hidden!important}
 }
+
+
+/* Mobile containment: keep the standalone Places dialog and map inside the viewport. */
+@media(max-width:700px){
+ #categoryScreen.category-screen{left:0!important;right:0!important;width:auto!important;max-width:100vw!important;min-width:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
+ #categoryScreen .category-screen-bar,#categoryScreen .category-screen-content{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ #categoryScreen .places-hub-copy{overflow-x:hidden!important;contain:layout paint!important}
+ #categoryScreen .places-hub-copy *{min-width:0;max-width:100%;box-sizing:border-box}
+ #categoryScreen .places-hub-copy .leaflet-container,
+ #categoryScreen .places-hub-copy .leaflet-pane,
+ #categoryScreen .places-hub-copy .leaflet-tile-container{max-width:100%!important}
+ body:has(#categoryScreen.visible){overflow-x:hidden!important}
+}
