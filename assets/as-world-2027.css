@@ -412,3 +412,19 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-nav#siteMenu a{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important;padding:10px 13px!important;font-size:14px!important;border-radius:9px!important;white-space:normal!important}
  .as3-menu-toggle{position:relative!important;z-index:32!important;cursor:pointer!important;touch-action:manipulation!important}
 }
+
+/* Iraqi flag fabric motion and rotating hero scenes */
+.as3-flag{transform-origin:0% 50%;animation:as3FlagWave 2.7s ease-in-out infinite;filter:drop-shadow(0 6px 8px #0005)}
+.as3-flag:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 15%,#ffffff20 32%,transparent 48%,#00000012 68%,transparent 82%);background-size:220% 100%;animation:as3FlagSheen 2.7s ease-in-out infinite}
+@keyframes as3FlagWave{0%,100%{transform:rotate(-7deg) skewY(0deg) scaleX(1)}25%{transform:rotate(-5deg) skewY(1.2deg) scaleX(.985)}50%{transform:rotate(-8deg) skewY(-1deg) scaleX(.97)}75%{transform:rotate(-6deg) skewY(.8deg) scaleX(.99)}}
+@keyframes as3FlagSheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.as3-hero-dots{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:8px}
+.as3-hero-dots button{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#e8d9b8a6;box-shadow:0 1px 4px #0008;cursor:pointer;transition:transform .25s,background .25s}
+.as3-hero-dots button.active{background:#f4d99a;transform:scale(1.35)}
+.as3-baghdad-art[data-scene="baghdad-night"]{background:radial-gradient(ellipse at 75% 20%,#d2a46b 0,#38485a 35%,#07182b 78%)}
+.as3-baghdad-art[data-scene="rivers"]{background:linear-gradient(145deg,#d2b17d 0%,#31596a 46%,#09263b 100%)}
+.as3-baghdad-art[data-scene="heritage"]{background:radial-gradient(ellipse at 45% 15%,#c99a64 0,#5a514b 40%,#0b2638 100%)}
+.as3-baghdad-art[data-scene="baghdad-night"] .as3-skyline{background:linear-gradient(0deg,#172c38,#304653 65%,transparent)}
+.as3-baghdad-art[data-scene="rivers"] .as3-skyline{background:linear-gradient(0deg,#163d4b,#4a786e 65%,transparent)}
+.as3-baghdad-art[data-scene="heritage"] .as3-skyline{background:linear-gradient(0deg,#3c3029,#82664a 65%,transparent)}
+@media(prefers-reduced-motion:reduce){.as3-flag,.as3-flag:after{animation:none!important}.as3-hero-dots button{transition:none!important}}
