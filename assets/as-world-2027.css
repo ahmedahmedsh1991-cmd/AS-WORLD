@@ -220,3 +220,33 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .as3-welcome{margin:17px 0 8px;padding:10px 14px;border:1px solid #c8a45e66;border-radius:9px;text-align:center;background:#10263b;color:#e8d39d;font-size:14px}
 @media(max-width:700px){.as3-topline{grid-template-columns:1fr 1.5fr 42px;width:96%;gap:6px}.as3-brand b{font-size:20px}.as3-brand small{font-size:10px}.as3-brand .as3-mark{width:43px;height:43px;font-size:22px}.as3-clock{min-width:0;padding:5px 7px;grid-template-columns:1fr 1fr;font-size:9px}.as3-clock .mini-clock-time{font-size:11px}.as3-clock .mini-weather{grid-column:2;grid-row:1/3}.as3-nav{justify-content:flex-start}.as3-nav a{font-size:11px!important;padding:6px 8px!important}.as3-feature-layout{grid-template-columns:1fr 1.75fr;gap:6px}.as3-side-story{min-height:0;gap:5px;padding:5px;font-size:10px}.as3-story-art{flex-basis:48px;height:47px;font-size:21px}.as3-main-story{min-height:210px}.as3-flag{height:37%;top:15%}.as3-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px}.as3-shortcuts a{min-height:61px}.as3-shortcuts a span{font-size:20px}.as3-shortcuts a b{font-size:10px}}
 @media(max-width:420px){.as3-topline{grid-template-columns:1fr 1.35fr 36px}.as3-clock{padding:4px;font-size:8px}.as3-brand{gap:5px}.as3-brand b{font-size:17px}.as3-brand small{font-size:9px}.as3-brand .as3-mark{width:36px;height:36px}.as3-menu-toggle{width:36px;height:36px}.as3-feature-layout{grid-template-columns:1fr;}.as3-side-stories{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;order:2}.as3-side-story{flex-direction:column;text-align:center;font-size:9px;line-height:1.3}.as3-story-art{width:100%;height:42px;flex-basis:auto}.as3-main-story{min-height:220px;order:1}.as3-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.as3-shortcuts a:last-child{grid-column:auto}}
+
+
+/* Concept 3 mobile correction: compact masthead, readable clock, single-row navigation */
+@media(max-width:700px){
+ .as3-topline{grid-template-columns:145px minmax(0,1fr) 42px!important;min-height:62px!important;gap:7px!important}
+ .as3-clock{width:145px!important;min-width:145px!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:3px 7px!important;padding:7px 8px!important;font-size:10px!important}
+ .as3-clock .mini-clock-time{font-size:12px!important;white-space:nowrap!important;line-height:1.25}
+ .as3-clock .mini-clock-date{font-size:10px!important;white-space:nowrap!important;line-height:1.2}
+ .as3-clock .mini-weather{grid-column:2!important;grid-row:1/3!important;display:grid!important;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:1px 4px!important;white-space:nowrap}
+ .as3-clock .mini-weather-icon{grid-column:2;grid-row:1;font-size:17px}
+ .as3-clock .mini-weather-temp{grid-column:1;grid-row:1;font-size:14px!important}
+ .as3-clock .mini-weather-label{grid-column:1/-1;grid-row:2;font-size:9px!important}
+ .as3-brand{gap:6px!important}.as3-brand b{font-size:19px!important}.as3-brand small{font-size:10px!important}
+ .as3-brand .as3-mark{width:40px!important;height:40px!important;font-size:21px!important}
+ .as3-menu-toggle{width:38px!important;height:38px!important}
+ .as3-search{margin-top:8px!important}
+ .as3-nav{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;gap:4px!important;padding:5px 8px!important}
+ .as3-nav::-webkit-scrollbar{display:none}
+ .as3-nav a{flex:0 0 auto!important}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:132px minmax(0,1fr) 38px!important;gap:4px!important}
+ .as3-clock{width:132px!important;min-width:132px!important;padding:6px!important}
+ .as3-brand b{font-size:16px!important}
+ .as3-brand small{font-size:9px!important}
+ .as3-brand .as3-mark{width:34px!important;height:34px!important;font-size:18px!important}
+ .as3-menu-toggle{width:34px!important;height:34px!important}
+ .as3-header{padding-top:8px!important}
+ .as3-search{margin-top:7px!important}
+}
