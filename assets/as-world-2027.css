@@ -1259,3 +1259,41 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
   font-size:15px!important;
  }
 }
+
+
+/* Polished compact search control; preserve width and keep icon proportional */
+.as3-search{
+ box-sizing:border-box!important;
+ min-height:34px!important;
+ padding:2px 5px!important;
+ display:flex!important;
+ align-items:center!important;
+ gap:5px!important;
+ border:1.5px solid #d8ae54!important;
+ background:linear-gradient(110deg,#071b30,#0b2948 58%,#06172b)!important;
+ box-shadow:0 2px 9px #0005,inset 0 1px 7px #7bcaff12!important;
+}
+.as3-search input{
+ flex:1 1 auto!important;
+ min-width:0!important;
+ height:27px!important;
+ min-height:27px!important;
+ line-height:1.3!important;
+}
+.as3-search button{
+ flex:0 0 26px!important;
+ width:26px!important;
+ height:25px!important;
+ min-width:26px!important;
+ padding:0!important;
+ display:grid!important;
+ place-items:center!important;
+ border-radius:50%!important;
+ font-size:15px!important;
+ line-height:1!important;
+}
+@media(max-width:700px){
+ .as3-search{min-height:34px!important;padding:2px 5px!important}
+ .as3-search input{height:25px!important;min-height:25px!important}
+ .as3-search button{flex-basis:25px!important;width:25px!important;height:24px!important;min-width:25px!important;font-size:14px!important}
+}
