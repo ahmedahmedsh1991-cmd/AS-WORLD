@@ -111,7 +111,11 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
    panel.get_by_role("button",name="← العودة إلى الصفحة الرئيسية").click()
    page.wait_for_url("**/index.html",timeout=10000)
    shortcuts=page.locator(".as3-shortcuts a")
-   if shortcuts.count()!=9: raise AssertionError(f"Homepage must show exactly nine primary category icons after returning from {key}")
+   if shortcuts.count()!=21: raise AssertionError(f"Homepage must show exactly 21 primary category icons after returning from {key}")
+   hrefs=[link.get_attribute("href") for link in shortcuts.all()]
+   if len(set(hrefs))!=21: raise AssertionError("Homepage category icons must have 21 unique destinations")
+   for href in hrefs:
+    if not href or not (ROOT / href).is_file(): raise AssertionError(f"Homepage category destination is missing: {href}")
    if not shortcuts.first.is_visible(): raise AssertionError("Primary category grid is hidden after returning home")
   if errors: raise AssertionError("JavaScript errors: "+" | ".join(errors))
   # Verify the no-Leaflet fallback still renders an OpenStreetMap embed.
