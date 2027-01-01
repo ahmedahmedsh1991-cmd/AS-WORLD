@@ -84,7 +84,9 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
      raise AssertionError("Places map container was not preserved in the cloned section")
     width=page.locator("body").evaluate("(el)=>el.scrollWidth")
     viewport=page.locator("body").evaluate("(el)=>el.clientWidth")
-    if width>viewport+2: raise AssertionError(f"Places section causes horizontal overflow: {width}>{viewport}")
+    if width>viewport+2:
+     offenders=places.locator("*").evaluate_all("(els)=>els.map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width),scroll:el.scrollWidth,client:el.clientWidth})).filter(x=>x.right>innerWidth+2||x.left< -2||x.scroll>x.client+2).sort((a,b)=>b.right-a.right).slice(0,20)")
+     raise AssertionError(f"Places section causes horizontal overflow: {width}>{viewport}; offenders={offenders}")
     query_box=places.locator('[data-clone-id="asPlacesQuery"]')
     query_label=places.locator('label[for="asPlacesQuery"]')
     query_box_width=query_box.evaluate("(el)=>el.getBoundingClientRect().width")
