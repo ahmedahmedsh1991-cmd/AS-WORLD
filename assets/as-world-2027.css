@@ -473,3 +473,18 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .as3-flagpole .as3-flag{position:absolute!important;right:calc(4% + 5px)!important;top:5px!important;width:88%!important;height:48%!important;transform-origin:right 10%!important;clip-path:polygon(0 0,100% 5%,94% 100%,0 88%)!important;animation:as3FlagCloth 1.5s ease-in-out infinite!important}
 .as3-flagpole .as3-flag span{font-size:clamp(9px,1.3vw,15px)!important}
 @media(max-width:700px){.as3-flagpole{right:5%;top:4%;width:35%;height:48%}.as3-flagpole .as3-flag{height:47%!important}}
+
+/* Final hero composition: photo fills the frame; flagpole and cloth remain separate layers */
+.as3-main-story{isolation:isolate!important;overflow:hidden!important}
+.as3-baghdad-art{position:absolute!important;inset:0!important;overflow:hidden!important;background:#07182b!important}
+.as3-baghdad-art .as3-hero-photo{z-index:0!important;object-fit:cover!important;object-position:center center!important;opacity:1;transform:scale(1.015);transition:opacity .28s ease,transform 6.5s ease!important}
+.as3-main-story:hover .as3-hero-photo{transform:scale(1.055)}
+.as3-baghdad-art:before{z-index:1!important;pointer-events:none!important;background:linear-gradient(0deg,#071321e8 0%,#07132150 48%,#07132110 100%)!important}
+.as3-flagpole{z-index:4!important;right:6%!important;top:5%!important;width:31%!important;height:70%!important}
+.as3-flagpole>i{right:3%!important;width:6px!important;background:linear-gradient(90deg,#55402b,#f5d5a0 40%,#98744c 75%,#4a3525)!important;box-shadow:2px 1px 5px #000b!important}
+.as3-flagpole .as3-flag{right:calc(3% + 6px)!important;top:6px!important;width:88%!important;height:43%!important;clip-path:polygon(0 0,100% 4%,96% 96%,0 88%)!important;transform-origin:right 8%!important;animation:as3FlagCloth 1.35s ease-in-out infinite!important;box-shadow:0 5px 10px #0008!important}
+.as3-flagpole .as3-flag:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 8%,#fff2 10%,transparent 14% 24%,#0002 27%,transparent 32%);mix-blend-mode:soft-light;animation:as3ClothLight 1.35s linear infinite}
+.as3-flagpole .as3-flag span{position:relative;z-index:2;text-shadow:0 1px 2px #fff!important}
+.as3-main-story-caption{z-index:5!important}
+@media(max-width:700px){.as3-flagpole{right:4%!important;top:4%!important;width:36%!important;height:60%!important}.as3-flagpole .as3-flag{height:40%!important}}
+@media(prefers-reduced-motion:reduce){.as3-flagpole .as3-flag{animation:none!important}.as3-baghdad-art .as3-hero-photo{transition:opacity .2s ease!important}}
