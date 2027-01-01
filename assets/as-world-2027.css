@@ -339,3 +339,8 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-clock .mini-weather-temp{font-size:12px!important}
  .as3-clock .mini-weather-label{font-size:8px!important}
 }
+
+/* Local/global clock mode switch */
+.clock-mode-toggle{grid-column:1/-1;justify-self:center;border:1px solid rgba(215,184,117,.55);border-radius:999px;background:#142a40;color:#f2d99c;padding:2px 12px;font-size:11px;font-weight:800;line-height:1.6;min-width:54px}
+.clock-mode-toggle:focus-visible{outline:2px solid #f0d28c;outline-offset:2px}
+@media(max-width:700px){.as3-clock .clock-mode-toggle{grid-column:1!important;grid-row:1!important;font-size:10px!important;padding:1px 9px!important}.as3-clock #heroClockTime{grid-row:2!important}.as3-clock .mini-weather{grid-row:3!important}.as3-clock #heroClockDate{grid-row:4!important}}
