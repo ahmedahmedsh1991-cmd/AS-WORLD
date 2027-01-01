@@ -19,7 +19,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         clock = page.locator("#heroClockTime")
         date = page.locator("#heroClockDate")
         clock.wait_for(state="visible", timeout=4000)
-        text = clock.inner_text()
+        text = clock.text_content()
         if not text.startswith("Baghdad ") or "\nUTC " not in text:
             raise AssertionError(f"Clock must show Baghdad and UTC together: {text!r}")
         if not re.fullmatch(r"Baghdad \d{1,2}:\d{2} [AP]M\nUTC \d{1,2}:\d{2} [AP]M", text):
