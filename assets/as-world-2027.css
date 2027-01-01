@@ -384,3 +384,22 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-clock .mini-weather-temp{font-size:10px!important}
  .as3-clock .mini-weather-label{font-size:7px!important}
 }
+
+/* Restore RTL header order: clock right, brand center, menu left. */
+@media(max-width:700px){
+ .as3-topline{direction:rtl!important;display:grid!important;grid-template-columns:128px minmax(0,1fr) 38px!important;grid-template-areas:"clock brand menu"!important;gap:6px!important;width:96%!important;max-width:100%!important;align-items:center!important;min-height:76px!important}
+ .as3-clock{grid-area:clock!important;justify-self:end!important;width:128px!important;max-width:128px!important;height:72px!important;min-height:72px!important}
+ .as3-brand{grid-area:brand!important;justify-self:center!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;white-space:nowrap!important}
+ .as3-brand b{font-size:clamp(14px,4.1vw,18px)!important;white-space:nowrap!important}
+ .as3-brand small{font-size:8px!important;white-space:nowrap!important}
+ .as3-brand .as3-mark{flex:0 0 auto!important}
+ .as3-menu-toggle{grid-area:menu!important;justify-self:start!important;width:38px!important;height:38px!important}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:122px minmax(0,1fr) 36px!important;gap:5px!important}
+ .as3-clock{width:122px!important;max-width:122px!important}
+ .as3-brand{gap:3px!important}
+ .as3-brand b{font-size:14px!important}
+ .as3-brand small{font-size:7px!important}
+ .as3-menu-toggle{width:36px!important;height:36px!important}
+}
