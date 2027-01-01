@@ -2388,6 +2388,13 @@ function openCategory(targetId,customTitle,portalMode=false){
     });
     const notice=document.createElement('div');notice.className='notice asw-subcategory-note';
     notice.textContent=matches?'المحتوى المطابق لتصنيف «'+label+'» ظاهر أدناه.':'هذا التصنيف جاهز، وستظهر مواده هنا عند توفر محتوى مطابق ضمن موارد القسم.';
+    const returnButton=document.createElement('button');returnButton.type='button';returnButton.className='category-back asw-subcategory-return';returnButton.textContent='← العودة إلى التصنيفات';
+    returnButton.addEventListener('click',()=>{
+     resourceItems.forEach(item=>item.hidden=false);
+     copy.querySelectorAll('.category-subgroup-heading').forEach(head=>head.hidden=false);
+     notice.remove();tilePanel.hidden=false;heading.textContent=customTitle||heading.textContent;tilePanel.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    notice.append(document.createElement('br'),returnButton);
     const previous=body.querySelector('.asw-subcategory-note');if(previous)previous.remove();
     body.insertBefore(notice,copy);
     copy.scrollIntoView({behavior:'smooth',block:'start'});
