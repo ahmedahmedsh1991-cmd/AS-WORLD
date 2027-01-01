@@ -1056,3 +1056,39 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-search input{min-height:31px!important;font-size:13px!important}
  .as3-search button{width:31px!important;height:30px!important;min-width:31px!important;font-size:20px!important}
 }
+
+
+/* Final mobile clock fit: keep every time/date/weather field inside its card */
+@media(max-width:700px){
+ .as3-topline{
+  grid-template-columns:46px minmax(0,1fr) 104px!important;
+  gap:5px!important;
+  overflow:visible!important;
+ }
+ .as3-clock{
+  width:104px!important;max-width:104px!important;min-width:0!important;
+  justify-self:end!important;overflow:hidden!important;
+  padding:6px 5px!important;
+ }
+ .as3-clock .mini-clock-time{
+  width:100%!important;font-size:9px!important;line-height:1.25!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ .as3-clock .mini-clock-date{
+  width:100%!important;font-size:8px!important;line-height:1.25!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ .as3-clock .mini-weather{
+  width:100%!important;display:flex!important;flex-wrap:wrap!important;
+  justify-content:center!important;align-items:center!important;gap:1px 3px!important;
+ }
+ .as3-clock .mini-weather-icon{font-size:12px!important}
+ .as3-clock .mini-weather-temp{font-size:10px!important;white-space:nowrap!important}
+ .as3-clock .mini-weather-label{font-size:7px!important;white-space:normal!important}
+}
+@media(max-width:380px){
+ .as3-topline{grid-template-columns:40px minmax(0,1fr) 96px!important;gap:3px!important}
+ .as3-clock{width:96px!important;max-width:96px!important;padding:5px 4px!important}
+ .as3-clock .mini-clock-time{font-size:8px!important}
+ .as3-clock .mini-clock-date{font-size:7px!important}
+}
