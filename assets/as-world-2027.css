@@ -320,3 +320,22 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 
 /* Keep Baghdad and UTC on separate readable lines on mobile. */
 .as3-clock #heroClockTime{display:block!important;white-space:pre-line!important;line-height:1.4!important}
+
+/* Final compact mobile clock: prevent Baghdad/UTC labels breaking into stacked words. */
+@media(max-width:700px){
+ .as3-topline{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) 38px!important;gap:5px!important;align-items:center}
+ .as3-clock{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:6px 5px!important;gap:3px!important;overflow:hidden!important}
+ .as3-clock #heroClockTime{grid-column:1!important;grid-row:1!important;display:block!important;direction:ltr!important;text-align:center!important;white-space:pre!important;overflow-wrap:normal!important;word-break:keep-all!important;font-size:clamp(9px,2.65vw,11px)!important;line-height:1.35!important}
+ .as3-clock #heroClockDate{grid-column:1!important;grid-row:3!important;text-align:center!important;white-space:nowrap!important;font-size:clamp(9px,2.65vw,11px)!important;line-height:1.35!important}
+ .as3-clock .mini-weather{grid-column:1!important;grid-row:2!important;display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:nowrap!important;gap:4px!important;white-space:nowrap!important}
+ .as3-clock .mini-weather-label{font-size:9px!important;white-space:nowrap!important}
+ .as3-brand{min-width:0!important}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 34px!important;gap:4px!important}
+ .as3-clock{padding:5px 3px!important}
+ .as3-clock #heroClockTime,.as3-clock #heroClockDate{font-size:9px!important}
+ .as3-clock .mini-weather-icon{font-size:14px!important}
+ .as3-clock .mini-weather-temp{font-size:12px!important}
+ .as3-clock .mini-weather-label{font-size:8px!important}
+}
