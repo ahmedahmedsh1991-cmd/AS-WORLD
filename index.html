@@ -3470,6 +3470,16 @@ aswInitPlacesFinder(document);
  ];
  let current=0,timer,busy=false;
  const flag=art.querySelector('.as3-flagpole');
+ const cloth=flag?.querySelector('.as3-flag');
+ if(cloth && cloth.animate){
+  cloth.animate([
+   {transform:'perspective(650px) rotateY(-3deg) rotateZ(-1deg) skewY(0deg) scaleX(1)'},
+   {transform:'perspective(650px) rotateY(13deg) rotateZ(1.5deg) skewY(2deg) scaleX(.96)'},
+   {transform:'perspective(650px) rotateY(-10deg) rotateZ(-2deg) skewY(-1.5deg) scaleX(.93)'},
+   {transform:'perspective(650px) rotateY(9deg) rotateZ(1deg) skewY(1deg) scaleX(.97)'},
+   {transform:'perspective(650px) rotateY(-3deg) rotateZ(-1deg) skewY(0deg) scaleX(1)'}
+  ],{duration:2200,iterations:Infinity,easing:'ease-in-out'});
+ }
  function show(n){
   if(busy)return;
   const next=(n+slides.length)%slides.length,slide=slides[next];
