@@ -180,7 +180,20 @@ def main():
         print(errors[-1], file=sys.stderr)
 
     # Refresh the next seven days once per Baghdad calendar day.
-    if existing.get("schedule_updated_for") != today_key:
+    # If any request fails, retry the schedule batch no more than once every six hours.
+    schedule_retry_for = existing.get("schedule_retry_for")
+    schedule_retry_after = None
+    if schedule_retry_for == today_key and existing.get("schedule_retry_after"):
+        try:
+            schedule_retry_after = datetime.fromisoformat(existing["schedule_retry_after"])
+        except (TypeError, ValueError):
+            schedule_retry_after = None
+
+    should_refresh_schedule = (
+        existing.get("schedule_updated_for") != today_key
+        and (schedule_retry_after is None or now >= schedule_retry_after)
+    )
+    if should_refresh_schedule:
         schedule_failed = False
         for offset in range(1, 8):
             day = today + timedelta(days=offset)
@@ -194,9 +207,19 @@ def main():
                 schedule_failed = True
                 errors.append(day.isoformat() + ": " + str(exc))
                 print(errors[-1], file=sys.stderr)
-        schedule_updated_for = None if schedule_failed else today_key
+        if schedule_failed:
+            schedule_updated_for = None
+            schedule_retry_for = today_key
+            schedule_retry_after = (now + timedelta(hours=6)).isoformat()
+            print("Upcoming schedule refresh will retry after:", schedule_retry_after)
+        else:
+            schedule_updated_for = today_key
+            schedule_retry_for = None
+            schedule_retry_after = None
     else:
         schedule_updated_for = existing.get("schedule_updated_for")
+        schedule_retry_for = existing.get("schedule_retry_for")
+        schedule_retry_after = existing.get("schedule_retry_after")
 
     # Retain only today and the next seven days, and purge any old unfiltered fixtures.
     keep = {(today + timedelta(days=i)).isoformat() for i in range(8)}
@@ -209,6 +232,8 @@ def main():
         "timezone": "Asia/Baghdad",
         "updated_at": now.isoformat(),
         "schedule_updated_for": schedule_updated_for,
+        "schedule_retry_for": schedule_retry_for,
+        "schedule_retry_after": schedule_retry_after,
         "refresh_interval_minutes": 15,
         "days": days,
         "last_error": errors[-1] if errors else None,
