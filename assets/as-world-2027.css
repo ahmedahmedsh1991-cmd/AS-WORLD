@@ -317,3 +317,6 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 @media(max-width:420px){
  #heroClockTime,#heroClockDate{font-size:10px!important;line-height:1.35}
 }
+
+/* Keep Baghdad and UTC on separate readable lines on mobile. */
+.as3-clock #heroClockTime{display:block!important;white-space:pre-line!important;line-height:1.4!important}
