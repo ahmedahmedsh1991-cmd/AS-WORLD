@@ -344,3 +344,22 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .clock-mode-toggle{grid-column:1/-1;justify-self:center;border:1px solid rgba(215,184,117,.55);border-radius:999px;background:#142a40;color:#f2d99c;padding:2px 12px;font-size:11px;font-weight:800;line-height:1.6;min-width:54px}
 .clock-mode-toggle:focus-visible{outline:2px solid #f0d28c;outline-offset:2px}
 @media(max-width:700px){.as3-clock .clock-mode-toggle{grid-column:1!important;grid-row:1!important;font-size:10px!important;padding:1px 9px!important}.as3-clock #heroClockTime{grid-row:2!important}.as3-clock .mini-weather{grid-row:3!important}.as3-clock #heroClockDate{grid-row:4!important}}
+
+/* Compact the live clock/weather card so it balances the AS WORLD brand on phones. */
+@media(max-width:700px){
+ .as3-topline{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 36px!important;gap:6px!important;align-items:center!important}
+ .as3-clock{width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:7px 6px!important;gap:4px!important;border-radius:15px!important;box-sizing:border-box!important}
+ .as3-clock .clock-mode-toggle{font-size:9px!important;line-height:1.2!important;min-width:28px!important;width:28px!important;height:22px!important;padding:1px!important}
+ .as3-clock #heroClockTime{font-size:clamp(9px,2.5vw,10px)!important;line-height:1.25!important;white-space:nowrap!important;letter-spacing:0!important}
+ .as3-clock #heroClockDate{font-size:9px!important;line-height:1.2!important;margin-top:0!important}
+ .as3-clock .mini-weather{gap:3px!important;line-height:1.15!important}
+ .as3-clock .mini-weather-icon{font-size:13px!important}
+ .as3-clock .mini-weather-temp{font-size:12px!important}
+ .as3-clock .mini-weather-label{font-size:8px!important;line-height:1.15!important}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px!important;gap:5px!important}
+ .as3-clock{padding:6px 4px!important;border-radius:13px!important}
+ .as3-clock #heroClockTime{font-size:9px!important}
+ .as3-clock #heroClockDate{font-size:8px!important}
+}
