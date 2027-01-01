@@ -1202,7 +1202,7 @@ footer{border-top-color:rgba(216,189,123,.18);background:linear-gradient(180deg,
    <a class="as3-side-story" href="#ai-tools"><span class="as3-story-art art-tech">✦</span><b>أحدث الابتكارات في عالم التقنية</b></a>
   </div>
   <a class="as3-main-story" href="#latest-news">
-   <div class="as3-baghdad-art" role="img" aria-label="مشهد فني لمدينة بغداد مع ألوان العلم العراقي"><div class="as3-skyline"><i></i><i></i><i></i><i></i><i></i></div><div class="as3-flag"><span>الله أكبر</span></div><div class="as3-tower"></div></div>
+   <div class="as3-baghdad-art" role="img" aria-label="صور فوتوغرافية حقيقية لبغداد ونهر دجلة"><img class="as3-hero-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg" alt="نهر دجلة في بغداد من جسر الشهداء" fetchpriority="high"><div class="as3-flag"><span>الله أكبر</span></div></div>
    <div class="as3-main-story-caption"><span id="as3HeroKicker">العراق والعالم</span><h1 id="as3HeroTitle">العراق في صدارة المشهد الإقليمي</h1><div class="as3-hero-dots" id="as3HeroDots" aria-label="شرائح الواجهة"><button type="button" class="active" aria-label="الشريحة 1"></button><button type="button" aria-label="الشريحة 2"></button><button type="button" aria-label="الشريحة 3"></button><button type="button" aria-label="الشريحة 4"></button></div></div>
   </a>
  </section>
@@ -3461,18 +3461,19 @@ aswInitPlacesFinder(document);
  const title=document.getElementById('as3HeroTitle');
  const dots=[...(document.querySelectorAll('#as3HeroDots button'))];
  if(!card||!art||!kicker||!title||dots.length!==4)return;
+ const photo=art.querySelector('.as3-hero-photo');
  const slides=[
-  ['العراق والعالم','العراق في صدارة المشهد الإقليمي','baghdad'],
-  ['بغداد','بغداد.. مدينة الحضارة والتاريخ','baghdad-night'],
-  ['معالم العراق','دجلة والفرات.. حكاية وطن','rivers'],
-  ['العراق الجميل','من بغداد تبدأ الحكاية','heritage']
+  ['العراق والعالم','بغداد ونهر دجلة','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg','نهر دجلة من جسر الشهداء'],
+  ['بغداد','جسر الشهداء.. من قلب العاصمة','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg/1280px-%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg','جسر الشهداء ونهر دجلة'],
+  ['حياة دجلة','قوارب تعبر نهر دجلة','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Boat_crossing_Tigris_river.jpg/1280px-Boat_crossing_Tigris_river.jpg','قارب يعبر دجلة قرب جسر الشهداء'],
+  ['العراق الجميل','مشاهد من ضفاف دجلة','https://assets.thenewregion.com/posts/hd/2012690404.webp','مشهد جوي لنهر دجلة في بغداد']
  ];
  let current=0,timer;
  function show(n){
   current=(n+slides.length)%slides.length;
   const [label,headline,scene]=slides[current];
   kicker.textContent=label;title.textContent=headline;
-  art.dataset.scene=scene;
+  photo.src=scene; photo.alt=slides[current][3];
   dots.forEach((dot,i)=>{dot.classList.toggle('active',i===current);dot.setAttribute('aria-current',i===current?'true':'false')});
  }
  function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),6000)}
