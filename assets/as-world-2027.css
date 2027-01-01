@@ -262,3 +262,15 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  #places-hub .places-results,.places-hub-copy .places-results{max-width:100%!important;box-sizing:border-box!important}
  #places-hub .places-result-actions,.places-hub-copy .places-result-actions{max-width:100%;overflow-wrap:anywhere}
 }
+
+
+/* Strict width containment for dynamically cloned places category on mobile */
+@media(max-width:700px){
+ #categoryScreen,.category-screen,.category-screen-panel{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .places-hub-copy{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important;margin-inline:0!important}
+ .places-hub-copy .places-search-panel,.places-hub-copy .places-search-form,
+ .places-hub-copy .places-search-row,.places-hub-copy .places-map-wrap,
+ .places-hub-copy .places-results{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .places-hub-copy .places-search-panel{padding-inline:12px!important}
+ .places-hub-copy .places-map-wrap,#categoryScreen .places-map-wrap{overflow:hidden!important}
+}
