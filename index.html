@@ -2489,6 +2489,23 @@ function closeCategory(){
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
+/* تفعيل بطاقات الأخبار البارزة كصفحات داخلية مستقلة مع زر رجوع */
+document.addEventListener('click',event=>{
+ const story=event.target instanceof Element?event.target.closest('.as3-side-story'):null;
+ if(!story)return;
+ const href=story.getAttribute('href')||'';
+ const routes={
+  '#latest-news':{id:'latest-news',title:'التطورات السياسية وأخبار المنطقة'},
+  '#sports-hub':{id:'sports-hub',title:'نتائج ومباريات الدوريات الأوروبية'},
+  '#tech-hub':{id:'tech-hub',title:'أحدث الابتكارات في عالم التقنية'}
+ };
+ const route=routes[href];
+ if(!route||!document.getElementById(route.id))return;
+ event.preventDefault();event.stopImmediatePropagation();
+ openCategory(route.id,route.title);
+},true);
+
+
 document.addEventListener('click',event=>{
  const card=event.target.closest('#cards article.card[data-cat="religion"]');
  if(!card)return;
