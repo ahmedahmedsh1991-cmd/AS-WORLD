@@ -1056,17 +1056,6 @@ body.as-store-detail-open{overflow:hidden}
 </div>
 
 </div>
-<section class="new-year-card" id="newYearCountdown" aria-label="العد التنازلي لرأس السنة الميلادية">
- <div class="new-year-copy"><span class="new-year-kicker">AS WORLD • مناسبة قادمة</span><h2 id="newYearTitle">باقي على رأس السنة الجديدة</h2><p id="newYearMessage">نستقبل عاماً جديداً معكم.</p></div>
- <div class="new-year-count" dir="ltr" aria-live="off"><div class="new-year-unit" aria-label="الأيام المتبقية"><b id="newYearDays">--</b><span>يوم</span></div><div class="new-year-unit" aria-label="الساعات المتبقية"><b id="newYearHours">--</b><span>ساعة</span></div><div class="new-year-unit" aria-label="الدقائق المتبقية"><b id="newYearMinutes">--</b><span>دقيقة</span></div><div class="new-year-unit" aria-label="الثواني المتبقية"><b id="newYearSeconds">--</b><span>ثانية</span></div></div>
-
- <div class="new-year-ornament new-year-fireworks" aria-hidden="true">
-  <span class="firework firework-main"></span><span class="firework firework-side"></span>
-  <span class="firework-core"></span>
-  <span class="year-mark"><small>WELCOME TO</small><b>2027</b><i>✦</i></span>
-  <span class="year-star star-a">✧</span><span class="year-star star-b">✦</span><span class="year-star star-c">✧</span>
- </div>
-</section>
 <div class="news-scope-note" aria-label="نطاق الأخبار"><span>🇮🇶 العراق</span><i></i><span>🌍 العالم</span><small>اختر نطاق التغطية من موجز اليوم داخل قسم الأخبار.</small></div>
 
 <section id="sections">
@@ -1987,16 +1976,6 @@ updateHeroClock();setInterval(updateHeroClock,60000);
  button.addEventListener('click',refresh);refresh();setInterval(refresh,30*60*1000);
 })();
  
-/* عدّاد رأس السنة حسب توقيت بغداد، ويتجدد تلقائياً لكل عام */
-function updateNewYearCountdown(){
- const zone='Asia/Baghdad',parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric'}).formatToParts(new Date()),year=Number(parts.find(part=>part.type==='year')?.value)||new Date().getUTCFullYear();
- const now=new Date(),target=new Date(`${year+1}-01-01T00:00:00+03:00`),remaining=Math.max(0,target-now),total=Math.floor(remaining/1000);
- const values={newYearDays:Math.floor(total/86400),newYearHours:Math.floor(total%86400/3600),newYearMinutes:Math.floor(total%3600/60),newYearSeconds:total%60};
- Object.entries(values).forEach(([id,value])=>{const node=document.getElementById(id);if(node)node.textContent=String(value).padStart(2,'0')});
- const title=document.getElementById('newYearTitle'),message=document.getElementById('newYearMessage');
- if(total===0){if(title)title.textContent='كل عام وأنتم بخير';if(message)message.textContent='بدأ عام جديد؛ نتمنى لكم عاماً مليئاً بالخير والإنجاز.'}
-}
-updateNewYearCountdown();setInterval(updateNewYearCountdown,1000);
 const copyrightYear=document.getElementById('copyrightYear');if(copyrightYear)copyrightYear.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',year:'numeric'}).format(new Date());
 const cards=[...document.querySelectorAll('#cards .card')], filters=[...document.querySelectorAll('.filter')], search=document.getElementById('searchInput'), empty=document.getElementById('empty');
 let category='all';
