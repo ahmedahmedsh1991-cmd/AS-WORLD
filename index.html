@@ -2331,6 +2331,13 @@ function openCategory(targetId,customTitle,portalMode=false){
   if(landing)landing.style.cssText='display:grid!important;grid-template-columns:1fr!important;gap:14px!important;visibility:visible!important;opacity:1!important;';
   copy.querySelectorAll('a.religion-choice').forEach(link=>{link.style.cssText+=';display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;min-height:120px;padding:18px;border:1px solid rgba(214,182,109,.45);border-radius:17px;background:linear-gradient(145deg,#102945,#0b1b30);color:#f3f7ff;text-decoration:none;pointer-events:auto;'});
  }
+ if(targetId==='sections'){
+  copy.querySelector('#filters')?.remove();
+  copy.querySelector('#cards')?.remove();
+  copy.querySelector('#empty')?.remove();
+  copy.querySelector('#webSearchFallback')?.remove();
+  copy.querySelectorAll(':scope > .notice').forEach(el=>el.remove());
+ }
  copy.removeAttribute('id');
  if(!panel&&!isReligionPage)copy.querySelector('.section-head')?.remove();
  if(portalMode){
