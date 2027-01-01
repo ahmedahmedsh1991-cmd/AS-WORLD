@@ -3462,23 +3462,34 @@ aswInitPlacesFinder(document);
  const dots=[...(document.querySelectorAll('#as3HeroDots button'))];
  if(!card||!art||!kicker||!title||dots.length!==4)return;
  const photo=art.querySelector('.as3-hero-photo');
- const slides=[
-  {label:'بغداد',title:'بغداد ونهر دجلة',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg',alt:'نهر دجلة من جسر الشهداء في بغداد',flag:true},
-  {label:'العالم',title:'مدن العالم.. مشاهد لا تنتهي',src:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85',alt:'أفق مدينة عالمية ليلاً',flag:false},
-  {label:'بغداد',title:'جسر الشهداء.. من قلب العاصمة',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg/1280px-%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg',alt:'جسر الشهداء ونهر دجلة في بغداد',flag:true},
-  {label:'العالم',title:'العالم من نافذة AS WORLD',src:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85',alt:'منظر طبيعي واسع من العالم',flag:false}
+  const slides=[
+  {label:'بغداد',title:'بغداد.. دجلة يعانق العاصمة',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg',alt:'نهر دجلة في بغداد من جسر الشهداء',flag:true},
+  {label:'العالم',title:'مدن العالم.. نافذة على الجمال',src:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85',alt:'أفق مدينة عالمية ليلاً',flag:false},
+  {label:'بغداد',title:'جسر الشهداء.. حكاية من بغداد',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg/1280px-%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg',alt:'جسر الشهداء على نهر دجلة في بغداد',flag:true},
+  {label:'العالم',title:'العالم من نافذة AS WORLD',src:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85',alt:'منظر طبيعي من العالم',flag:false}
  ];
- let current=0,timer;
+ let current=0,timer,busy=false;
+ const flag=art.querySelector('.as3-flagpole');
  function show(n){
-  current=(n+slides.length)%slides.length;
-  const slide=slides[current];
-  kicker.textContent=slide.label;title.textContent=slide.title;
-  photo.src=slide.src;photo.alt=slide.alt;
-  const flag=art.querySelector('.as3-flagpole');
-  flag.hidden=!slide.flag;
-  dots.forEach((dot,i)=>{dot.classList.toggle('active',i===current);dot.setAttribute('aria-current',i===current?'true':'false')});
+  if(busy)return;
+  const next=(n+slides.length)%slides.length,slide=slides[next];
+  busy=true;
+  const probe=new Image();
+  probe.onload=()=>{
+   photo.style.opacity='0';
+   window.setTimeout(()=>{
+    current=next;photo.src=slide.src;photo.alt=slide.alt;
+    kicker.textContent=slide.label;title.textContent=slide.title;
+    flag.hidden=!slide.flag;
+    photo.style.opacity='1';
+    dots.forEach((dot,i)=>{dot.classList.toggle('active',i===current);dot.setAttribute('aria-current',i===current?'true':'false')});
+    busy=false;
+   },220);
+  };
+  probe.onerror=()=>{busy=false;console.warn('Hero photo failed:',slide.src)};
+  probe.src=slide.src;
  }
- function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),6000)}
+ function restart(){clearInterval(timer);timer=window.setInterval(()=>show(current+1),6500)}
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart()}));
  card.addEventListener('mouseenter',()=>clearInterval(timer));
  card.addEventListener('mouseleave',restart);
