@@ -363,3 +363,24 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-clock #heroClockTime{font-size:9px!important}
  .as3-clock #heroClockDate{font-size:8px!important}
 }
+
+/* Small header clock: compact two-line card, no visible mode badge. */
+@media(max-width:700px){
+ .as3-topline{grid-template-columns:42px minmax(0,1fr) 150px!important;gap:7px!important;align-items:center!important}
+ .as3-clock{grid-column:3!important;width:150px!important;max-width:150px!important;min-width:0!important;height:78px!important;min-height:78px!important;padding:6px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:13px!important;overflow:hidden!important;box-sizing:border-box!important}
+ .as3-clock .clock-mode-toggle{display:none!important}
+ .as3-clock #heroClockTime{display:block!important;width:100%!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;text-align:center!important;letter-spacing:0!important}
+ .as3-clock #heroClockDate{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+ .as3-clock .mini-weather{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:3px!important;line-height:1.1!important}
+ .as3-clock .mini-weather-icon{font-size:12px!important}
+ .as3-clock .mini-weather-temp{font-size:11px!important}
+ .as3-clock .mini-weather-label{font-size:8px!important;white-space:nowrap!important}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:36px minmax(0,1fr) 132px!important;gap:5px!important}
+ .as3-clock{width:132px!important;max-width:132px!important;height:72px!important;min-height:72px!important;padding:5px!important}
+ .as3-clock #heroClockTime{font-size:9px!important}
+ .as3-clock #heroClockDate{font-size:8px!important}
+ .as3-clock .mini-weather-temp{font-size:10px!important}
+ .as3-clock .mini-weather-label{font-size:7px!important}
+}
