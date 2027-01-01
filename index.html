@@ -1206,8 +1206,28 @@ footer{border-top-color:rgba(216,189,123,.18);background:linear-gradient(180deg,
    <div class="as3-main-story-caption"><span id="as3HeroKicker">العراق والعالم</span><h1 id="as3HeroTitle">العراق في صدارة المشهد الإقليمي</h1><div class="as3-hero-dots" id="as3HeroDots" aria-label="شرائح الواجهة"><button type="button" class="active" aria-label="الشريحة 1"></button><button type="button" aria-label="الشريحة 2"></button><button type="button" aria-label="الشريحة 3"></button><button type="button" aria-label="الشريحة 4"></button></div></div>
   </a>
  </section>
- <nav class="as3-shortcuts" aria-label="اختصارات الأقسام">
-  <a href="#latest-news"><span>▤</span><b>الأخبار</b></a><a href="#sports-hub"><span>⚽</span><b>الرياضة</b></a><a href="#religion-hub"><span>♟</span><b>الدين</b></a><a href="#career-hub"><span>▥</span><b>الاقتصاد</b></a><a href="#ai-tools"><span>▦</span><b>التقنية</b></a><a href="#places-hub"><span>⌖</span><b>الأماكن</b></a><a href="#entertainment-hub"><span>▣</span><b>القنوات</b></a><a href="#learning-hub"><span>♫</span><b>القصائد</b></a><a href="#sections"><span>•••</span><b>المزيد</b></a><a href="#tech-hub" aria-label="مصادر التقنية والبرمجة"><span>＋</span><b>مصادر التقنية</b></a>
+ <nav class="as3-shortcuts" aria-label="الأقسام الرئيسية الـ21">
+  <a href="pages/category-news.html"><span aria-hidden="true">📰</span><b>الأخبار</b></a>
+  <a href="pages/category-sports.html"><span aria-hidden="true">⚽</span><b>الرياضة</b></a>
+  <a href="pages/category-religion.html"><span aria-hidden="true">📖</span><b>الدين</b></a>
+  <a href="pages/category-business.html"><span aria-hidden="true">📈</span><b>الاقتصاد</b></a>
+  <a href="pages/category-tech.html"><span aria-hidden="true">💻</span><b>التقنية</b></a>
+  <a href="pages/category-ai.html"><span aria-hidden="true">✧</span><b>الذكاء الاصطناعي</b></a>
+  <a href="pages/category-places.html"><span aria-hidden="true">📍</span><b>الأماكن</b></a>
+  <a href="pages/category-jobs.html"><span aria-hidden="true">💼</span><b>الوظائف</b></a>
+  <a href="pages/category-tools.html"><span aria-hidden="true">🧮</span><b>الأدوات والحاسبات</b></a>
+  <a href="pages/category-learning.html"><span aria-hidden="true">🎓</span><b>التعليم</b></a>
+  <a href="pages/category-entertainment.html"><span aria-hidden="true">📺</span><b>القنوات والترفيه</b></a>
+  <a href="pages/category-travel.html"><span aria-hidden="true">✈️</span><b>السفر</b></a>
+  <a href="pages/category-shopping.html"><span aria-hidden="true">🛍️</span><b>التسوق</b></a>
+  <a href="pages/category-cars.html"><span aria-hidden="true">🚘</span><b>السيارات</b></a>
+  <a href="pages/category-food.html"><span aria-hidden="true">🍽️</span><b>الطعام</b></a>
+  <a href="pages/category-music.html"><span aria-hidden="true">🎧</span><b>الصوتيات</b></a>
+  <a href="pages/category-design.html"><span aria-hidden="true">🎨</span><b>التصميم</b></a>
+  <a href="pages/category-language.html"><span aria-hidden="true">🌐</span><b>اللغات</b></a>
+  <a href="pages/category-health.html"><span aria-hidden="true">♥</span><b>الصحة</b></a>
+  <a href="pages/category-life-services.html"><span aria-hidden="true">🧰</span><b>الخدمات</b></a>
+  <a href="pages/category-knowledge.html"><span aria-hidden="true">📚</span><b>المعرفة</b></a>
  </nav>
  <div class="as3-welcome"><span>✦</span> مرحباً بك في AS WORLD — العالم بين يديك</div>
 <section id="sections">
@@ -2560,6 +2580,7 @@ window.addEventListener('popstate',()=>{if(document.body.classList.contains('cat
 document.addEventListener('click',event=>{
  const shortcut=event.target instanceof Element?event.target.closest('.as3-shortcuts a'):null;
  if(!shortcut)return;
+ if(!shortcut.getAttribute('href')?.startsWith('#'))return;
  const routes={
   'الأخبار':{id:'latest-news',title:'الأخبار'},
   'الرياضة':{id:'sports-hub',title:'الرياضة'},
