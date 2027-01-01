@@ -32,8 +32,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         utc_text = clock.text_content().strip()
         if not re.fullmatch(r"UTC \d{1,2}:\d{2} [AP]M", utc_text):
             raise AssertionError(f"Clock did not rotate to UTC after five seconds: {utc_text!r}")
-        if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
-            raise AssertionError("Date and time must use the same font size")
+        if not date.is_visible() or not date_text.strip():
+            raise AssertionError("Clock date must remain visible beneath the rotating time")
         # Mock current weather so the test is deterministic and does not depend on an external service.
         page.route("https://api.open-meteo.com/v1/forecast**", lambda route: route.fulfill(
             status=200,
