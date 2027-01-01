@@ -287,3 +287,26 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  #categoryScreen .places-hub-copy .leaflet-tile-container{max-width:100%!important}
  body:has(#categoryScreen.visible){overflow-x:hidden!important}
 }
+
+/* Mobile header refinement: keep the clock/weather card and navigation inside narrow screens. */
+@media(max-width:700px){
+ .as3-topline{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) 42px;gap:5px;width:96%;max-width:100%;direction:rtl}
+ .as3-clock{justify-self:stretch;width:100%;max-width:100%;min-width:0;min-height:58px;padding:5px 6px;gap:2px 4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+ .as3-clock .mini-clock-time{font-size:11px;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
+ .as3-clock .mini-clock-date{font-size:11px;line-height:1.35;white-space:nowrap}
+ .as3-clock .mini-weather{grid-column:2;grid-row:1/3;min-width:0;max-width:100%;justify-content:center;flex-wrap:wrap;gap:2px 4px;white-space:normal}
+ .as3-clock .mini-weather-label{font-size:9px;white-space:normal;text-align:center}
+ .as3-brand{min-width:0;max-width:100%;gap:5px}
+ .as3-brand b{font-size:clamp(15px,4.5vw,20px)}
+ .as3-brand small{font-size:9px}
+ .as3-nav{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-inline:5px}
+ .as3-nav a{flex:0 0 auto}
+}
+@media(max-width:420px){
+ .as3-topline{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 36px;gap:4px}
+ .as3-clock{padding:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .as3-clock .mini-clock-time,.as3-clock .mini-clock-date{font-size:10px}
+ .as3-clock .mini-weather-temp{font-size:13px}
+ .as3-clock .mini-weather-label{font-size:8px}
+ .as3-menu-toggle{width:36px;height:36px}
+}
