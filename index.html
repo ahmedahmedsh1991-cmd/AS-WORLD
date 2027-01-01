@@ -3452,11 +3452,13 @@ function aswInitPlacesFinder(root=document){
  }
  async function ensureMap(){
   let L;try{L=await loadLeaflet();}catch(error){const mapElement=get('asPlacesMap');if(mapElement){mapFrame=document.createElement('iframe');mapFrame.title='خريطة الأماكن';mapFrame.loading='lazy';mapFrame.referrerPolicy='no-referrer-when-downgrade';mapFrame.src='https://www.openstreetmap.org/export/embed.html?bbox=42.2%2C29.0%2C48.8%2C37.5&layer=mapnik&marker=33.3152%2C44.3661';mapFrame.style.cssText='display:block;width:100%;height:320px;border:0;background:#eef1f4';mapElement.replaceChildren(mapFrame);}return null;}
+  const mapElement=get('asPlacesMap');
+  if(!mapElement)throw Error('حاوية الخريطة غير موجودة');
+  if(mapElement._aswLeafletMap){map=mapElement._aswLeafletMap;setTimeout(()=>map.invalidateSize(true),250);return L;}
   if(!map){
-   const mapElement=get('asPlacesMap');
-   if(!mapElement)throw Error('حاوية الخريطة غير موجودة');
    mapElement.style.minHeight='320px';
    map=L.map(mapElement,{scrollWheelZoom:false,tap:true}).setView([33.3152,44.3661],6);
+   mapElement._aswLeafletMap=map;
    const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',crossOrigin:true});
    const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO',crossOrigin:true});
    let fallbackStarted=false,iframeFallback=false;
