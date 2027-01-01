@@ -661,3 +661,25 @@ body:not(.category-screen-open) footer{margin-top:18px!important;padding:12px 0!
  .as3-main-story{min-height:clamp(220px,62vw,330px)!important}
  .as3-shortcuts{order:2!important;margin:12px 0 14px!important}
 }
+
+
+/* Enforce the requested visual order on the home screen: hero image first, sections underneath. */
+body:not(.category-screen-open) main#main-content.as3-main{
+ display:flex!important;
+ flex-flow:column nowrap!important;
+}
+body:not(.category-screen-open) main#main-content.as3-main > .as3-feature-layout{
+ order:1!important;
+ position:relative!important;
+ inset:auto!important;
+ grid-row:auto!important;
+ grid-column:auto!important;
+}
+body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
+ order:2!important;
+ position:relative!important;
+ inset:auto!important;
+ grid-row:auto!important;
+ grid-column:auto!important;
+ margin-top:22px!important;
+}
