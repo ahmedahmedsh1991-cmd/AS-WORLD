@@ -2064,9 +2064,10 @@ if(mobileMenuButton&&siteMenu){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else if(siteMenu.classList.contains('open'))closeMenu(true)}});
 }
 
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent='Baghdad '+baghdad+' · UTC '+utc;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
-// Keep Baghdad and UTC visible together; refresh every minute without seconds.
-updateHeroClock();setInterval(updateHeroClock,60000);
+let heroClockMode='baghdad';
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent=(heroClockMode==='baghdad'?'Baghdad ':'UTC ')+(heroClockMode==='baghdad'?baghdad:utc);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
+// Alternate Baghdad and UTC every five seconds; keep the clock free of seconds.
+updateHeroClock();setInterval(()=>{heroClockMode=heroClockMode==='baghdad'?'utc':'baghdad';updateHeroClock()},5000);
 
 // طقس بغداد الحالي من Open-Meteo، بلا مفتاح API، مع تحديث دوري ورسالة آمنة عند تعذر الخدمة.
 (function initHeroWeather(){
