@@ -1092,3 +1092,66 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-clock .mini-clock-time{font-size:8px!important}
  .as3-clock .mini-clock-date{font-size:7px!important}
 }
+
+
+/* Verified RTL header layout: menu left, AS WORLD centered, clock fully visible right */
+.as3-topline{
+ direction:ltr!important;
+ display:grid!important;
+ grid-template-columns:clamp(58px,7vw,82px) minmax(0,1fr) clamp(150px,19vw,205px)!important;
+ align-items:center!important;
+ width:min(1180px,96%)!important;
+ min-width:0!important;
+ gap:clamp(7px,1.2vw,14px)!important;
+}
+.as3-topline>.as3-menu-toggle{
+ grid-column:1!important;grid-row:1!important;
+ justify-self:start!important;align-self:center!important;
+}
+.as3-topline>.as3-brand{
+ grid-column:2!important;grid-row:1!important;
+ justify-self:center!important;align-self:center!important;
+ min-width:0!important;max-width:100%!important;
+}
+.as3-topline>.as3-clock{
+ grid-column:3!important;grid-row:1!important;
+ justify-self:end!important;align-self:center!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+@media(max-width:700px){
+ .as3-topline{
+  direction:ltr!important;
+  grid-template-columns:46px minmax(0,1fr) 112px!important;
+  width:96%!important;min-height:92px!important;gap:5px!important;
+ }
+ .as3-topline>.as3-menu-toggle{
+  grid-column:1!important;width:44px!important;height:44px!important;
+  justify-self:start!important;
+ }
+ .as3-topline>.as3-brand{
+  grid-column:2!important;justify-self:center!important;
+  gap:4px!important;white-space:nowrap!important;
+ }
+ .as3-topline>.as3-brand b{font-size:clamp(16px,4.5vw,22px)!important}
+ .as3-topline>.as3-brand small{font-size:clamp(7px,2.1vw,10px)!important}
+ .as3-topline>.as3-brand .as3-mark{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+ }
+ .as3-topline>.as3-clock{
+  grid-column:3!important;width:112px!important;max-width:112px!important;
+  min-width:0!important;justify-self:end!important;
+  padding:6px 5px!important;
+ }
+ .as3-clock .mini-clock-time{font-size:9px!important;white-space:nowrap!important}
+ .as3-clock .mini-clock-date{font-size:8px!important;white-space:nowrap!important}
+ .as3-clock .mini-weather{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:1px 3px!important}
+ .as3-clock .mini-weather-temp{font-size:10px!important}
+ .as3-clock .mini-weather-label{font-size:7px!important}
+}
+@media(max-width:380px){
+ .as3-topline{grid-template-columns:40px minmax(0,1fr) 104px!important;gap:3px!important}
+ .as3-topline>.as3-clock{width:104px!important;max-width:104px!important}
+ .as3-topline>.as3-brand .as3-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
+ .as3-topline>.as3-brand b{font-size:15px!important}
+}
