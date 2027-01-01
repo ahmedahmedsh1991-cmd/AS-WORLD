@@ -619,3 +619,36 @@ body:not(.category-screen-open) #sections{display:none!important}
  .as3-shortcuts a b{font-size:13px!important}
 }
 body:not(.category-screen-open) #sections{display:none!important}
+
+
+/* AS WORLD full homepage organization: one clear entry point, all content opens inside category pages */
+.as3-main{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:20px!important;
+}
+.as3-shortcuts{order:1!important;margin:20px 0 4px!important}
+.as3-feature-layout{order:2!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0 0 8px!important}
+.as3-side-stories{display:none!important}
+.as3-main-story{width:100%!important;min-height:clamp(190px,34vw,340px)!important}
+.as3-welcome{display:none!important}
+.as3-nav{display:none!important}
+.as3-menu-toggle{display:none!important}
+/* Keep all detailed category content in its own overlay, not as a long homepage feed. */
+body:not(.category-screen-open) .as3-main>section:not(.as3-feature-layout):not(#sections){
+ display:none!important;
+}
+body:not(.category-screen-open) .as3-main>.fold-section,
+body:not(.category-screen-open) .as3-main>.world-portals,
+body:not(.category-screen-open) .as3-main>.daily-brief,
+body:not(.category-screen-open) .as3-main>.news-headlines{
+ display:none!important;
+}
+body:not(.category-screen-open) #sections{display:none!important}
+body:not(.category-screen-open) footer{margin-top:18px!important;padding:12px 0!important}
+@media(max-width:700px){
+ .as3-main{gap:12px!important}
+ .as3-shortcuts{order:1!important;margin:12px 0 2px!important}
+ .as3-feature-layout{order:2!important}
+ .as3-main-story{min-height:205px!important}
+}
