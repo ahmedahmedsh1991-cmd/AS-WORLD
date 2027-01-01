@@ -2064,10 +2064,9 @@ if(mobileMenuButton&&siteMenu){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else if(siteMenu.classList.contains('open'))closeMenu(true)}});
 }
 
-let heroClockMode='local',heroClockSeconds=0;
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent=(heroClockMode==='local'?'Baghdad ':'UTC ')+(heroClockMode==='local'?baghdad:utc);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit',year:'numeric'}).format(now).replaceAll('/',' / ')}
-// The clock alternates Baghdad and UTC automatically; no separate toggle control is present.
-updateHeroClock();setInterval(()=>{heroClockSeconds++;if(heroClockSeconds>=5){heroClockMode=heroClockMode==='local'?'global':'local';heroClockSeconds=0}updateHeroClock()},1000);
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent='Baghdad '+baghdad+' · UTC '+utc;date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ')}
+// Keep Baghdad and UTC visible together; refresh every minute without seconds.
+updateHeroClock();setInterval(updateHeroClock,60000);
 
 // طقس بغداد الحالي من Open-Meteo، بلا مفتاح API، مع تحديث دوري ورسالة آمنة عند تعذر الخدمة.
 (function initHeroWeather(){
@@ -3591,10 +3590,10 @@ aswInitPlacesFinder(document);
  if(!card||!art||!kicker||!title||dots.length!==4)return;
  const photo=art.querySelector('.as3-hero-photo');
   const slides=[
-  {label:'بغداد',title:'بغداد.. دجلة يعانق العاصمة',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg',alt:'نهر دجلة في بغداد من جسر الشهداء',flag:false},
-  {label:'العالم',title:'مدن العالم.. نافذة على الجمال',src:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85',alt:'أفق مدينة عالمية ليلاً',flag:false},
-  {label:'بغداد',title:'جسر الشهداء.. حكاية من بغداد',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg/1280px-%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg',alt:'جسر الشهداء على نهر دجلة في بغداد',flag:false},
-  {label:'العالم',title:'العالم من نافذة AS WORLD',src:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85',alt:'منظر طبيعي من العالم',flag:false}
+  {label:'بغداد',title:'بغداد.. دجلة يعانق العاصمة',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tigris_river_from_Al_Shohada%27_bridge.jpg/1280px-Tigris_river_from_Al_Shohada%27_bridge.jpg',alt:'نهر دجلة في بغداد من جسر الشهداء'},
+  {label:'العالم',title:'مدن العالم.. نافذة على الجمال',src:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85',alt:'أفق مدينة عالمية ليلاً'},
+  {label:'بغداد',title:'جسر الشهداء.. حكاية من بغداد',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg/1280px-%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D8%B4%D9%87%D8%AF%D8%A7%D8%A1-_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82_iraq_-_baghdad.jpg',alt:'جسر الشهداء على نهر دجلة في بغداد'},
+  {label:'العالم',title:'العالم من نافذة AS WORLD',src:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85',alt:'منظر طبيعي من العالم'}
  ];
  let current=0,timer,busy=false;
  function show(n){
