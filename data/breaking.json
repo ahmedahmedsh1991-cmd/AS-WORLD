@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T08:35:38.947176+00:00",
+  "updated_at": "2027-01-01T09:26:56.753842+00:00",
   "interval_minutes": 10,
   "sources_count": 14,
-  "unique_sources_count": 12,
+  "unique_sources_count": 13,
   "ranking_method": "recency plus explicit urgent label, Iraq relevance, and economy topic; source-diversified",
   "items": [
     {
@@ -15,10 +15,23 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 102.97,
+      "importance_score": 101.26,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
+    },
+    {
+      "title": "المغنية الأميركية أليسيا كيز تعود لتقديم حفل جوائز غرامي 2027 - العربي الجديد",
+      "url": "https://news.google.com/rss/articles/CBMi6wNBVV95cUxQc01fZjRqa1FRUC1VLVBSVzVWSkRuR1lfc1phMHplWGZfQ0kycjJ4em9TblJjUjFWSnpBSW5jaWxhc1dsdzZKMzZRTXIzVG9uSXVyM09UQlFVUGMwRDJuMjhWMEVfbk40Z1hiMF92YjdtdjdoM19mRVBydnNyZnF0N0dORFN4WHdISG1lUDdpR29TTy03Z05Bc1FMalZRX1ZJY3RuZ2lrV0hWX255TGxjVUsxazNDOUJibHNYWFFGSm9IZ0dTSDdMYXg1ak4yb0JTU3hTc2FDbmwtS3pFZzZQVFk2M0Uxcllpbl9TWXkxcTVlSlFWUWxvZ3E2bjZWQXV0aXlJSFZpZ0k4OWxxWUl0Vm4wWG9ycFdmX1VHalcybG5TeWJ0N2syUkZCb3dObVAzQUczV3NVMEdSTDlacTdZSlk0TDdaVVdfSkxRZlZlaFhFdEdEekJ2bXMtV2J0N2pVaFRZb0E5cU1Pbm12WHpOSGlDRkFBOWlHN0dJTGhBRmlIV1ZNb2hVM2tvaW1iclNSVVFUcDZZX2UwdW5MbG5UeVJTNlhJSGtvMExMOG1qT1hUdm52N2RYZGUtWWM5Q0xmVDVXQTN1bVFmdEJjTWZGZ0hsd0M3bFE5cy1wbU5Ld0MyUGJpajdxNUVYcw?oc=5",
+      "source": "العربي الجديد",
+      "published": "2027-01-01T09:13:47+00:00",
+      "timestamp": 1798794827,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 99.56,
+      "importance_reasons": []
     },
     {
       "title": "\"ستاندرد آند بورز 500\" يسجل أطول سلسلة خسائر شهرية منذ 1957 - العربية",
@@ -30,7 +43,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 99.03,
+      "importance_score": 97.32,
       "importance_reasons": []
     },
     {
@@ -43,7 +56,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 98.45,
+      "importance_score": 96.74,
       "importance_reasons": []
     },
     {
@@ -56,7 +69,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 98.38,
+      "importance_score": 96.67,
       "importance_reasons": []
     },
     {
@@ -69,7 +82,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 98.34,
+      "importance_score": 96.63,
       "importance_reasons": []
     },
     {
@@ -82,7 +95,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 98.34,
+      "importance_score": 96.63,
       "importance_reasons": []
     },
     {
@@ -95,7 +108,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.91,
+      "importance_score": 96.2,
       "importance_reasons": []
     },
     {
@@ -108,7 +121,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.74,
+      "importance_score": 96.03,
       "importance_reasons": []
     },
     {
@@ -121,7 +134,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 97.38,
+      "importance_score": 95.67,
       "importance_reasons": []
     },
     {
@@ -134,7 +147,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.38,
+      "importance_score": 95.67,
       "importance_reasons": []
     },
     {
@@ -147,7 +160,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.12,
+      "importance_score": 95.41,
+      "importance_reasons": []
+    },
+    {
+      "title": "كواليس خطة نتنياهو لإسقاط الحكومة الإسرائيلية التي أطاحت به للتو | CNN Arabic | CNN - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOFczc1ZST1Z2enRsTGp4VmZkUy00R2syOXZyVkJ0OVY2QnZ2MVdOel85RlZ5d283aVRNR25XcWFORnEyNXp0dUhuSU5DRGdhR1kxREcwTlMyc2s5UlBzT1owdEwxbmdDUUhYcEp6U2NydmVTSktWRXdzR0diRUhGMDkxQ01SY1ZpMXhfMkdhd1R2RFYwcktBTXF5NVBwTWk4?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T07:06:28+00:00",
+      "timestamp": 1798787188,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 95.32,
       "importance_reasons": []
     },
     {
@@ -160,7 +186,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.0,
+      "importance_score": 95.29,
       "importance_reasons": []
     },
     {
@@ -173,7 +199,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 96.33,
+      "importance_score": 94.62,
+      "importance_reasons": []
+    },
+    {
+      "title": "\"لم أرَ شيئًا كهذا من قبل\".. مراسل CNN يرصد تحركات عسكرية في كوبا - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQN3NIR2pCQWdzRDJDSUZheF9DdEVQNHNNX2JkQzZHWmFTZFc1SGZpRjllOEM5QzNjNlhVcDc1UG9Wenh3YTZnNWdXOWFpTnV1aTJGZnJ1bXhfR0ZQdFVRblM5eFB0WTNnX3NGYm1fRll2NzZ5YThMTl8xWmo4Y29VcFpRbmg0WUNmRzF1cWNEYjhacEtB?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T06:37:03+00:00",
+      "timestamp": 1798785423,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 94.34,
       "importance_reasons": []
     },
     {
@@ -186,7 +225,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 96.0,
+      "importance_score": 94.29,
+      "importance_reasons": []
+    },
+    {
+      "title": "مصرع 30 على الأقل في انهيار ثلجي يدفن قرية في كشمير - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QeVNiOTNuZ09waHNGdVZwN2JkRnRvSUpkdkJzelJ6WkZ0aHVzY0g3NDdkbVVEb1hEOG5ybVJfLTkxQTJ0aFBCWjFvTTFJbjZvcFZYV2xBYy1fZ2ZwMWfSAWNBVV95cUxPOGJnUVVhRFBNemtqMk5VZTdLdVJYdnBORGljVE1UZFVnZzRpYXhWUGF2eTVTWEtfSHA0aksxdzZoUEh3a21INE8zaDd2aERRb2t0d05lWGtFd2lySEo0a3Rwalk?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2027-01-01T06:17:42+00:00",
+      "timestamp": 1798784262,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 93.69,
       "importance_reasons": []
     },
     {
@@ -199,7 +251,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.35,
+      "importance_score": 93.64,
       "importance_reasons": []
     },
     {
@@ -212,7 +264,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.27,
+      "importance_score": 93.56,
       "importance_reasons": []
     },
     {
@@ -225,7 +277,46 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.81,
+      "importance_score": 93.1,
+      "importance_reasons": []
+    },
+    {
+      "title": "بالشورت والريش الأحمر والكريستال.. هكذا ودّعت هيفاء وهبي العام 2026 - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa2dZajRYdnZmTVR4d1FoNlNfb0RjY25UU2wxeVBqeWxqOE1QdENJZTZTYWVCWGhlNHZVajdZb1Rib19fdXlacGNwU0hJMjFMOVRYRmthRHhPU1VmN1daSDE0cEtRNnJjM0dqaURSTmlCTEhpZVFOTFRXWVFZTFdUN2RQLTNjUDNka001dkwyNA?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T05:45:33+00:00",
+      "timestamp": 1798782333,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 92.62,
+      "importance_reasons": []
+    },
+    {
+      "title": "ترامب: \"لم أتخذ قراراً بشأن استئناف الضربات العسكرية ضد إيران\" - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9HRUYyYlBsSmVyTTVPaEdNY0pVVkprVzdJNHZPeElENnhob1J2RDBKVDBBT0tQbjBsdDZPc3RJZ0FfdlM0aHduLU9mNHRlN1RrZFlLVHhzMk9OVEh5cXfSAWNBVV95cUxPWFRkTmpHVmp2SUZHeV9JTGtaeV9FUWxRdy0wS0ZXVG9JXzNJWkRNWHJVV0NLUEhOV2l1S3V3Y2FncmcyYmtkQzhRZDdSa2ZDbEVsaGU5NG9EYmowY1F5Q3M4VGc?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2027-01-01T05:19:13+00:00",
+      "timestamp": 1798780753,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 91.74,
+      "importance_reasons": []
+    },
+    {
+      "title": "الملكة رانيا والأميرة رجوة وحفيدتا الملكة.. إطلالات عائلية في استقبال 2027 - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTW1tT0lYWHhLbEg2SlJvZ3djVVk1b2prZTY5OHUtUGxaUjc5WnpESkg5ZTNsVTZrcjhPZTBDQVlIWWpjMmlMcGFSbmU5bkU5eU1ZMW4tN1YwQjJJTVRzOEw0RVR6c1Z0TlEzM0JVZGhkLXg1cmNGUThWa29uZ2Vrb1Zn?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T04:51:38+00:00",
+      "timestamp": 1798779098,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 90.82,
       "importance_reasons": []
     },
     {
@@ -238,20 +329,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 92.26,
-      "importance_reasons": []
-    },
-    {
-      "title": "أول تعليق لترامب عن اجتماع إدارته \"رفيع المستوى\" بشأن إيران - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTHVqWDVLTGtDbmNKSHF0alVEVmlwSndBaTZUdnBPWTVzTklnN1lTdzVNbVRUcWtmTE01OEVHeTEwWlF4MGUtRnpKdUE1Q3ZGMXdpcVBqVmV2UHpyYXhpd1RDMUdrM2pBRFFIejhQWGp0dkZDUUJ3QXlTRndqT2VyVzFKSWNBZVNMYnVGMXFtNlBiYUpKVTZ3MDlWN050QklqYU5Sa0U4SDVqQVBENVNHTE5hUVFXVkZnOHZF?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2027-01-01T04:26:43+00:00",
-      "timestamp": 1798777603,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 91.7,
+      "importance_score": 90.55,
       "importance_reasons": []
     },
     {
@@ -264,7 +342,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 91.6,
+      "importance_score": 89.89,
       "importance_reasons": []
     },
     {
@@ -277,7 +355,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.46,
+      "importance_score": 89.75,
       "importance_reasons": []
     },
     {
@@ -290,8 +368,23 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.31,
+      "importance_score": 88.6,
       "importance_reasons": []
+    },
+    {
+      "title": "ديسمبر 2026 - شفق نيوز",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TdHJBVnBoeUxrNjhfUGcxdXlUSGVpNnBPM1FaVi1FUkh5c1RvaVlFUUE4UkNwSi1xX2cxQU1WZGU2clRjOWx1bHBTOWxWNThaOHNfaTFZUkFBOWRpekhnNFdtd056czhP?oc=5",
+      "source": "شفق نيوز",
+      "published": "2026-12-31T23:16:53+00:00",
+      "timestamp": 1798759013,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "العالم",
+      "importance_score": 87.66,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "وزن الرواية - العربي الجديد",
@@ -303,11 +396,11 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.81,
+      "importance_score": 87.1,
       "importance_reasons": []
     },
     {
-      "title": "بالصور: كيف استقبل العالم عام 2027؟ - BBC",
+      "title": "بالصور: كيف استقبل العالم سنة 2027؟ - BBC",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LREcxUVNDUERzWWtGR1h6eU1Vd1pPWTRjTTJDQjR6UHZFQ2doZ0lRcG1NczdUdjBERkhzbVktVVFPUE1WcnNMeE5nUkVCTTBOV0pWQ3RZb0Z0NHk4ZFHSAWNBVV95cUxQVG5oVnNKWmNiUDVsSlhfSlhEVm56Q1QtbVIxMkdueTQ0MTF1QXAxSEZ1dHBsYzJDUHNRS2hjS1JTUk9OM1ZVdjkyOS1adGx3bUxLN29hT1p6Ynp1d2lTRWJmQWs?oc=5",
       "source": "بي بي سي عربي",
       "published": "2027-01-01T02:58:36+00:00",
@@ -316,7 +409,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.77,
+      "importance_score": 87.06,
       "importance_reasons": []
     },
     {
@@ -329,7 +422,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.6,
+      "importance_score": 86.89,
       "importance_reasons": []
     },
     {
@@ -342,7 +435,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.85,
+      "importance_score": 84.14,
       "importance_reasons": []
     },
     {
@@ -355,7 +448,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.77,
+      "importance_score": 84.06,
       "importance_reasons": []
     },
     {
@@ -368,7 +461,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.82,
+      "importance_score": 83.11,
       "importance_reasons": []
     },
     {
@@ -381,7 +474,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.46,
+      "importance_score": 82.75,
       "importance_reasons": []
     },
     {
@@ -394,7 +487,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.4,
+      "importance_score": 82.69,
       "importance_reasons": []
     },
     {
@@ -407,7 +500,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.38,
+      "importance_score": 82.67,
       "importance_reasons": []
     },
     {
@@ -420,7 +513,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.86,
+      "importance_score": 81.15,
       "importance_reasons": []
     },
     {
@@ -433,20 +526,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.92,
-      "importance_reasons": []
-    },
-    {
-      "title": "شبهات هدم منازل الفلسطينيين تلاحق شركات إيطالية - العربي الجديد",
-      "url": "https://news.google.com/rss/articles/CBMimgNBVV95cUxPdzM5c1MteEFTOFZLUk5RbDZscmFockJvVEMtanBYUkY2Q0hOX2E2dTc3b2VObWFWaXFGRUZOcGJJSnhUd3lXaW1TNGU5LUZSb1BUc3o1VUFWbUlpbXNOYWJhSnBsSlZPbnRuM1lCbEhFUmJKekk2aEF0S2g4a0NONEFsNGFqdVhBVl9kLU9MdmY0bHhBZDI0dHlnSmk3MHpJOFRfcGh4T3BTYU5fWlpfOTZXVk9RM1hlX2dlU2lUbmRxUTZ3NVlGWThXSEg1RFNfdEt4N1FuMWRybVg1bWUxLWhBcVhlTUNtT2ExZEJQZFRPQUlKYjFaamZCVDFnSHkxMUotXy0wVkJGT0N2bDhTM3YxZzFhNU8yNGRsbE9tX3I3TWxQcU9SbThnLVlzOWNSZVJlZjBMZVJ6Y1F5TndyX0lic0pTQVNIcnFNZXphclRRY3hhUEtXekZFTXM5SEhDUmpnMjNTMllVZk00aW16RUlCUk0zd1pSSjZpa3BtRjZLS3RtZW9XUTNDcUxnVWExZHJpOUJILURhUdIBnwNBVV95cUxNYk42MUFudk9xUXY4bS1lVkRkVHFWSkpWclV1ZVpFVEUtYmxGV0d0a2dKY3dseEl6enFkR1ZOZlVrbXd4dG5tQWNsNV90REVrcEZKTXJwcDhqSGw5U1hhZE1lT3lCYjI3di1NbUp3ZUNQaGh6aGVoTHdVTjNIZUlPSExDa29pR3FkdTRMdU9GckhBTjZORFZWck1LYXJsdmpxQlF1Zll3VV9SNVNOaWRYajFxTkt2RUdQUkdlUlpjakEzSk54cFk4TUJjT0ktQmNDM3hseFM5ZmdYMEZZRFZib2U1RTU0RWtzSk5mNUZuQ1NjaFV0aXE5d1RGajFxaF9HelI1bV9nM196ZDhPRGJZUlltTUlLbk9HdnBFazBtQ250M2FXanBQS2tQWHNQcmhSQmhhanBtd0ZqSDB5TUpfNXJGUF9fRUlGalZBMEZjRDgweFhPSE5ENkJtenJ3UTl1aXVhakFtVXFPS0pWeXE3Q0dfVGxybUJHeVhMOHlwcmFWNVJrRzVEa251eVFSUkgzTDdULUhtQW4tNVE1NC1r?oc=5",
-      "source": "العربي الجديد",
-      "published": "2026-12-31T23:00:03+00:00",
-      "timestamp": 1798758003,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 80.81,
+      "importance_score": 79.21,
       "importance_reasons": []
     },
     {
@@ -459,7 +539,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.81,
+      "importance_score": 79.1,
       "importance_reasons": []
     },
     {
@@ -472,20 +552,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.42,
+      "importance_score": 78.71,
       "importance_reasons": []
     },
     {
       "title": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا - سكاي نيوز عربية",
       "url": "https://news.google.com/rss/articles/CBMinwNBVV95cUxOZW1pMmlyaWtvVFprZDZ3dm9WWjBFdkV1VTVVelFHem44ZWJvQ2l2V1RueEpaZjZCWk1fYzlJaXR3cHVMQVBuUENPSDVqSDB1QWJrRFl6RVhlLXpEOWZ1VGtab1lEVlNvSjZ3SG95UllpaGduc3JDVVJHOTVfY3U5aktJeEM2MXNaR05jNDI0M0cxX1RROG45aHBrVzB0UjZvdUstTDVmRXFzRXFlV2M2Y1pHMkVPOUNycWZFa0RIMkhma01CRElTbEdZdDZoM3daeGhzLW1fSnUzUl92dFJ6Qm9zNVo3R0NGR3F0Q3dSTzhjSUxHU1VjendFdkNPVmRzeTh6bVNXYmpnM2VkSlZyQklBS18zSE1yWHJwTVJvM3FZUGFKRE0zamkwTzdBcXdsQllXNDBwNTVMd3ZIQW1iMGktTHNPQXltNkdDVXlxQXBISnU2UGRWaTh5TFh0N212Si1xX2dZMFVIUWNKRDh1UVVyLVNUQWFnU2JxbEZhVDE1UGgteWtoeTJMNWMxWmJ0eDRaYS1jUE81dlNVLTVZ0gGkA0FVX3lxTE5tNk02cHVhLWlINlpRWlZpeWJUa2lSOTlWN216OEJTeXBIaUxvYWJVYzg0MmJUT1Iyd1NSeGpCQ0J2MURRZ3lCcW1aU3RDVVpuZlRlTUFNVDk2S0dLYlB6bXhHclhYVFFoV1l5YkRIOGlvYUQ1YmtPMXh0NUdBNkRXS3NaWjZSODlRbHVIQ3VJMERvb29sdUJIV3VwUmdWdEtNTllFSnNtOHM3Tkl3UDFVSWRWd1VCWWZjMGlWRjREY0lzZjVvaWRTWGJiVFNhX05QS3R6R1ZIaUVYa3dRa0I3NXdBNkFuZGlwUVVNMG1XZlZ6d01XbW80cEdWelBYblVzZTFrYVJZZVRwdTRnRmo5RmlaTkt1R0RFNDg4Zkp5Zk8ydWxMTWdpT25NSm1KcDlaSWVNLTRQdC1XWm1maFdiQzNlblNpVTFJUG5YdXlFSkViQmFJQlN4bVpTbEc2REh1VXZiZ0w4aElPUEtUclg5ZHd3RTJxX0ZnNHRLa3ZNcVBvSjE5SFlLcHI3RUR2bVFuSWNpRmV3blo0X3FqYnBPUTVreQ?oc=5",
       "source": "سكاي نيوز عربية",
-      "published": "2026-12-31T22:46:41+00:00",
-      "timestamp": 1798757201,
+      "published": "2026-12-31T22:45:06+00:00",
+      "timestamp": 1798757106,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 80.37,
+      "importance_score": 78.61,
       "importance_reasons": []
     },
     {
@@ -498,7 +578,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 80.2,
+      "importance_score": 78.49,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -513,7 +593,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.11,
+      "importance_score": 77.4,
       "importance_reasons": []
     },
     {
@@ -526,7 +606,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.03,
+      "importance_score": 77.32,
       "importance_reasons": []
     },
     {
@@ -539,7 +619,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.97,
+      "importance_score": 77.26,
       "importance_reasons": []
     },
     {
@@ -552,7 +632,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.27,
+      "importance_score": 76.56,
       "importance_reasons": []
     },
     {
@@ -565,7 +645,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.9,
+      "importance_score": 76.19,
       "importance_reasons": []
     },
     {
@@ -578,8 +658,36 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 77.4,
+      "importance_score": 75.69,
       "importance_reasons": []
+    },
+    {
+      "title": "أول تعليق لترامب عن اجتماع إدارته \"رفيع المستوى\" بشأن إيران - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTHVqWDVLTGtDbmNKSHF0alVEVmlwSndBaTZUdnBPWTVzTklnN1lTdzVNbVRUcWtmTE01OEVHeTEwWlF4MGUtRnpKdUE1Q3ZGMXdpcVBqVmV2UHpyYXhpd1RDMUdrM2pBRFFIejhQWGp0dkZDUUJ3QXlTRndqT2VyVzFKSWNBZVNMYnVGMXFtNlBiYUpKVTZ3MDlWN050QklqYU5Sa0U4SDVqQVBENVNHTE5hUVFXVkZnOHZF?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2026-12-31T20:55:49+00:00",
+      "timestamp": 1798750549,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 74.96,
+      "importance_reasons": []
+    },
+    {
+      "title": "بمفاجأة استثنائية.. اصالة تصالح المصريين وأسرة منير - Alsumaria",
+      "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxOcXlMRzhhRXBKNEx3U2xTbW5QOEFkYlh3NmZRbkU2NzJzS24wNnpvWG9rWF84QXVnck1LMmVKNjZCbUtvXzUzWGJ2UHlGZldmQmYzLVQtaE9hRGp5STAwLW5MNE9CQ0ZTaVVrNUx2Q0FkN1BRUXdaRzFDeExta2E0bHlFTDFpUTZXRGg5aW45NXJiM21GX1BzUHN2c2hDcmtEcEV4VjR6N1Y4cmEwZTVmT2FpdDlEMXN5LW1QZEw2T2lHZDhjeU5kaUhVdVFNa2MyeFVnMGlzVDBESVFhUFoyMTV5Qk5mQmZmc3QtYlN2NkExSEVJc2pkbGdkS1J1U2ptMHV6S0pqSnNmRjRCb3FBOW1WX0R6Y0tiLXoyT2EwTmhfSS1aWGVZeEc4RUlJald5UjBVNWp3R2hWWXBraU1uelVkTDBDRXlIT3BLOEl5UkREcHFHdGFmOTZWYVpmV3NRaThJZ0hEbl9HcGJ3RlZvT3RwYldHYTc2WHAzTHRRQm9vcXhIUHdubW04amNfQVFON2c1ZHBia0g2d29DRjh1S2psX1loV2xtZWdfOERnY1RPQzNyYTlGbkV0Tjk?oc=5",
+      "source": "السومرية",
+      "published": "2026-12-31T16:45:55+00:00",
+      "timestamp": 1798735555,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "العالم",
+      "importance_score": 74.63,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
     },
     {
       "title": "(1943) و(2027).. تقويم واحد وعالمان على أعتاب التحول - Rudaw",
@@ -591,7 +699,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 76.07,
+      "importance_score": 74.36,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -606,7 +714,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.32,
+      "importance_score": 73.61,
       "importance_reasons": []
     },
     {
@@ -619,7 +727,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.04,
+      "importance_score": 73.33,
       "importance_reasons": []
     },
     {
@@ -632,7 +740,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.33,
+      "importance_score": 71.62,
       "importance_reasons": []
     },
     {
@@ -645,7 +753,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.33,
+      "importance_score": 71.62,
       "importance_reasons": []
     },
     {
@@ -658,7 +766,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.78,
+      "importance_score": 71.07,
       "importance_reasons": []
     },
     {
@@ -671,7 +779,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.62,
+      "importance_score": 70.91,
       "importance_reasons": []
     },
     {
@@ -684,7 +792,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.21,
+      "importance_score": 70.5,
       "importance_reasons": []
     },
     {
@@ -697,7 +805,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.46,
+      "importance_score": 69.75,
       "importance_reasons": []
     },
     {
@@ -710,7 +818,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.39,
+      "importance_score": 69.68,
       "importance_reasons": []
     },
     {
@@ -723,7 +831,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 71.32,
+      "importance_score": 69.61,
       "importance_reasons": []
     },
     {
@@ -736,7 +844,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.25,
+      "importance_score": 69.54,
       "importance_reasons": []
     },
     {
@@ -749,7 +857,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.95,
+      "importance_score": 69.24,
       "importance_reasons": []
     },
     {
@@ -762,20 +870,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.44,
-      "importance_reasons": []
-    },
-    {
-      "title": "هكذا تستقبل طوكيو عام 2027 - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWm1wUEZGSVpuSTJFUDhhYXJtVFhESG5qYWpTSS1yTk4yTkZBQkJ6YzJITmJXT3BSRTNTNEZjNE5tNkYzZlU4OC1oRTUwSjZvVVZVbUFTdmpIS25CYTEzU1pZcmFBZ3FwSS1JOEhFaEZxbjI1U1Q4NFJPa3NfUGVydEZsVUc0M3Z4?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2026-12-31T17:41:16+00:00",
-      "timestamp": 1798738876,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 70.19,
+      "importance_score": 68.73,
       "importance_reasons": []
     },
     {
@@ -788,7 +883,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.62,
+      "importance_score": 67.91,
       "importance_reasons": []
     },
     {
@@ -801,7 +896,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.49,
+      "importance_score": 67.78,
       "importance_reasons": []
     },
     {
@@ -814,20 +909,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 69.22,
-      "importance_reasons": []
-    },
-    {
-      "title": "انهيار ثلجي يدفن قرية في كشمير ومقتل وفقدان العشرات - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QeVNiOTNuZ09waHNGdVZwN2JkRnRvSUpkdkJzelJ6WkZ0aHVzY0g3NDdkbVVEb1hEOG5ybVJfLTkxQTJ0aFBCWjFvTTFJbjZvcFZYV2xBYy1fZ2ZwMWfSAWNBVV95cUxPOGJnUVVhRFBNemtqMk5VZTdLdVJYdnBORGljVE1UZFVnZzRpYXhWUGF2eTVTWEtfSHA0aksxdzZoUEh3a21INE8zaDd2aERRb2t0d05lWGtFd2lySEo0a3Rwalk?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2026-12-31T17:11:16+00:00",
-      "timestamp": 1798737076,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 69.19,
+      "importance_score": 67.51,
       "importance_reasons": []
     },
     {
@@ -840,7 +922,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.88,
+      "importance_score": 67.17,
       "importance_reasons": []
     },
     {
@@ -853,7 +935,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.81,
+      "importance_score": 67.1,
       "importance_reasons": []
     },
     {
@@ -866,7 +948,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.78,
+      "importance_score": 67.07,
       "importance_reasons": []
     },
     {
@@ -879,7 +961,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 67.87,
+      "importance_score": 66.16,
       "importance_reasons": []
     },
     {
@@ -892,7 +974,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 67.38,
+      "importance_score": 65.67,
+      "importance_reasons": []
+    },
+    {
+      "title": "بالصور: العالم يحتفل بالعام الجديد 2027 - France 24",
+      "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxNcGJ6RHpCRXA4TTV5ZThGT3hFRThiODBzdUtIZ2Q0NF9hNTdRZUhIV3ppN2lqYzMxaEVUaGxPM3RtTXZiVHJRV09IS3BEQTRVNVZUdWRiSi1mY0tiODh6d3hsMTJXb2Vud3UyR1NLNFktSFpPdDgzNGN5d2NWN1BveDJ5OG4yVnRlUnI1dk9ISDZOS2M1cUNfSTlMQi1SMzNjcXNBN2ozdVRlSmxQUjNZUW5DdWY2dFJzS1JsUnZpa19CZXBVWUY1N245cXdseEtpd1lXWmxHbkNUYVJkUVlONk1vOWc4dmNkNmFEamtYSGRlMXRpMkxBR0JrMUgzMmJIT3Y1SzlyanQ1QUZGZFBYZlBlYkZPaGQyenpTVmdBcVhMWGNqay1iLUNDOE04OTUtSVo1YUFQLXZVU19BeXYzR0VrTG9STzR4TE1sNGtXZ3QxSFQyNmpSMUowY1VDc1ZWMThrRllHUzdUdktnMlcxRHlRQTNmMmtPVVd0ZzVXV21aM2ZnZEVhNHp5T2d2WDdzTzF0dG9rZmszSUNT?oc=5",
+      "source": "فرانس 24 عربي",
+      "published": "2026-12-31T16:03:11+00:00",
+      "timestamp": 1798732991,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 65.21,
       "importance_reasons": []
     },
     {
@@ -905,111 +1000,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 66.7,
-      "importance_reasons": []
-    },
-    {
-      "title": "أصالة تفجر مفاجأة وتعتذر رسمياً: رغم أنني لم أقترف ذنباً - العربية",
-      "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxNS1U5d3JJSnBxdDZYbkgzbjNGYU4wQU9YcUVTcWtpSlAtQmkxNldxbnZ6ZXhvd2ZXcXQwelZwT0lBeGljSEtfQWZWLWNfajQ2cmx0NzVXSl9nVTVIdUhuLUNXR1hmMVBjbUVQQzljYjg4Q01OX3pFVXF3ZHdlSFFIajRScjYyaTVnYWp2NzdiZ01OSUZWVGpHLUNCLV9vRXJ3ZzAzRUtPaEZ6SWpxODBjQm1ZbmV2bFpFeG0xdE5KWjBhVmZkRXg0YUhsRlhYWUltZGd5TlVfWlhNdFJWY2Fxd3FnWVFpVXB2V2NSSEtlMy1PNTJXdUxfWVEySk5hbGdlbGExbnZ2UXE3eTRBa1RhcDhpX3ItWnJpRzAtaGtxVEdrbDVENDlqVDNENlBBVDVuNkZXeWRYTEhLVjlTV041YzFNYzV6UjhidVVTekZZN0dCSWlBVXl3dHVOS2pRbEFmd0hiUnlCb0ljd0ZpZzI5YklzcVc4cXotVmhrX05HUVJVUktocC1ITWFHM0pmaWxFMHdqNFg1RG5ZX0hndC1KblNoY0l5NFZIY3ZiWHBsQdIBtANBVV95cUxOLVF4QUdMSzdTZVFmU3p6X0JWZVREeHo3WC01N0xYanhBaFE4LWo0QXBLcEpXY3ZhNzZtQ0xDOThnUzVES3FsN3Z5WHNQMVAyM056ak1QcVM0UHRadFdQeGo1NEFfcFFpT25uR2liWl8yWUNfMmg3a3BMV1pzY3kxNjJ4WGRaMHVLTUpnbVdvek1QS1lydmdlbmtGaWV3Q0pXWnRSdGJ4TTdhZy0yQ3ZnQWJvMUE2VDNiV3NqZFZwbjF0bGlvTXJwTUlyc1VtNXNhUTZrdHZVUS1uUlJ5TjMwMVh3bmJOMVpKVEV1NGZSTUE3MTRFRFBxN3JST0gzd00yUUJVZ1VSblZERFVuVXo4MVYzWFVyRzY5RURZV2YtU0dOMDhxVVRLUFpQblZwSElLRWpObWh5VmQwWnpDcC16cXlaM0tLX29zbTlQaGhzeC02ZHdkUnBYQnA4aWpUMUJ1eGw4a0gyNGQzTTl4bVZBWGd0WG03cm1TbnhmSTluR3VHd2NXQ2czZjZUT0NOcVg2aUVTTzhfOEN3S3ZqbEdXRG9XaExFd2JYbGdzcmlqMTEycEZi?oc=5",
-      "source": "العربية",
-      "published": "2026-12-31T15:05:00+00:00",
-      "timestamp": 1798729500,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.98,
-      "importance_reasons": []
-    },
-    {
-      "title": "السعودية تتم ترتيب قرض دولي مجمع بـ5.3 مليار دولار - العربية",
-      "url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxOc1hYTS1sRFFESnlzUkNfWW1FaFh4czBzUHpfbnlRNGZNZ25Id3BSZVRBYmlHaVlJY24ybHNlYU9HX2RvT19vZkV2Z0tXd0d0aGVUc2N5LTdYalpnRVFBTXo3MlVSbFlRWFdsaVlsSUFORzJSRUhiYllCakxlZzJLS0xwOEVRREIwVFFqVWhuQnhXRkpXZWJTT2t4REpMUG1fWkFieTFrNlJ5cGo3blNSVHBtS2J3MkVYMmtmUC1nVVNEWllYYnhMbUpucTM3c3ppNVlNX2RSZmxjbEh2dFEwdkpOeEFzYXJBOExMSThBMVJ0dlRvWnlkOWFqVlpibFFRa3dnUXVGR2Y0eFBqODZRakM0bk1HVnR5LWtBdGR2eXpDQS1HMXJOYzRkX2FFejdzVC1LanJXaTdaODdobDhnTl93bVdSbmUwYk1mcEp4eDVsZThjZW9SY2RNS3JMMlJJVDVIbWpOcGVmWHItMW9fYkZGYVJnVUxyVFYyUHh0eXJVZUZXSXdBb3BwS2NuQjh4TlJaRzRJVVVsWUhSQXBqam8teFJWYzBfZFNqbk930gGzA0FVX3lxTFBhWkY1VzFCQ0N6VmJqS25lUExIS0k4eGJBOWZMcjQyalZlZ1UyRnU1MFhrQ2dIbnRnNEJDblZ2aUliQmd0TnFaWS1Fb0VwUEllaDN0bHdKY0FKWE5VVTNNM2d2TTQtWDI0T0FtZFNZQnh3bDZvZlNLNGdidDF6bHBBczhDZGZwbVpEX05IMU9QSGRJVjRKSEtfX0lzaHRMUFdRNWZMc0xfQnZySkNTcGp0a2Uya0Ria2M5QWpONTJPQkJxMVdMOWdRV0RIam9pSWtXTjdMczctRTJVOHNXdTNnUERDbVVtVGxjNmV2akRDalJ4cUo4TzlsX1dPR1UyNERyUzNvX0I5Tk5IbkY1WDF6b3l3LXV3X3laOUh1a1lJcDhYYXZhTjJ0ZWFhOWw2aVlZV1lXUkRIZXI1RW1MbGJSd1dybEl4X3lWaGxzUHV6U3UtNTNJYlFueWd3WEJyYTBQcE1FUzdKXy1EaDJEZ0I4MkZSM0tka2VmM3dUWDVoVkwtSmtiNFBsWk5zM2FiQjcyRWowcHBhbF9nM0h2aGJRVTR6Z3B2UUQ0dXRNT3hMSlZiYw?oc=5",
-      "source": "العربية",
-      "published": "2026-12-31T15:05:00+00:00",
-      "timestamp": 1798729500,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.98,
-      "importance_reasons": []
-    },
-    {
-      "title": "عام مضى.. وعام جديد: ماذا ينتظر شعوب المنطقة؟ - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lSEdsazhJYW1JaVhzZ0RRVHFvN1JSV2lyMFF1MlN4LXlIbXZPZDU5Y0hyTW1LaU04YUxIYnBSNHJyenp3OGNCaFFoaUIxSUdBVGZJUFFxVVhuYkxjY1HSAWNBVV95cUxPVHJXNGVVZGo1T19qZEpjN1pFZWtKb3FvQlg2NUNJYlRKX3REX0VxcnZmTlpJdWhDdGp6cm4yZ2huamFIaV9VN2Z3Ym9pZUY5WVNhdjFtNFlhUXMxREU0aFVzWWc?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2026-12-31T14:58:26+00:00",
-      "timestamp": 1798729106,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.76,
-      "importance_reasons": []
-    },
-    {
-      "title": "منشآت نووية وقواعد جوية.. ماذا تبني إسرائيل منذ اندلاع حرب إيران؟ - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPV3VlMUJMOUxqY3hVLU1aajhNTFZoWnZTb05pblFrcmFUS2hoTjRybjFMcVFScnIxRGJrNi1sS0NhVjVVcG9PZDlUY2d3c2FrM2NsQ3hPU1UtT1liSk9jU1Z5OFVheTE5WXdSU3hrQUhHUm1SWGtwV0xyamRHZ0JxY2lfVThzbnlfNGxkaHF6Uk5Cdk03TmgzeERiU3lFaHFGQWhzVTBuODlGSGNfT0VNWk5INzZscHFtcTlCWjNFck1sZS1fOXBlTllRZU1YY0R6WHhKWk5FZndqclMwVFZfRFRadWVrRTFoTVhvQU9aYmpub2xUdmk4cGFJcl9jNHJPTk5aMENJeUZENmFxSHlyV21CMm5RMHE3RXVTazN2TEx5RlAwX2dnY09hVktXRmMzTzBTZDl3UGZKQlk?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-31T14:56:17+00:00",
-      "timestamp": 1798728977,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.69,
-      "importance_reasons": []
-    },
-    {
-      "title": "مساران عبر الكونغرس.. ما الذي تحتاجه تركيا لرفع العقوبات والعودة إلى “إف-35″؟ - الجزيرة نت",
-      "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPUzZHT200UmpVTFFaSVFJNy1qRFIwWTZ2MTZLQk5yR3B1VUREVXh5azRucjNPOWlhbFRmeUZZTnlfVW5WQlBJYnV4T0VRVjFseXlJX2o2NXdGV1NKVmR2V08yTTd4Q3lJMFFxVE80X2YxY25PWUVRZ0JQUFVaLU45aFluWGRYWWViSjFQb0h0U0ZrOWx0b1RSeFlrMU4ySkoxQ25RWnlrMGNfMG94QUxwYVhJZW15bkZWM0IyR1lzRTlFOVVISHl0QUR2NHV0b3hKaFVOQjF2NWZOdURVeDlKSUhuRXk1OEd2TjE1dks5MjI2MVBuQmkxS2ttZ2NzRFR5bmR5dktVZC01T0FGSFc1U09vSXhoRzBBQ0VLOXlKVTRkUW1Jck9CWUd5clZuQl9fcTRWLWUzWGhMUWoxd3J3cjNn?oc=5",
-      "source": "الجزيرة",
-      "published": "2026-12-31T14:56:03+00:00",
-      "timestamp": 1798728963,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.68,
-      "importance_reasons": []
-    },
-    {
-      "title": "فرنسا: توقعات بتعطيل عاصفة إريك لحركة القطارات خلال عطلة العام الجديد - France 24",
-      "url": "https://news.google.com/rss/articles/CBMi5gRBVV95cUxNM2JGVUNWRE9OdmZrWmU1bl9LRHgtWFhUWjQ2SkcwOFN6emR3allZYi1xNGQzaHhkclpqZUwtdl9SUlhOdk1LeWtaRnVFaVp4a2pNTE95NUc0aHdJaXh6NndyN2g0T3p0RnlWa2pEU005QUJjc2prU0IxQlh4Vm9jREZDajlnLXhjVkpYTFEwN0tEZmEtRTBZMEdGazNURlZsbkNtMHhtWnpxNmpaSVhPeXdlWXI5X3hvRTRTZVVQSkRfTU5DU1NKTTcyUGhobmF4WnBRdnpHVUhUbDVJUWh2ZEthNnRVaGlmdFJNNUZ6RjVELVpEMHEyWGl6Q0xQbTh5cUR6anNDdERldDRJOUpvbFBrTTZwWC1vRFk1ZUZER0lnUU01VzhDYTk1RFpBelZCbE9jMmV2WVMzczFIQmp2WjhPNmNrRWJYM0pFa0VsREk4cVlLUFh1VDFMTHhHQ3k1VHJuenBFUUlFdXpHVzdvTjREMlJhTmVzV2RRd2Z4YmVORWpWWXQtYlNHQWpOTXBKUGlTQm9SRWROX3NNYjM2SEhtam95TkNhMEMxUnRENTAyOGNSdjlIOEd0QllnU1ZvMTh5M21feFdYczhEcF90VmVtMDBrMlhIQmNlWHN5VmVDMUg5T3JYTXM1Q2J4S3NBbkNmbXhpcXZLZUEzbWdiSXRCUGtWclFYOTNEU2d2SzFCaW1sU0NLRTEtcTNjclNrbWJnc2dXNmZXWXN5SFZXMTBpM3NSVVRENUludWtiYU9PU0p0OWg3RktJUHpnaC1TalJtRDRSOGowLWVTb1N1dmtsN0RqUQ?oc=5",
-      "source": "فرانس 24 عربي",
-      "published": "2026-12-31T14:47:48+00:00",
-      "timestamp": 1798728468,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.41,
-      "importance_reasons": []
-    },
-    {
-      "title": "من علاج السكري إلى خلايا الزومبي.. اكتشافات مثيرة في 2026 - العربية",
-      "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPblNOQUJicDRoaEpqVG5yUG1SWkVVcTJfUjllYlE3a1hGWjFTbzBFR0dVenVBdXEtbWFYc21xY0xTQWJ2dHNwRzQ0djluTnBqcWlXbFlFQUo3TjNzNERQZmFKdG5aQ0JKcFdJRUllT2VQOExnRXlSRGp5SUpQdWhEaUlBd0pvRDgteXVIVzVOdS02OWlFVkFydS1Tal9aZWVSczM4YndyNG9XY1Vscmx4a05md2FEZ1dXRkcwN0FMZmVJQjI4OHNLSWIyRmM2UzFna0d6Q05wQVpKRnY2cGhOOWFSOEhZZjRfM19vS0l0NG94OEw3RFl2eXhaYVJzMzI4aEIxeXUwSU4wVGJyVjFvYVVTOE14S1ByTU5BeDB5MEd2anA0Rm5GZGc5MGJVcC1XZk5UclFtSzFuMWFJcXlaa2wzaHd4V3E1b0p1eEVwMkd6RXBUUXcxWEdBRmxfUVpneVZlNDJoMnBnUVVKUzNBWlQ5aWk4eEFLeWdnNzFTZ1BGT0hjRko3a0R4UkQya1d3YUlVclczSTk0am9tc05vZGVxakQ2QVRXeEs1eEZDZDZWalZMRGfSAbsDQVVfeXFMTjR4MG9TZlBiRWk2VENVRE5qQmppM2k1S3htQUVQN2pXZC1qU0F0dmF4Y3pxWmhsZDIzNnk3Smp1dHpVQm5GdXB1M1BNa2N1bXlYTjF5dXo3ei1yZTdsZUZQbDRqUEJzSXV6dUNWTTFvYzNEbTA5OGJiTHNvQlNCb1VBdWdkekxUa3hMRkg2Q2prc1lGSWgwYmdsQXN3MnF0akhDT1c5QXZpUHFFR29wek5IQzFJU0NEemVhdG9DNmg3U1lhdVBkZnJmbktOVS1FLTFjRjFQNm1KM2R2eVVhWVVMZTVEUmx5M1laR0xPRWR5am5OSGpDOUFaQXZfX0NobkV6MkdWaW9NXzdNOWgyVnNxVFVqX1ZTX2ZkUFZxMGpwVzk4WlB4SmVqOWJfcDNYWktHUGZncGdLSFViVzk3Y0NpdktjZVZiZG9KTzVzVEFZdmtEd0xiWXhHRGF4NDNPNkxHU3doYXhaS0hpN1lvckRkbHRfYU1jWVZjNUFtZVd2LTJteV9rRVZyU0YwMFF4UUp2V0gwN3Q2WU43YVc2QThZM3FNOXhCZFlYdFNlUGFtcHVsc1Q0NHhtYUE?oc=5",
-      "source": "العربية",
-      "published": "2026-12-31T14:43:00+00:00",
-      "timestamp": 1798728180,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 64.25,
-      "importance_reasons": []
-    },
-    {
-      "title": "بومسونغ: ساركوزي أعاد زيدان إلى قائمة فرنسا في كأس العالم - العربية",
-      "url": "https://news.google.com/rss/articles/CBMi2gNBVV95cUxPMDNDMGpwTkZ1cE1pY2szc3dXU3BJMmlKUTBDbHcxTW8xOUJiLU5uOVBtMDdiU3ZxeGdXN0xSMzF6Q2VfaEJDYzM5RHFrTWNNbmE5WmtiWkc2U0FWd1VUUHdhX0JGQ0ljbXB4MDJtem1NOXFQT3VSMmZFOFVxV3kwWlJVUTFSVWNpeDdyQ0dnZEE3czZld2FzZjdBc3l4NmsxMnJRMFBxbC1vRnc2c2EzUFVsMTNzenAxMWFsYUpENjRxRnhrak5iZU9EWmdWQk1Cdm5KY1BHN2NpUjZTMURhSnlhRzBaSG9wWFpXWlBCYU9rak0xcV81aW5iUVpDWmY1SU1EYW9MMTN6Q3FFcXVtNjF3cmZkWnZXdGIzY3hHTXdmVFpUcEtibk5OU1A3NU4wSDdFQ0pJcVdRNEE4d0VqMlhZN0pXZGJ5Nk1jY2R4aWl4RDRZcHpQV2ZmTFJNazFldGhPVFB2RVFPTkMwUEpVQjhub3RKX01yZlR3Y1RtbWFJUE9YUjU2OTFSU1BPeFJVU1Y1Yi01SzI2TmxmbEF5MHhzbVhUcUE4ZmJiOXBRSVRkZE1SVy1hMXM2UE5ON2FqVXljNmJPZUF1STdmdFNNZkhCcVFOZENpR0HSAd8DQVVfeXFMTktrcXJ6UlZqQzR2anJoc2NzcmZrRnl1VURpc2tVamJXYzNDYWx4QkFsZF9HR1J4UDdUdjkycGdueDl2ZFM5c2lQbDhVdktmTGV1bGowb3lUTWFCdlo5LUNPRVpvd1BjRHpINl93azd5cFdFQk9nMmNtMVc4a2xhcHNIdkpJSzFtY0otSUhrZ3EtRVg0V3pZTEJXZ3ota0V0QkJDdEVITlM3dndnZ1lmMThUVGFDelkxUGxhR3BZZk1NTVNxbVFzNThwYV9DbnBSYk1pV1BtMDNMZjZ2cFZmQTNtT28ySjlFcjdTdWlnU1BnU3Vpc0NQMUV6Sks4X3NMSWJsRFZWSTB1bS13Z1hqUC0yM2llWk9aa3pWUXFkZnJfaFd0Yl9BT1JMeTVrYlp4eENvS3hFTnh5OG5yWGRfWTRRdWZCejZSd182N2ZIMTJzV3hUVjZmYV9jSUtZSnBVY2hzTnp6UUVORU1fenZCMHNxaWdNRkUxVURlWllNbDIxYW1OX2FMMXFKT3BtMFJfNjBZUjFlR1ZSQ3RoMk1iYlZTS1JEV0dUaG5TbGlKWkpRdzU5VUhwUkZsYkRQaVh3bjRyd1pDYVRJaTd5dU5WM205OTE5N20wbU01V3FQR00?oc=5",
-      "source": "العربية",
-      "published": "2026-12-31T14:36:00+00:00",
-      "timestamp": 1798727760,
-      "urgent": false,
-      "category": "الرياضة",
-      "region": "world",
-      "topic": "الرياضة",
-      "importance_score": 64.01,
+      "importance_score": 64.99,
       "importance_reasons": []
     }
   ],
