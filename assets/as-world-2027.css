@@ -310,3 +310,10 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-clock .mini-weather-label{font-size:8px}
  .as3-menu-toggle{width:36px;height:36px}
 }
+
+@media(max-width:700px){
+ #heroClockTime,#heroClockDate{font-size:11px!important;line-height:1.35}
+}
+@media(max-width:420px){
+ #heroClockTime,#heroClockDate{font-size:10px!important;line-height:1.35}
+}
