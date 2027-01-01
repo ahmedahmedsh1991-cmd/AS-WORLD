@@ -2045,7 +2045,7 @@ if(mobileMenuButton&&siteMenu){
 
 let heroClockMode='local',heroClockSeconds=0;
 function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent=(heroClockMode==='local'?'Baghdad ':'UTC ')+(heroClockMode==='local'?baghdad:utc);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit',year:'numeric'}).format(now).replaceAll('/',' / ')}
-document.getElementById('clockModeToggle')?.addEventListener('click',()=>{heroClockMode=heroClockMode==='local'?'global':'local';updateHeroClock()});
+// The clock alternates Baghdad and UTC automatically; no separate toggle control is present.
 updateHeroClock();setInterval(()=>{heroClockSeconds++;if(heroClockSeconds>=5){heroClockMode=heroClockMode==='local'?'global':'local';heroClockSeconds=0}updateHeroClock()},1000);
 
 // طقس بغداد الحالي من Open-Meteo، بلا مفتاح API، مع تحديث دوري ورسالة آمنة عند تعذر الخدمة.
