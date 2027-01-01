@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:53:48.071285+00:00",
+  "updated_at": "2027-01-01T22:25:41.047587+00:00",
   "interval_minutes": 10,
   "sources_count": 14,
   "unique_sources_count": 13,
@@ -15,7 +15,7 @@
       "category": "الاقتصاد",
       "region": "iraq",
       "topic": "الاقتصاد",
-      "importance_score": 108.79,
+      "importance_score": 107.73,
       "importance_reasons": [
         "مرتبط بالعراق",
         "اقتصاد"
@@ -31,10 +31,23 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 103.57,
+      "importance_score": 102.5,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
+    },
+    {
+      "title": "نيويورك: انفجار يهز حي بـ \"أكمله\" يسفر عن 8 إصابات - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0zVER1WlZOUUUyT3hOVXZaSF8zQmJRNG1EblZDT0Vrckdkc05vVVIwMS1qN0VWR25UNGxxSVVjQjJpQjFuamIySGctenlkMlJxWEdYOVptVlAxRy1UdWfSAWNBVV95cUxQdXVwbHpPSzlyazVKQms2S1RXTlQ0ZXdLa0EyX3hpWU9Cd2FJaVpZckVuWVVZbXA1TkZnZVBEZmhFRXpZR2djNzFxTlgwcV90TG9CM3NvTHdWUXFaWlJWVDhCamM?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2027-01-01T22:07:30+00:00",
+      "timestamp": 1798841250,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 99.39,
+      "importance_reasons": []
     },
     {
       "title": "ديسمبر 2027 - شفق نيوز",
@@ -46,7 +59,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 99.89,
+      "importance_score": 98.83,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -61,7 +74,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 97.42,
+      "importance_score": 96.36,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -76,7 +89,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 97.4,
+      "importance_score": 96.34,
       "importance_reasons": []
     },
     {
@@ -89,7 +102,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 97.25,
+      "importance_score": 96.19,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -104,7 +117,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.46,
+      "importance_score": 94.4,
       "importance_reasons": []
     },
     {
@@ -117,7 +130,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.27,
+      "importance_score": 94.2,
       "importance_reasons": []
     },
     {
@@ -130,7 +143,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 95.19,
+      "importance_score": 94.13,
       "importance_reasons": []
     },
     {
@@ -143,7 +156,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.93,
+      "importance_score": 93.87,
       "importance_reasons": []
     },
     {
@@ -156,7 +169,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.86,
+      "importance_score": 93.8,
       "importance_reasons": []
     },
     {
@@ -169,7 +182,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.5,
+      "importance_score": 93.44,
       "importance_reasons": []
     },
     {
@@ -182,7 +195,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 94.36,
+      "importance_score": 93.29,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -197,7 +210,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.3,
+      "importance_score": 93.24,
       "importance_reasons": []
     },
     {
@@ -210,7 +223,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 94.12,
+      "importance_score": 93.06,
+      "importance_reasons": []
+    },
+    {
+      "title": "سفارة بريطانيا تسحب موظفيها من طهران وتكشف السبب - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQnp3NC1NUHBLOXpZOXgwOFBLM3ozbk1yck05OFJVX2FSWDhjeTVGR0xTSWExOE41cnBOS3plSnNKbC1KZU81eEU1RzdqQnZZMWlFVkhFM25Ibld4Qk9qMXdnUkRlM29VYWptbnpXc0ZsUXF0R3hRZXQwVE0yOTZ0Njd1SlpEVXN6VlFvMnlheGN0bW1kclZfYzlvemItUmp3cENqZEdxUTVYcldwTERhbQ?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T18:55:03+00:00",
+      "timestamp": 1798829703,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 92.98,
       "importance_reasons": []
     },
     {
@@ -223,7 +249,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.71,
+      "importance_score": 92.64,
       "importance_reasons": []
     },
     {
@@ -236,7 +262,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.54,
+      "importance_score": 92.48,
       "importance_reasons": []
     },
     {
@@ -249,7 +275,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العلوم",
-      "importance_score": 93.31,
+      "importance_score": 92.24,
       "importance_reasons": []
     },
     {
@@ -262,7 +288,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.25,
+      "importance_score": 92.19,
       "importance_reasons": []
     },
     {
@@ -275,7 +301,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 93.24,
+      "importance_score": 92.17,
+      "importance_reasons": []
+    },
+    {
+      "title": "الجيش اللبناني يحذر من تعامل \"حازم\" مع أي أعمال شغب عقب إصابة 24 جندياً - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9xRk5VRWpZMlVNbzM1TkJIaHpRX1NnQXVPNHhVLVFtMkw0cEROVlRBdTlzUHVIUmktWlJEa2pkRHBQcU1aejF3bVQwUGthby0wNVNzY0FBd0tPdU5melHSAWNBVV95cUxQNW5NSERtYmFaMVJVTER4dlN5TWlBTmtnZmJKa2ZrSXJqdXdiMGJpM01HaUhpMEhfLWg4MnloS3ltek43emJzN0tXbmp0WEZXTkliLXJoRGhfVGFWcWhsblpJcEU?oc=5",
+      "source": "بي بي سي عربي",
+      "published": "2027-01-01T18:16:03+00:00",
+      "timestamp": 1798827363,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 91.68,
       "importance_reasons": []
     },
     {
@@ -288,20 +327,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 92.58,
+      "importance_score": 91.52,
       "importance_reasons": []
     },
     {
       "title": "هجوم دموي.. أعلى حصيلة قتلى في غزة منذ تولي آيزنكوت منصبه - سكاي نيوز عربية",
       "url": "https://news.google.com/rss/articles/CBMiqgNBVV95cUxPRHoxTk5HLVpndDRKSVhyU3l1NmpiOTFRaDVEYldUTFBlZUxDajV2YzBxWGF4U3N1SF93dVBYNEstYl8zVmVBMmdSdlhxNEJuOUVZb21Hbl8tYm4zMzlReUtiUGlQbXY2djM1YzJZc1ZraDFBb0pXbDUwM1hhdmwwVk1IRHZ3X3ptcUVIV1c4R3pOcjI0cThKbm9adWg0T0gwR2hVYWJSazBTUFl2SzR1UDlFYTdmaEo2ZGYxbWxFV29Wb2c1ZWhKbW04UThsRHVtS1pRejRsd251ejdhQi1lVjg0S0czV1B0S3I2TGtTMG5ESDVTcTNRTW5QWGYxYzEtbnJibXpQSk9NdHdfQ1BEd0hNczJNN1p1QUNIUWVZTDhxdEhBSXZaMk5jQlZHUTZIdjY1UkRhUm5oMXVVMnRNbVotTmtqYVpoUVdzdVNOYTBKMUVocGhORnZZUmlPWUc0QVYzX0xfdTlGTlUxVzNhRnJJeXBwMG5SdmctbTFGR2gwcUJOQkROMW5pbDVmZE92X3BYYVBOMEw0UllwZV9TNUpzM1kyVGV3NEHSAa8DQVVfeXFMTW15SWJURnlnb1dyY0JUSU9ZUVdaM0drdHpHcHUtYkJXMkk2WEdHQ1VZa1B3S3A2VWk1d2pSODdGU19oY1QwY2dWR1pJX0RHOG1VNk9qenFlQW9DYXdRNHVZQllxaUcyUWdTOW0xR01jZEtQVVRYUGR5RVBkU0p0MndtZUFXTjNTSVNyaFBIT0xaemVmRXdkNjVRVHVIMGN4NE9EeFV4cDc2UG1IaUdJbURtazRjSWNtd205dm5yNDdmR0JrSDRFNUtDUWZkOGhFUjA4S05yNGJHdWg4Wk5Ub01GSFp4WFVoV2NJTkR1Q0tuN3FZRWR6dnlUYWdnZXRBaVR1ZGZGaFczSVYxS2hMX0RoZUFEWTB0WVFoRTUtSkdQd1FZTTZ0eTZTTWtYbFppYmlOdG9mbUdnUDExc0pFOHYzX2NFbS01Z1R6bG9kWmMxc0d6aDloWkdMbU5NY3N5OXBKeF9TbFB5R0RuTDJnR3ZITXRubld4WmxBYTZuSU9YSEZ5ek84cTZNc0xDSHRYU2ZrQ2tOdVl3SkRHdDQ5c1VDXzlTR1JqNkVqTHBGSUE?oc=5",
       "source": "سكاي نيوز عربية",
-      "published": "2027-01-01T18:05:33+00:00",
-      "timestamp": 1798826733,
+      "published": "2027-01-01T18:06:14+00:00",
+      "timestamp": 1798826774,
       "urgent": false,
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 92.39,
+      "importance_score": 91.35,
       "importance_reasons": []
     },
     {
@@ -314,7 +353,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.15,
+      "importance_score": 90.09,
       "importance_reasons": []
     },
     {
@@ -327,7 +366,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.09,
+      "importance_score": 90.03,
       "importance_reasons": []
     },
     {
@@ -340,7 +379,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 91.09,
+      "importance_score": 90.02,
       "importance_reasons": []
     },
     {
@@ -353,7 +392,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.87,
+      "importance_score": 89.81,
       "importance_reasons": []
     },
     {
@@ -366,7 +405,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.68,
+      "importance_score": 89.62,
       "importance_reasons": []
     },
     {
@@ -379,7 +418,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.64,
+      "importance_score": 89.58,
       "importance_reasons": []
     },
     {
@@ -392,7 +431,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 90.63,
+      "importance_score": 89.56,
       "importance_reasons": []
     },
     {
@@ -405,7 +444,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.87,
+      "importance_score": 88.81,
       "importance_reasons": []
     },
     {
@@ -418,7 +457,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.77,
+      "importance_score": 88.71,
       "importance_reasons": []
     },
     {
@@ -431,20 +470,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 89.32,
-      "importance_reasons": []
-    },
-    {
-      "title": "أول تعليق لترامب عن اجتماع إدارته \"رفيع المستوى\" بشأن إيران - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTHVqWDVLTGtDbmNKSHF0alVEVmlwSndBaTZUdnBPWTVzTklnN1lTdzVNbVRUcWtmTE01OEVHeTEwWlF4MGUtRnpKdUE1Q3ZGMXdpcVBqVmV2UHpyYXhpd1RDMUdrM2pBRFFIejhQWGp0dkZDUUJ3QXlTRndqT2VyVzFKSWNBZVNMYnVGMXFtNlBiYUpKVTZ3MDlWN050QklqYU5Sa0U4SDVqQVBENVNHTE5hUVFXVkZnOHZF?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2027-01-01T16:26:43+00:00",
-      "timestamp": 1798820803,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 89.1,
+      "importance_score": 88.26,
       "importance_reasons": []
     },
     {
@@ -457,7 +483,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 88.65,
+      "importance_score": 87.58,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -472,20 +498,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 88.51,
-      "importance_reasons": []
-    },
-    {
-      "title": "نقطة حوار - 01/01/2027 16:05 GMT - BBC News عربي - BBC News عربي - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBsajNQUl9kcGZTbndpQWprX1VhZkoyRi04aGJ6TW92UHBaTXh5T2lsUkk0VzFPUkZlaEZidV9DaXdYaG9kS3k1SHJtSDgxbU4zbXJHU0Z1N1Z1SkFGdU5HUzdmZw?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2027-01-01T16:05:00+00:00",
-      "timestamp": 1798819500,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 88.37,
+      "importance_score": 87.45,
       "importance_reasons": []
     },
     {
@@ -498,7 +511,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.97,
+      "importance_score": 86.91,
       "importance_reasons": []
     },
     {
@@ -511,7 +524,37 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 87.71,
+      "importance_score": 86.65,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
+    },
+    {
+      "title": "حتى نمرة السيارة يسرقوها؟ | شارع الرشيد بغداد - ناس وناس م٩ - الحلقة ١٩٩ - Alsumaria",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxOSWJKbW5hUjdFQ0ZkTEVoeS1KRXBGZTFkaDdUY2JpQWpESE93bDkzRDNnejJoU2hvMS10Nk9yLTd5eWt0SlIybkNXYTBUZ0lqOTdqNWFvTEFqeW52VDRNaHZqZHV5ZzEzanRYbmJURlg3U2FEdnA1YV9YNU9rUUtFQ0NHd3dpa0owTUhRMnBrZEZkYkZlUUk0a3M3Y0g2dlRUY2hSTl9lcmljd1B4cmFqeWVSdVBBWjJqN3B4eW5icnkwUlJoTDRmUk02LWpCZ1MyVDM5NzJDc2xmUlRoMjFHNkJhZHpFSl92bll0c2k5TlpscnptbmZIbkVvNzRtWjBZRzNGVlBRTWpNOU55NWNyLWkzUGo?oc=5",
+      "source": "السومرية",
+      "published": "2027-01-01T11:44:08+00:00",
+      "timestamp": 1798803848,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "المحافظات",
+      "importance_score": 86.61,
+      "importance_reasons": [
+        "مرتبط بالعراق"
+      ]
+    },
+    {
+      "title": "راجع الرعاية... فاكتشف أنه ميت رسمياً! | شارع الرشيد بغداد - ناس وناس م٩ - الحلقة ١٩٩ - Alsumaria",
+      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNNmJGc1QyRXl6ZnRucUVqMmpqVWttRlZIdFM0cTBZSmtVbGxrRWJkV1pxd0NWNzFHNGlwVWNQb1ZSaVk5a1ZyTjBGbHJsLWpqOUFDZmVmdm5HSHQzdmRWdVQ5RHBJaGJNRHF6ZHJaUzBIdmpPOTA5d2NrbUYwZVVuZXAwMUV6YlhhRkNEWlNiYkpabF9HYTRIVWJVS3FkQVZZME5sZV9DWFBTZ3FxOExlcE5qaGd5TWVlUHFLRnU3TlRNeTVNWEtIM1lMRWltc1hzanJJaXdEc19fUHd3OTk0anRneWlVd21CZHJUc2tnUjNZNWN3d2tGNFZSWGhHakZnU2U1NHB1cVRqM3RHWFlrT3ByTDk5NkNwUDY1VUFDaWFyRDdaTzV2V1k2WUx2bmRVYmJBMm13V0p3VmxrYlhZZVdkVnNZUWFZOEJlNnBJbw?oc=5",
+      "source": "السومرية",
+      "published": "2027-01-01T11:44:07+00:00",
+      "timestamp": 1798803847,
+      "urgent": false,
+      "category": "العراق",
+      "region": "iraq",
+      "topic": "المحافظات",
+      "importance_score": 86.61,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -526,7 +569,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 87.2,
+      "importance_score": 86.13,
       "importance_reasons": []
     },
     {
@@ -539,7 +582,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 87.06,
+      "importance_score": 86.0,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -554,23 +597,10 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "المحافظات",
-      "importance_score": 87.04,
+      "importance_score": 85.97,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
-    },
-    {
-      "title": "بالصور: كيف استقبل العالم سنة 2027؟ - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LREcxUVNDUERzWWtGR1h6eU1Vd1pPWTRjTTJDQjR6UHZFQ2doZ0lRcG1NczdUdjBERkhzbVktVVFPUE1WcnNMeE5nUkVCTTBOV0pWQ3RZb0Z0NHk4ZFHSAWNBVV95cUxQVG5oVnNKWmNiUDVsSlhfSlhEVm56Q1QtbVIxMkdueTQ0MTF1QXAxSEZ1dHBsYzJDUHNRS2hjS1JTUk9OM1ZVdjkyOS1adGx3bUxLN29hT1p6Ynp1d2lTRWJmQWs?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2027-01-01T15:22:42+00:00",
-      "timestamp": 1798816962,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 86.96,
-      "importance_reasons": []
     },
     {
       "title": "صدمة.. صلاح يخسر 144 مليون دولار - العربية",
@@ -582,20 +612,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 86.74,
-      "importance_reasons": []
-    },
-    {
-      "title": "كاسترو يؤكد أن كوبا \"ستتجاوز العقبات\" وترامب يتوقع رحيل عائلة كاسترو - BBC",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9pcy1icmo4QU1IblFaRW16NnludGlOLW1xbVNsMVZRVS1jYkg2Z1BBc1VrS0xVaHpRZmI2bElZR1pxQ3BPQW5tQXZZX3dhQVlKb1E0TTg5SGRJRTY1amfSAWNBVV95cUxQNFZEbnE3YTBYVHVLVzUxWk9hcVU5ZTN5NGZFZElpaENHQlZoS3hHb1QyZDBKZ19US0xwaC1fUGtSbVc2T3F3ekw1RldDWld5Ym5jNjhycS0xamN1enFnOWxLc2s?oc=5",
-      "source": "بي بي سي عربي",
-      "published": "2027-01-01T14:52:42+00:00",
-      "timestamp": 1798815162,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 85.96,
+      "importance_score": 85.68,
       "importance_reasons": []
     },
     {
@@ -608,20 +625,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 85.87,
-      "importance_reasons": []
-    },
-    {
-      "title": "تعاون أم صراع؟.. ترامب يتحدث عن فرص التعاون مع الديمقراطيين ويكشف سر قبعة \"الفيتو\" - CNN Arabic",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3NJRUljUHNGSXZZQlo0US1lLVZQcGN5Rk9DcXFHZUp4UE5IV1dVSEZQU192VWVVU3VMZ3BwSGw4SGZhTWxxMDVWSllhUTIzV1B0a19GanRFcmVlTHR6Z0xTU1l5QUlNMFJ5YXd3Yk5McmVOd2NhcmtHaG9ILTdnTHRCWVBKbEtncEFrYVhlNkk5dUpscEdnVVhuMzcwX1lSR1BIWjlwYlBvVHM?oc=5",
-      "source": "CNN بالعربية",
-      "published": "2027-01-01T14:41:05+00:00",
-      "timestamp": 1798814465,
-      "urgent": false,
-      "category": "العالم",
-      "region": "world",
-      "topic": "العالم",
-      "importance_score": 85.58,
+      "importance_score": 84.81,
       "importance_reasons": []
     },
     {
@@ -634,7 +638,7 @@
       "category": "العراق",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 84.86,
+      "importance_score": 83.8,
       "importance_reasons": []
     },
     {
@@ -647,7 +651,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 84.52,
+      "importance_score": 83.45,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -662,7 +666,7 @@
       "category": "التكنولوجيا",
       "region": "world",
       "topic": "التكنولوجيا",
-      "importance_score": 83.97,
+      "importance_score": 82.91,
       "importance_reasons": []
     },
     {
@@ -675,7 +679,7 @@
       "category": "الرياضة",
       "region": "world",
       "topic": "الرياضة",
-      "importance_score": 83.88,
+      "importance_score": 82.82,
       "importance_reasons": []
     },
     {
@@ -688,7 +692,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 83.61,
+      "importance_score": 82.54,
       "importance_reasons": []
     },
     {
@@ -701,7 +705,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.6,
+      "importance_score": 82.54,
       "importance_reasons": []
     },
     {
@@ -714,7 +718,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 83.3,
+      "importance_score": 82.23,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -729,23 +733,8 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 83.21,
+      "importance_score": 82.14,
       "importance_reasons": []
-    },
-    {
-      "title": "انفجارات غامضة في إيران - Alsumaria",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQUmc2bTBiUW9fMkhnVVR6UTlIcmx2d1RsR2FFc2lWU3hWTVZNUnhNSGhfZjRkN3ZXbGdKUnZSckxKUXpkRTlmZnJMWi1KcjBnalVXRUVGS0Q0b2tBdFRETV9TVkNZX2ZKTFNNWk1aUzJUMnpQbW1saXVVaWEzbzlKaFE0bTI3UzBmTXd1eXhmLU1wTEFLRVdpaUVfcko5NEMybzZDWlpUX2VOUXBPOHl4RGtXR1lacWQxZ0E1Z0owT184T2J2VjVmYnl4Z2xJN3V1UFBEM3dQdGdWcUlnN0VETGZRaVBhZVVuZjZrRmh4ZGlqdUZhUFUteGdGd3I2aTJ1MVo5cw?oc=5",
-      "source": "السومرية",
-      "published": "2027-01-01T09:17:01+00:00",
-      "timestamp": 1798795021,
-      "urgent": false,
-      "category": "العراق",
-      "region": "iraq",
-      "topic": "العالم",
-      "importance_score": 82.77,
-      "importance_reasons": [
-        "مرتبط بالعراق"
-      ]
     },
     {
       "title": "مصر.. هكذا هنأ الأزهر ودار الإفتاء بقدوم العام الميلادي الجديد - CNN Arabic",
@@ -757,7 +746,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.55,
+      "importance_score": 81.48,
       "importance_reasons": []
     },
     {
@@ -770,7 +759,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.47,
+      "importance_score": 81.41,
       "importance_reasons": []
     },
     {
@@ -783,7 +772,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 82.19,
+      "importance_score": 81.13,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -798,7 +787,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 82.11,
+      "importance_score": 81.04,
       "importance_reasons": []
     },
     {
@@ -811,7 +800,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.78,
+      "importance_score": 80.71,
       "importance_reasons": []
     },
     {
@@ -824,7 +813,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 81.74,
+      "importance_score": 80.68,
       "importance_reasons": []
     },
     {
@@ -837,7 +826,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 79.93,
+      "importance_score": 78.87,
       "importance_reasons": []
     },
     {
@@ -850,7 +839,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "السياسة",
-      "importance_score": 79.71,
+      "importance_score": 78.64,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -865,7 +854,7 @@
       "category": "الاقتصاد",
       "region": "world",
       "topic": "الاقتصاد",
-      "importance_score": 79.12,
+      "importance_score": 78.06,
       "importance_reasons": [
         "اقتصاد"
       ]
@@ -880,7 +869,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 78.03,
+      "importance_score": 76.97,
       "importance_reasons": []
     },
     {
@@ -893,7 +882,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 77.44,
+      "importance_score": 76.38,
       "importance_reasons": []
     },
     {
@@ -906,7 +895,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.69,
+      "importance_score": 75.62,
       "importance_reasons": []
     },
     {
@@ -919,7 +908,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 76.64,
+      "importance_score": 75.58,
       "importance_reasons": []
     },
     {
@@ -932,7 +921,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 76.41,
+      "importance_score": 75.34,
       "importance_reasons": []
     },
     {
@@ -945,7 +934,7 @@
       "category": "العراق",
       "region": "iraq",
       "topic": "العالم",
-      "importance_score": 76.37,
+      "importance_score": 75.3,
       "importance_reasons": [
         "مرتبط بالعراق"
       ]
@@ -960,7 +949,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "السياسة",
-      "importance_score": 75.46,
+      "importance_score": 74.4,
       "importance_reasons": []
     },
     {
@@ -973,7 +962,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 75.26,
+      "importance_score": 74.2,
       "importance_reasons": []
     },
     {
@@ -986,7 +975,20 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 73.52,
+      "importance_score": 72.46,
+      "importance_reasons": []
+    },
+    {
+      "title": "إيران تستضيف 6 وزراء خارجية من دول المنطقة حول الأمن القومي هذا الأسبوع - CNN Arabic",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZ2pQWkgxZFBIdmdOZEt3dzNJeGVKZFN4bnZWcjRrQjZSZUdyZ09mcnBYalFKMEdnSmVOSmtiNGU5c2luYUk4TlpOYUVXSjBIT1lEaVE1a2dCYlNIcm54dW9BNG1aRjhoSG5laGlpd0RBWGJNOGQwVTIxT1czRG40d01Yc1dxRmQ0OWl1VWdzb2hBYkFsQ1BQY0l2cjNxY2lRUU5PVk12VU1PUF9qVlVIVm1idWNOZmt6dkg5V1E3ZjBxaGotMmtxaVpLVTE?oc=5",
+      "source": "CNN بالعربية",
+      "published": "2027-01-01T08:28:45+00:00",
+      "timestamp": 1798792125,
+      "urgent": false,
+      "category": "العالم",
+      "region": "world",
+      "topic": "العالم",
+      "importance_score": 72.1,
       "importance_reasons": []
     },
     {
@@ -999,7 +1001,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 72.34,
+      "importance_score": 71.28,
       "importance_reasons": []
     },
     {
@@ -1012,7 +1014,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.71,
+      "importance_score": 70.65,
       "importance_reasons": []
     },
     {
@@ -1025,7 +1027,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 71.09,
+      "importance_score": 70.03,
       "importance_reasons": []
     },
     {
@@ -1038,7 +1040,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 70.39,
+      "importance_score": 69.33,
       "importance_reasons": []
     },
     {
@@ -1051,7 +1053,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 69.12,
+      "importance_score": 68.06,
       "importance_reasons": []
     },
     {
@@ -1064,7 +1066,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 68.67,
+      "importance_score": 67.61,
       "importance_reasons": []
     },
     {
@@ -1077,7 +1079,7 @@
       "category": "العالم",
       "region": "world",
       "topic": "العالم",
-      "importance_score": 66.21,
+      "importance_score": 65.15,
       "importance_reasons": []
     }
   ],
