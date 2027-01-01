@@ -110,7 +110,9 @@ with ReusableTCPServer(("127.0.0.1",0),lambda *a,**kw:QuietHandler(*a,directory=
     if "التصنيف: مستشفى" not in category_text: raise AssertionError("Hospital category was not normalized to Arabic hospital")
    panel.get_by_role("button",name="← العودة إلى الصفحة الرئيسية").click()
    page.wait_for_url("**/index.html",timeout=10000)
-   page.locator(f'#cards article.card[data-cat="{key}"]').wait_for()
+   shortcuts=page.locator(".as3-shortcuts a")
+   if shortcuts.count()!=9: raise AssertionError(f"Homepage must show exactly nine primary category icons after returning from {key}")
+   if not shortcuts.first.is_visible(): raise AssertionError("Primary category grid is hidden after returning home")
   if errors: raise AssertionError("JavaScript errors: "+" | ".join(errors))
   # Verify the no-Leaflet fallback still renders an OpenStreetMap embed.
   fallback_page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True)
