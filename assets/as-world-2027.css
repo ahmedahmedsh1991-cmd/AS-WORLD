@@ -464,3 +464,12 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .as3-baghdad-art .as3-flag span{font-size:clamp(9px,1.4vw,15px)!important}
 .as3-main-story-caption{z-index:4!important}
 @media(max-width:700px){.as3-baghdad-art .as3-flag{width:27%!important;height:19%!important;top:5%!important}}
+
+/* Flag on a right-side pole, shown only over Baghdad photographs */
+.as3-flagpole{position:absolute;z-index:3;right:7%;top:5%;width:30%;height:57%;pointer-events:none}
+.as3-flagpole[hidden]{display:none!important}
+.as3-flagpole>i{position:absolute;right:4%;top:0;bottom:0;width:5px;border-radius:4px;background:linear-gradient(90deg,#6b5138,#f2d2a0 45%,#6b5138);box-shadow:2px 2px 5px #0008}
+.as3-flagpole:after{content:"";position:absolute;right:calc(4% - 5px);top:-3px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1c9,#9b7445 65%,#392a1c);box-shadow:0 2px 5px #0008}
+.as3-flagpole .as3-flag{position:absolute!important;right:calc(4% + 5px)!important;top:5px!important;width:88%!important;height:48%!important;transform-origin:right 10%!important;clip-path:polygon(0 0,100% 5%,94% 100%,0 88%)!important;animation:as3FlagCloth 1.5s ease-in-out infinite!important}
+.as3-flagpole .as3-flag span{font-size:clamp(9px,1.3vw,15px)!important}
+@media(max-width:700px){.as3-flagpole{right:5%;top:4%;width:35%;height:48%}.as3-flagpole .as3-flag{height:47%!important}}
