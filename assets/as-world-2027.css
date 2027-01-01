@@ -250,3 +250,15 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
  .as3-header{padding-top:8px!important}
  .as3-search{margin-top:7px!important}
 }
+
+
+/* Mobile overflow guard for embedded standalone sections and maps */
+@media(max-width:700px){
+ html,body{max-width:100%;overflow-x:clip!important}
+ #places-hub,.places-hub-copy{box-sizing:border-box!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important}
+ #places-hub *, .places-hub-copy *{min-width:0}
+ #places-hub .places-search-panel,.places-hub-copy .places-search-panel,
+ #places-hub .places-map-wrap,.places-hub-copy .places-map-wrap,
+ #places-hub .places-results,.places-hub-copy .places-results{max-width:100%!important;box-sizing:border-box!important}
+ #places-hub .places-result-actions,.places-hub-copy .places-result-actions{max-width:100%;overflow-wrap:anywhere}
+}
