@@ -2346,6 +2346,57 @@ function openCategory(targetId,customTitle,portalMode=false){
  }
  copy.querySelectorAll('#breakingNewsPanel').forEach(el=>el.classList.add('breaking-panel-clone'));copy.querySelectorAll('#breakingNewsItems').forEach(el=>el.classList.add('breaking-news-items-clone'));copy.querySelectorAll('#breakingUpdated').forEach(el=>el.classList.add('breaking-updated-clone'));copy.querySelectorAll('#newsTickerTrack').forEach(el=>el.classList.add('news-ticker-track-clone'));copy.querySelectorAll('[id]').forEach(el=>{el.dataset.cloneId=el.id;el.removeAttribute('id')});body.append(copy);
  loadSectionNewsTicker(copy,targetId);
+
+ const subcategorySets={
+  'latest-news':[['🇮🇶','أخبار العراق',['العراق','بغداد','المحافظات','عراقي']],['🌍','أخبار العالم',['العالم','دولي','دولية','العالمية']],['🏛️','السياسة المحلية',['سياسة','حكومة','برلمان','وزارة','محافظة']],['🤝','السياسة الدولية',['دولي','دولية','علاقات','أمم المتحدة','دبلوماس']],['📈','الاقتصاد والأسواق',['اقتصاد','اقتصادي','سوق','أسعار','النفط','الدولار']],['💻','التكنولوجيا والابتكار',['تقنية','تكنولوجيا','ذكاء اصطناعي','ابتكار','إنترنت']],['🔬','العلوم والفضاء',['علوم','فضاء','بحث علمي','ناسا','اكتشاف']]],
+  'sports-hub':[['🏴','الدوري الإنجليزي',['premier league','الإنجليزي']],['🇪🇸','الدوري الإسباني',['la liga','الإسباني']],['🇮🇹','الدوري الإيطالي',['serie a','الإيطالي']],['🇮🇶','الدوري العراقي',['العراقي','iraq']],['🌐','المنتخبات والبطولات',['منتخب','بطولة','كأس','فيفا']]],
+  'religion-hub':[['📖','القرآن الكريم',['قرآن','تلاوة','تفسير']],['🕌','الفقه والعبادات',['فقه','صلاة','صوم','عبادات','استفتاء']],['🌙','الأدعية والزيارات',['دعاء','زيارة','مناجاة']],['🎙️','الرواديد والقصائد',['رواديد','قصائد','لطميات','باسم','جليل']],['📚','السيرة والثقافة',['سيرة','ثقافة','تاريخ']]],
+  'places-hub':[['🍽️','المطاعم والمقاهي',['مطعم','مقهى','كافيه']],['🏥','المستشفيات والعيادات',['مستشفى','عيادة','صحة']],['🏨','الفنادق والإقامة',['فندق','إقامة']],['🛍️','الأسواق والمتاجر',['سوق','متجر','تسوق']],['🏦','المصارف والخدمات',['مصرف','بنك','خدمات']]],
+  'tech-hub':[['🤖','الذكاء الاصطناعي',['ذكاء اصطناعي','AI']],['📱','الهواتف والأجهزة',['هاتف','موبايل','آيفون','سامسونج']],['🧩','التطبيقات والبرامج',['تطبيق','برامج','برمجيات']],['🌐','الإنترنت والأمن الرقمي',['إنترنت','أمن رقمي','سيبراني']],['💡','الابتكارات التقنية',['ابتكار','تقنية','تكنولوجيا']]],
+  'finance-tools':[['💱','العملات وأسعار الصرف',['عملة','دولار','صرف']],['🥇','الذهب والمعادن',['ذهب','معادن']],['🛢️','النفط والطاقة',['نفط','طاقة']],['📊','الأسواق والأعمال',['أسواق','أعمال','استثمار','تجارة']],['🏦','المصارف والمال',['مصرف','بنك','مالي']]],
+  'learning-hub':[['🎓','الدراسة والتعليم',['تعليم','دراسة','مدرسة','جامعة']],['💻','البرمجة والتقنية',['برمجة','تقنية','تطوير']],['🗣️','اللغات والترجمة',['لغة','ترجمة','إنجليزية']],['📚','الدورات والمراجع',['دورات','مراجع','تعلم']]],
+  'career-hub':[['💼','الوظائف والفرص',['وظائف','فرص عمل','توظيف']],['🧰','المهارات المهنية',['مهارات','تطوير مهني']],['📄','السيرة الذاتية',['سيرة ذاتية','Europass']],['🏢','الشركات والأعمال',['شركة','أعمال','عمل']]],
+  'entertainment-hub':[['📺','القنوات والمشاهدة',['قنوات','بث','مشاهدة']],['🎬','الأفلام والمسلسلات',['أفلام','مسلسلات','سينما']],['🎮','الألعاب والترفيه',['ألعاب','ترفيه']],['📚','الثقافة والقراءة',['كتب','ثقافة','قراءة']]],
+  'news-live':[['🇮🇶','قنوات عراقية',['العراقية','الشرقية']],['🌍','قنوات عربية وعالمية',['الجزيرة','العربية','عالمية']],['📡','قنوات إخبارية',['أخبار','نيوز']]],
+  'religion-roadeed':[['🎙️','الرواديد',['رادود','رواديد']],['🎵','القصائد واللطميات',['قصائد','لطميات']],['▶️','المقاطع الرسمية',['فيديو','قناة']]]
+ };
+ const subcategories=subcategorySets[targetId]||[];
+ if(subcategories.length){
+  const tilePanel=document.createElement('section');tilePanel.className='asw-subcategory-panel';
+  const tileTitle=document.createElement('h2');tileTitle.className='asw-subcategory-heading';tileTitle.textContent='استكشف التصنيفات';
+  const tileGrid=document.createElement('div');tileGrid.className='asw-subcategory-grid';
+  subcategories.forEach(([icon,label,terms])=>{
+   const tile=document.createElement('button');tile.type='button';tile.className='asw-subcategory-tile';
+   const symbol=document.createElement('span');symbol.className='asw-subcategory-icon';symbol.textContent=icon;
+   const name=document.createElement('strong');name.textContent=label;
+   tile.append(symbol,name);
+   tile.addEventListener('click',()=>{
+    heading.textContent=label;
+    tilePanel.hidden=true;
+    let matches=0;
+    const normalize=value=>String(value||'').toLocaleLowerCase('ar').normalize('NFD').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+    const keys=terms.map(normalize);
+    resourceItems.forEach(item=>{
+     const hay=normalize(item.textContent);
+     const match=keys.some(key=>hay.includes(key));
+     item.hidden=!match;if(match)matches++;
+    });
+    copy.querySelectorAll('.category-subgroup-heading').forEach(head=>{
+     let next=head.nextElementSibling,visible=false;
+     while(next&&!next.classList.contains('category-subgroup-heading')){if(next.matches('.card')&&!next.hidden)visible=true;next=next.nextElementSibling}
+     head.hidden=!visible;
+    });
+    const notice=document.createElement('div');notice.className='notice asw-subcategory-note';
+    notice.textContent=matches?'المحتوى المطابق لتصنيف «'+label+'» ظاهر أدناه.':'هذا التصنيف جاهز، وستظهر مواده هنا عند توفر محتوى مطابق ضمن موارد القسم.';
+    const previous=body.querySelector('.asw-subcategory-note');if(previous)previous.remove();
+    body.insertBefore(notice,copy);
+    copy.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+   tileGrid.append(tile);
+  });
+  tilePanel.append(tileTitle,tileGrid);body.insertBefore(tilePanel,copy);
+ }
+
  const resourceItems=[...copy.querySelectorAll('.card,.toolbox')];
  const resourceTotal=resourceItems.length;
  const categoryCount=document.createElement('p');categoryCount.className='category-screen-count';categoryCount.textContent='عدد الموارد في هذا القسم: '+resourceTotal;bar.append(categoryCount);
