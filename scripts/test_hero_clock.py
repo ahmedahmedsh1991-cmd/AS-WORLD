@@ -25,8 +25,8 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         if not re.fullmatch(r"Baghdad \d{1,2}:\d{2} [AP]M\nUTC \d{1,2}:\d{2} [AP]M", text):
             raise AssertionError(f"Clock must use English 12-hour time without seconds: {text!r}")
         date_text = date.inner_text()
-        if not re.fullmatch(r"\d{2} / \d{2}", date_text.strip()):
-            raise AssertionError(f"Date must use DD / MM without year: {date_text!r}")
+        if not re.fullmatch(r"\d{2} / \d{2} / 2027", date_text.strip()):
+            raise AssertionError(f"Date must use DD / MM with year 2027: {date_text!r}")
         if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
             raise AssertionError("Date and time must use the same font size")
         # Mock current weather so the test is deterministic and does not depend on an external service.
