@@ -1184,7 +1184,7 @@ footer{border-top-color:rgba(216,189,123,.18);background:linear-gradient(180deg,
 <header class="as3-header">
  <div class="as3-worldmap" aria-hidden="true"></div>
  <div class="as3-topline">
-  <div class="as3-clock" id="heroClock" role="group" aria-label="الوقت والتاريخ"><button type="button" class="clock-mode-toggle" id="clockModeToggle" aria-label="تبديل الساعة بين المحلي والعالمي" aria-pressed="false">محلي</button><div class="mini-clock-time" id="heroClockTime">Baghdad --:-- --</div><div class="mini-clock-date" id="heroClockDate">Loading date…</div><div class="mini-weather" id="heroWeather" role="status" aria-live="polite" aria-label="طقس بغداد الحالي"><span class="mini-weather-icon" id="heroWeatherIcon" aria-hidden="true">🌤️</span><span class="mini-weather-temp" id="heroWeatherTemp">--°C</span><span class="mini-weather-label" id="heroWeatherLabel">طقس بغداد</span></div></div>
+  <div class="as3-clock" id="heroClock" role="group" aria-label="الوقت والتاريخ"><button type="button" class="clock-mode-toggle" id="clockModeToggle" aria-label="تبديل الساعة بين بغداد وUTC" aria-pressed="false">◷</button><div class="mini-clock-time" id="heroClockTime">Baghdad --:-- --</div><div class="mini-clock-date" id="heroClockDate">Loading date…</div><div class="mini-weather" id="heroWeather" role="status" aria-live="polite" aria-label="طقس بغداد الحالي"><span class="mini-weather-icon" id="heroWeatherIcon" aria-hidden="true">🌤️</span><span class="mini-weather-temp" id="heroWeatherTemp">--°C</span><span class="mini-weather-label" id="heroWeatherLabel">طقس بغداد</span></div></div>
   <a class="as3-brand" href="./" aria-label="AS WORLD الصفحة الرئيسية"><span class="as3-mark">🌐</span><span><b>AS WORLD</b><small>بوابة العراق والعالم</small></span></a>
   <button type="button" class="menu-toggle as3-menu-toggle" id="mobileMenuButton" aria-label="فتح قائمة التنقل" aria-controls="siteMenu" aria-expanded="false">☰</button>
  </div>
@@ -2043,10 +2043,10 @@ if(mobileMenuButton&&siteMenu){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(document.body.classList.contains('category-screen-open'))closeCategory();else if(siteMenu.classList.contains('open'))closeMenu(true)}});
 }
 
-let heroClockMode='local';
-function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate'),toggle=document.getElementById('clockModeToggle');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent=(heroClockMode==='local'?'Baghdad ':'UTC ')+(heroClockMode==='local'?baghdad:utc);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ');if(toggle){toggle.textContent=heroClockMode==='local'?'محلي':'عالمي';toggle.setAttribute('aria-pressed',String(heroClockMode==='global'));toggle.setAttribute('aria-label',heroClockMode==='local'?'التبديل إلى الساعة العالمية UTC':'التبديل إلى الساعة المحلية بغداد')}}
+let heroClockMode='local',heroClockSeconds=0;
+function updateHeroClock(){const time=document.getElementById('heroClockTime'),date=document.getElementById('heroClockDate'),toggle=document.getElementById('clockModeToggle');if(!time||!date)return;const now=new Date(),format=zone=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now),baghdad=format('Asia/Baghdad'),utc=format('UTC');time.textContent=(heroClockMode==='local'?'Baghdad ':'UTC ')+(heroClockMode==='local'?baghdad:utc);date.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',day:'2-digit',month:'2-digit'}).format(now).replaceAll('/',' / ');if(toggle){toggle.textContent='◷';toggle.setAttribute('aria-pressed',String(heroClockMode==='global'));toggle.setAttribute('aria-label',heroClockMode==='local'?'التوقيت المحلي بغداد — اضغط للتبديل':'التوقيت العالمي UTC — اضغط للتبديل')}}
 document.getElementById('clockModeToggle')?.addEventListener('click',()=>{heroClockMode=heroClockMode==='local'?'global':'local';updateHeroClock()});
-updateHeroClock();setInterval(updateHeroClock,60000);
+updateHeroClock();setInterval(()=>{heroClockSeconds++;if(heroClockSeconds>=5){heroClockMode=heroClockMode==='local'?'global':'local';heroClockSeconds=0}updateHeroClock()},1000);
 
 // طقس بغداد الحالي من Open-Meteo، بلا مفتاح API، مع تحديث دوري ورسالة آمنة عند تعذر الخدمة.
 (function initHeroWeather(){
