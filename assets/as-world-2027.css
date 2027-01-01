@@ -564,3 +564,12 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 
 /* Keep the full directory cards out of the homepage; they are available through the More shortcut overlay. */
 body:not(.category-screen-open) #sections{display:none!important}
+
+
+/* Final compact icon-only category navigation */
+.as3-shortcuts{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px!important;padding:9px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.as3-shortcuts a{display:flex!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;min-height:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;padding:0!important;gap:0!important;border:1px solid rgba(226,239,250,.22)!important;border-radius:50%!important;background:linear-gradient(145deg,#17334c,#0b1b2c)!important;color:#fff!important;box-shadow:0 2px 8px #0005!important;text-decoration:none!important}
+.as3-shortcuts a span{display:block!important;color:#fff!important;font-size:21px!important;line-height:1!important}
+.as3-shortcuts a b{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.as3-shortcuts a:focus-visible{outline:2px solid #e7d29b!important;outline-offset:3px!important}
+@media(max-width:700px){.as3-shortcuts{gap:9px!important;padding:7px 5px!important}.as3-shortcuts a{flex-basis:38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}.as3-shortcuts a span{font-size:19px!important}}
