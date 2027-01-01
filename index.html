@@ -2726,8 +2726,20 @@ async function loadASWorldNews(){
   }));
   feedResults.flat().forEach(item=>results.push(item));
   const unique=[...new Map(results.map(x=>[x.link,x])).values()].sort((a,b)=>b.timestamp-a.timestamp);
-  renderNewsItems(unique);
-  status.textContent=unique.length?'تم تحميل '+unique.length+' عنواناً. آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'تعذر جلب العناوين الآن؛ قد يكون مزود الموجز متوقفاً مؤقتاً.';
+  if(unique.length){
+   renderNewsItems(unique);
+   status.textContent='تم تحميل '+unique.length+' عنواناً. آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+  }else{
+   const cachedResponse=await fetch('./data/breaking.json?ts='+Date.now(),{cache:'no-store'});
+   if(!cachedResponse.ok)throw Error('Cached news feed unavailable');
+   const cached=await cachedResponse.json();
+   const fallbackItems=(Array.isArray(cached.items)?cached.items:[]).filter(item=>item.title&&item.url&&/^https:\/\//i.test(item.url)).slice(0,20).map(item=>({
+    title:item.title,link:item.url,source:item.source||'AS WORLD',timestamp:Number(item.timestamp)||Date.parse(item.published)||0,
+    date:item.published?new Date(item.published).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):''
+   }));
+   renderNewsItems(fallbackItems);
+   status.textContent=fallbackItems.length?'تعذر تحديث المصادر مباشرة؛ نعرض آخر الأخبار المحفوظة.':'لا توجد عناوين متاحة حالياً.';
+  }
  }catch(error){status.textContent='تعذر تحميل العناوين حالياً.'}
  finally{if(button)button.disabled=false}
 }
