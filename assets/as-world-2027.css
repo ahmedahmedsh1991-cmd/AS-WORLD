@@ -1155,3 +1155,58 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-topline>.as3-brand .as3-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
  .as3-topline>.as3-brand b{font-size:15px!important}
 }
+
+
+/* Compact, balanced search bar — mobile-first final sizing */
+.as3-search{
+ width:min(48%,560px)!important;
+ min-height:44px!important;
+ margin:8px auto 0!important;
+ padding:3px 5px!important;
+ border-width:1.5px!important;
+ border-radius:40px!important;
+}
+.as3-search input{
+ min-height:34px!important;
+ padding:4px 12px!important;
+ font-size:clamp(13px,1.35vw,17px)!important;
+}
+.as3-search button{
+ width:36px!important;height:34px!important;min-width:36px!important;
+ font-size:22px!important;
+}
+.as3-header .search-feedback{
+ width:min(54%,620px)!important;
+ margin:4px auto 2px!important;
+ min-height:14px!important;
+ font-size:clamp(9px,1vw,12px)!important;
+}
+@media(max-width:700px){
+ .as3-search{
+  width:68%!important;
+  min-height:40px!important;
+  margin:6px auto 0!important;
+  padding:2px 4px!important;
+  border-radius:32px!important;
+ }
+ .as3-search input{
+  min-height:32px!important;
+  padding:3px 9px!important;
+  font-size:13px!important;
+ }
+ .as3-search button{
+  width:32px!important;height:31px!important;min-width:32px!important;
+  font-size:20px!important;
+ }
+ .as3-header .search-feedback{
+  width:74%!important;
+  margin:3px auto 1px!important;
+  min-height:12px!important;
+  font-size:9px!important;
+ }
+}
+@media(max-width:380px){
+ .as3-search{width:70%!important;min-height:37px!important}
+ .as3-search input{min-height:29px!important;font-size:12px!important}
+ .as3-search button{width:29px!important;height:28px!important;min-width:29px!important;font-size:18px!important}
+}
