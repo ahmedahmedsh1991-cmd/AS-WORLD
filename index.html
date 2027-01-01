@@ -2489,6 +2489,29 @@ function closeCategory(){
 }
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('category-screen-open'))closeCategory()});
 
+/* اختصارات الصفحة الرئيسية: فتح جميع البطاقات كصفحات داخلية */
+document.addEventListener('click',event=>{
+ const shortcut=event.target instanceof Element?event.target.closest('.as3-shortcuts a'):null;
+ if(!shortcut)return;
+ const routes={
+  'الأخبار':{id:'latest-news',title:'الأخبار'},
+  'الرياضة':{id:'sports-hub',title:'الرياضة'},
+  'الدين':{id:'religion-hub',title:'الدين والثقافة الإسلامية'},
+  'الأماكن':{id:'places-hub',title:'الأماكن والخدمات'},
+  'التقنية':{id:'tech-hub',title:'التكنولوجيا والإنترنت'},
+  'الاقتصاد':{id:'finance-tools',title:'الاقتصاد والمال والأعمال'},
+  'المزيد':{id:'sections',title:'المزيد من أقسام AS WORLD'},
+  'القصائد':{id:'religion-roadeed',title:'الرواديد والقصائد'},
+  'القنوات':{id:'news-live',title:'القنوات الإخبارية'}
+ };
+ const label=shortcut.querySelector('b')?.textContent?.trim()||shortcut.textContent.trim();
+ const route=routes[label];
+ if(!route||!document.getElementById(route.id))return;
+ event.preventDefault();event.stopImmediatePropagation();
+ openCategory(route.id,route.title);
+},true);
+
+
 /* تفعيل بطاقات الأخبار البارزة كصفحات داخلية مستقلة مع زر رجوع */
 document.addEventListener('click',event=>{
  const story=event.target instanceof Element?event.target.closest('.as3-side-story'):null;
