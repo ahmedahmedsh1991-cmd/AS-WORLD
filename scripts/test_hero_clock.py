@@ -19,14 +19,19 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         clock = page.locator("#heroClockTime")
         date = page.locator("#heroClockDate")
         clock.wait_for(state="visible", timeout=4000)
-        text = clock.text_content()
-        if not text.startswith("Baghdad ") or "\nUTC " not in text:
-            raise AssertionError(f"Clock must show Baghdad and UTC together: {text!r}")
-        if not re.fullmatch(r"Baghdad \d{1,2}:\d{2} [AP]M\nUTC \d{1,2}:\d{2} [AP]M", text):
-            raise AssertionError(f"Clock must use English 12-hour time without seconds: {text!r}")
+        text = clock.text_content().strip()
+        if not re.fullmatch(r"Baghdad \d{1,2}:\d{2} [AP]M", text):
+            raise AssertionError(f"Clock must initially show Baghdad in English 12-hour time without seconds: {text!r}")
         date_text = date.inner_text()
-        if not re.fullmatch(r"\d{2} / \d{2} / 2027", date_text.strip()):
-            raise AssertionError(f"Date must use DD / MM with year 2027: {date_text!r}")
+        if not re.fullmatch(r"\d{2} / \d{2}", date_text.strip()):
+            raise AssertionError(f"Date must show DD / MM only, without year: {date_text!r}")
+        page.wait_for_function(
+            "() => /^UTC \\d{1,2}:\\d{2} [AP]M$/.test(document.querySelector('#heroClockTime')?.textContent.trim() || '')",
+            timeout=7000
+        )
+        utc_text = clock.text_content().strip()
+        if not re.fullmatch(r"UTC \d{1,2}:\d{2} [AP]M", utc_text):
+            raise AssertionError(f"Clock did not rotate to UTC after five seconds: {utc_text!r}")
         if date.evaluate("(e) => getComputedStyle(e).fontSize") != clock.evaluate("(e) => getComputedStyle(e).fontSize"):
             raise AssertionError("Date and time must use the same font size")
         # Mock current weather so the test is deterministic and does not depend on an external service.
