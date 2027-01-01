@@ -568,48 +568,54 @@ body:not(.category-screen-open) #sections{display:none!important}
 
 
 
-/* AS WORLD homepage: nine large category tiles, matching the approved reference */
+
+/* AS WORLD homepage: restore the larger reference tile proportions */
 .as3-shortcuts{
  display:grid!important;
  grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:14px!important;
- padding:18px!important;
+ gap:18px!important;
+ padding:22px!important;
  border:2px solid #405b72!important;
- border-radius:28px!important;
+ border-radius:30px!important;
  background:linear-gradient(145deg,#102b43,#071522 78%)!important;
  box-shadow:0 8px 24px #0008!important;
 }
 .as3-shortcuts a{
  min-width:0!important;
- min-height:142px!important;
+ min-height:238px!important;
  display:flex!important;
  flex-direction:column!important;
  align-items:center!important;
  justify-content:center!important;
- gap:12px!important;
- padding:16px 8px!important;
+ gap:17px!important;
+ padding:18px 8px!important;
  border:2px solid #aab8c4!important;
- border-radius:21px!important;
+ border-radius:23px!important;
  background:linear-gradient(145deg,#f8fafc,#dce5eb)!important;
  color:#102238!important;
- box-shadow:0 4px 0 #778b9b,0 7px 15px #0003!important;
+ box-shadow:0 5px 0 #778b9b,0 8px 17px #0003!important;
 }
-.as3-shortcuts a span{font-size:clamp(30px,4vw,43px)!important;line-height:1.15!important}
-.as3-shortcuts a b{font-size:clamp(16px,2vw,21px)!important;font-weight:800!important}
-.as3-shortcuts a:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #778b9b,0 3px 8px #0003!important}
+.as3-shortcuts a span{font-size:clamp(38px,4vw,54px)!important;line-height:1.15!important}
+.as3-shortcuts a b{font-size:clamp(20px,2vw,27px)!important;font-weight:800!important}
+.as3-shortcuts a:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #778b9b,0 4px 8px #0003!important}
 .as3-shortcuts a:focus-visible{outline:3px solid #d6b66d!important;outline-offset:3px!important}
 .as3-welcome{display:none!important}
+@media(max-width:900px){
+ .as3-shortcuts{gap:12px!important;padding:14px!important;border-radius:24px!important}
+ .as3-shortcuts a{min-height:165px!important;gap:12px!important;border-radius:19px!important}
+ .as3-shortcuts a span{font-size:38px!important}
+ .as3-shortcuts a b{font-size:17px!important}
+}
 @media(max-width:700px){
- .as3-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:12px!important;border-radius:22px!important}
- .as3-shortcuts a{min-height:126px!important;border-radius:17px!important;padding:12px 5px!important;gap:10px!important}
- .as3-shortcuts a span{font-size:34px!important}
- .as3-shortcuts a b{font-size:15px!important}
+ .as3-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;padding:10px!important;border-radius:21px!important}
+ .as3-shortcuts a{min-height:125px!important;border-radius:16px!important;padding:10px 4px!important;gap:10px!important}
+ .as3-shortcuts a span{font-size:31px!important}
+ .as3-shortcuts a b{font-size:14px!important}
 }
 @media(max-width:390px){
- .as3-shortcuts{gap:8px!important;padding:9px!important}
- .as3-shortcuts a{min-height:112px!important;padding:9px 3px!important}
- .as3-shortcuts a span{font-size:30px!important}
+ .as3-shortcuts{gap:7px!important;padding:8px!important}
+ .as3-shortcuts a{min-height:112px!important;padding:8px 3px!important}
+ .as3-shortcuts a span{font-size:28px!important}
  .as3-shortcuts a b{font-size:13px!important}
 }
-/* Keep the detailed directory hidden on the homepage; category screens remain available. */
 body:not(.category-screen-open) #sections{display:none!important}
