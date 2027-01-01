@@ -1210,3 +1210,52 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-search input{min-height:29px!important;font-size:12px!important}
  .as3-search button{width:29px!important;height:28px!important;min-width:29px!important;font-size:18px!important}
 }
+
+
+/* Search bar: reduce HEIGHT only; keep its current width and scale icon with it */
+.as3-search{
+ width:min(48%,560px)!important;
+ min-height:36px!important;
+ padding:2px 4px!important;
+}
+.as3-search input{
+ min-height:27px!important;
+ padding:3px 10px!important;
+ font-size:clamp(12px,1.2vw,15px)!important;
+}
+.as3-search button{
+ width:28px!important;
+ height:27px!important;
+ min-width:28px!important;
+ font-size:17px!important;
+ line-height:1!important;
+}
+@media(max-width:700px){
+ .as3-search{
+  width:68%!important;
+  min-height:34px!important;
+  padding:2px 4px!important;
+ }
+ .as3-search input{
+  min-height:25px!important;
+  padding:2px 8px!important;
+  font-size:12px!important;
+ }
+ .as3-search button{
+  width:26px!important;
+  height:25px!important;
+  min-width:26px!important;
+  font-size:16px!important;
+ }
+}
+@media(max-width:380px){
+ .as3-search{
+  width:70%!important;
+  min-height:32px!important;
+ }
+ .as3-search input{min-height:23px!important;font-size:11px!important}
+ .as3-search button{
+  width:24px!important;height:23px!important;min-width:24px!important;
+  font-size:15px!important;
+ }
+}
