@@ -753,3 +753,99 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-shortcuts a span{flex-basis:27px!important;width:27px!important;height:27px!important;font-size:18px!important}
  .as3-shortcuts a b{font-size:12px!important}
 }
+
+
+/* AS WORLD signature home: navy-and-gold category tiles inspired by the approved reference */
+.as3-shortcuts{
+ display:grid!important;
+ direction:rtl!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:9px!important;
+ width:100%!important;
+ margin:18px 0 26px!important;
+ padding:12px!important;
+ border:1px solid rgba(69,142,190,.58)!important;
+ border-radius:22px!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(25,94,145,.22),transparent 65%),
+  linear-gradient(155deg,#0b2944 0%,#06182b 58%,#041322 100%)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 0 22px rgba(54,130,181,.08)!important;
+}
+.as3-shortcuts a{
+ box-sizing:border-box!important;
+ min-width:0!important;
+ min-height:68px!important;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:7px!important;
+ padding:9px 9px!important;
+ border:1px solid rgba(210,174,92,.72)!important;
+ border-radius:13px!important;
+ background:
+  radial-gradient(ellipse at 50% -25%,rgba(52,120,169,.32),transparent 75%),
+  linear-gradient(145deg,#102f4d 0%,#071c32 65%,#061629 100%)!important;
+ color:#f6f2e8!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 9px rgba(0,0,0,.26)!important;
+ text-decoration:none!important;
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+.as3-shortcuts a span{
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 29px!important;
+ width:29px!important;
+ height:32px!important;
+ border-radius:8px!important;
+ background:transparent!important;
+ color:#efc75f!important;
+ font-size:26px!important;
+ line-height:1!important;
+ filter:grayscale(1) sepia(1) saturate(3.1) hue-rotate(350deg) brightness(1.08)!important;
+ text-shadow:0 0 9px rgba(244,192,75,.22)!important;
+}
+.as3-shortcuts a b{
+ flex:1 1 auto!important;
+ min-width:0!important;
+ color:#f7f4ed!important;
+ font-size:clamp(12px,1.15vw,15px)!important;
+ line-height:1.35!important;
+ font-weight:800!important;
+ text-align:right!important;
+ overflow-wrap:anywhere!important;
+}
+.as3-shortcuts a:hover,.as3-shortcuts a:focus-visible{
+ transform:translateY(-2px)!important;
+ border-color:#ffe08a!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 13px rgba(45,153,236,.25),0 5px 12px rgba(0,0,0,.28)!important;
+ outline:2px solid transparent!important;
+}
+.as3-shortcuts a:active{transform:translateY(1px)!important}
+@media(max-width:760px){
+ .as3-shortcuts{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  padding:9px!important;
+  border-radius:18px!important;
+ }
+ .as3-shortcuts a{
+  min-height:61px!important;
+  padding:7px 6px!important;
+  gap:5px!important;
+  border-radius:11px!important;
+ }
+ .as3-shortcuts a span{
+  flex-basis:24px!important;
+  width:24px!important;
+  height:28px!important;
+  font-size:21px!important;
+ }
+ .as3-shortcuts a b{font-size:clamp(10px,2.8vw,13px)!important}
+}
+@media(max-width:360px){
+ .as3-shortcuts{gap:6px!important;padding:7px!important}
+ .as3-shortcuts a{min-height:57px!important;padding:6px 4px!important;gap:3px!important}
+ .as3-shortcuts a span{flex-basis:21px!important;width:21px!important;font-size:19px!important}
+ .as3-shortcuts a b{font-size:10px!important}
+}
