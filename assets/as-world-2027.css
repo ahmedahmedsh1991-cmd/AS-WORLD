@@ -532,3 +532,17 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 }
 @keyframes as3SilkGlint{0%{background-position:130% 0}100%{background-position:-130% 0}}
 @media(prefers-reduced-motion:reduce){.as3-flagpole .as3-flag,.as3-flagpole .as3-flag:before,.as3-flagpole .as3-flag:after{animation:none!important}}
+
+/* Force the requested visible cloth motion, including phones with reduced-motion enabled */
+.as3-flagpole .as3-flag{
+ animation:as3RealCloth 2.2s ease-in-out infinite!important;
+ transform-origin:right 7%!important;
+ will-change:transform!important;
+}
+.as3-flagpole .as3-flag:before{animation:as3FoldLight 2.2s ease-in-out infinite!important;will-change:transform!important}
+.as3-flagpole .as3-flag:after{animation:as3SilkGlint 2.2s linear infinite!important;will-change:background-position!important}
+@media(prefers-reduced-motion:reduce){
+ .as3-flagpole .as3-flag{animation:as3RealCloth 2.2s ease-in-out infinite!important}
+ .as3-flagpole .as3-flag:before{animation:as3FoldLight 2.2s ease-in-out infinite!important}
+ .as3-flagpole .as3-flag:after{animation:as3SilkGlint 2.2s linear infinite!important}
+}
