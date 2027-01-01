@@ -3455,6 +3455,9 @@ function aswInitPlacesFinder(root=document){
   const mapElement=get('asPlacesMap');
   if(!mapElement)throw Error('حاوية الخريطة غير موجودة');
   if(mapElement._aswLeafletMap){map=mapElement._aswLeafletMap;setTimeout(()=>map.invalidateSize(true),250);return L;}
+  // A cloned section can inherit stale Leaflet DOM without its live map instance.
+  // Clear only that map container before creating its own independent instance.
+  if(mapElement.querySelector('.leaflet-container'))mapElement.replaceChildren();
   if(!map){
    mapElement.style.minHeight='320px';
    map=L.map(mapElement,{scrollWheelZoom:false,tap:true}).setView([33.3152,44.3661],6);
