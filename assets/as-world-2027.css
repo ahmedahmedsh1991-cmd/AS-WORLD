@@ -488,3 +488,47 @@ footer{background:linear-gradient(180deg,transparent,#071321aa);padding-bottom:c
 .as3-main-story-caption{z-index:5!important}
 @media(max-width:700px){.as3-flagpole{right:4%!important;top:4%!important;width:36%!important;height:60%!important}.as3-flagpole .as3-flag{height:40%!important}}
 @media(prefers-reduced-motion:reduce){.as3-flagpole .as3-flag{animation:none!important}.as3-baghdad-art .as3-hero-photo{transition:opacity .2s ease!important}}
+
+/* Photorealistic-inspired Iraqi silk flag: dimensional cloth, deep folds and highlights */
+.as3-flagpole{filter:drop-shadow(3px 6px 8px #0008)!important}
+.as3-flagpole>i{background:linear-gradient(90deg,#4b321d 0%,#a87536 18%,#ffe2a1 42%,#b27a35 68%,#4a2e17 100%)!important;box-shadow:2px 0 4px #0009,-1px 0 2px #fff7!important}
+.as3-flagpole .as3-flag{
+ overflow:hidden!important;
+ background:linear-gradient(to bottom,#d71920 0 33.333%,#f7f7f4 33.333% 66.666%,#111 66.666% 100%)!important;
+ border-radius:1px 3px 3px 1px!important;
+ clip-path:polygon(0 0,100% 4%,97% 96%,0 88%)!important;
+ box-shadow:inset 0 0 12px #0005,0 7px 12px #0008!important;
+ animation:as3RealCloth 2.2s ease-in-out infinite!important;
+ transform-origin:right 7%!important;
+}
+.as3-flagpole .as3-flag:before{
+ content:"";position:absolute;inset:-2%;
+ background:
+  linear-gradient(90deg,#0005 0%,transparent 10%,#fff4 18%,transparent 27%,#0003 39%,transparent 51%,#fff5 64%,transparent 73%,#0004 87%,transparent 100%),
+  linear-gradient(180deg,#fff2,transparent 25%,#0002 55%,#0005 100%),
+  repeating-linear-gradient(102deg,transparent 0 8%,#ffffff20 9%,transparent 12% 21%,#00000016 23%,transparent 27%);
+ mix-blend-mode:soft-light;pointer-events:none;z-index:1;
+ animation:as3FoldLight 2.2s ease-in-out infinite;
+}
+.as3-flagpole .as3-flag:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(105deg,transparent 5%,#fff4 19%,transparent 33%,#0003 48%,transparent 61%,#fff3 76%,transparent 90%);
+ background-size:220% 100%;animation:as3SilkGlint 2.2s linear infinite;pointer-events:none;z-index:2;
+}
+.as3-flagpole .as3-flag span{
+ position:relative;z-index:3;color:#08733c!important;font-weight:900!important;
+ text-shadow:0 1px 1px #fff,0 2px 3px #0002!important;
+ transform:perspective(250px) rotateY(-5deg);
+}
+@keyframes as3RealCloth{
+ 0%,100%{transform:perspective(650px) rotateY(-3deg) rotateZ(-1deg) skewY(0deg) scaleX(1)}
+ 20%{transform:perspective(650px) rotateY(13deg) rotateZ(1.5deg) skewY(2deg) scaleX(.96)}
+ 45%{transform:perspective(650px) rotateY(-10deg) rotateZ(-2deg) skewY(-1.5deg) scaleX(.93)}
+ 70%{transform:perspective(650px) rotateY(9deg) rotateZ(1deg) skewY(1deg) scaleX(.97)}
+}
+@keyframes as3FoldLight{
+ 0%,100%{transform:translateX(-2%) skewY(0deg);opacity:.7}
+ 50%{transform:translateX(2%) skewY(-1deg);opacity:1}
+}
+@keyframes as3SilkGlint{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@media(prefers-reduced-motion:reduce){.as3-flagpole .as3-flag,.as3-flagpole .as3-flag:before,.as3-flagpole .as3-flag:after{animation:none!important}}
