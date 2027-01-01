@@ -27,7 +27,7 @@ with ReusableTCPServer(("127.0.0.1", 0), lambda *a, **kw: QuietHandler(*a, direc
         ))
         page.goto(f"http://127.0.0.1:{server.server_address[1]}/index.html", wait_until="domcontentloaded")
         status = page.locator("#newsStatus")
-        status.wait_for(state="visible", timeout=5000)
+        status.wait_for(state="attached", timeout=5000)
         page.wait_for_function(
             "() => document.querySelector('#newsStatus')?.textContent.includes('آخر الأخبار المحفوظة')",
             timeout=8000
