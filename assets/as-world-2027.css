@@ -849,3 +849,62 @@ body:not(.category-screen-open) main#main-content.as3-main > nav.as3-shortcuts{
  .as3-shortcuts a span{flex-basis:21px!important;width:21px!important;font-size:19px!important}
  .as3-shortcuts a b{font-size:10px!important}
 }
+
+
+/* Refined brand globe and compact search field */
+.as3-brand .as3-mark{
+ width:64px!important;height:64px!important;flex:0 0 64px!important;
+ display:grid!important;place-items:center!important;overflow:visible!important;
+ border:1.5px solid #d7b66a!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 25%,#174c76,#07172a 72%)!important;
+ box-shadow:0 0 16px #e4b84e55,inset 0 0 12px #4bbaff25!important;
+}
+.as3-brand .as3-mark svg{display:block;width:58px!important;height:58px!important;filter:drop-shadow(0 2px 5px #0008)}
+.as3-search{
+ width:min(390px,86%)!important;
+ min-height:42px!important;
+ margin:7px auto 0!important;
+ padding:3px 6px!important;
+ border-radius:22px!important;
+ background:linear-gradient(145deg,#102b45,#0a1c30)!important;
+ border:1px solid rgba(214,182,109,.72)!important;
+ box-shadow:0 4px 14px #0005,inset 0 1px 5px #ffffff0b!important;
+}
+.as3-search input{
+ min-width:0!important;
+ min-height:32px!important;
+ color:#f2f5fa!important;
+ background:transparent!important;
+ border:0!important;
+ font-size:14px!important;
+ padding:5px 12px!important;
+}
+.as3-search input::placeholder{color:#b8c7d5!important}
+.as3-search button{
+ width:34px!important;height:32px!important;min-width:34px!important;
+ border-radius:50%!important;
+ background:linear-gradient(145deg,#f3d88f,#b98937)!important;
+ color:#102238!important;
+ font-size:23px!important;line-height:1!important;
+ box-shadow:0 2px 7px #0004!important;
+}
+.as3-header .search-feedback{
+ width:min(390px,86%)!important;
+ margin:3px auto 7px!important;
+ color:#aebed0!important;
+ font-size:10px!important;
+ min-height:13px!important;
+}
+@media(max-width:700px){
+ .as3-brand .as3-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
+ .as3-brand .as3-mark svg{width:44px!important;height:44px!important}
+ .as3-search{width:min(340px,84%)!important;min-height:38px!important;margin-top:6px!important}
+ .as3-search input{min-height:29px!important;font-size:13px!important;padding:4px 9px!important}
+ .as3-search button{width:30px!important;height:29px!important;min-width:30px!important;font-size:20px!important}
+ .as3-header .search-feedback{width:min(340px,84%)!important;margin:2px auto 5px!important;font-size:9px!important}
+}
+@media(max-width:420px){
+ .as3-brand .as3-mark{width:43px!important;height:43px!important;flex-basis:43px!important}
+ .as3-brand .as3-mark svg{width:39px!important;height:39px!important}
+ .as3-search{width:84%!important}
+}
